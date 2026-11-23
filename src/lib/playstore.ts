@@ -42,7 +42,8 @@ export const MONITORED_APP_IDS = [
   'com.aisoftwarestudio.callerid',
   'com.vn.soha.express',
   'com.aisoftwarestudio.docuscan.pdfscanner',
-  'com.aisoftwarestudio.fastchargechecker'
+  'com.aisoftwarestudio.fastchargechecker',
+  'com.aisoftwarestudio.screentime'
 ];
 
 // Complete real snapshot of all 24 apps from Google Play in Global English
@@ -358,6 +359,18 @@ export const FALLBACK_REAL_APPS: AppData[] = [
     "developer": "AI Software Studio",
     "updated": "Nov 22, 2026",
     "updatedTimestamp": 1795300000000
+  },
+  {
+    "title": "Screen Time: App Usage",
+    "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.screentime",
+    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "developerId": "AI Software Studio",
+    "installs": 100,
+    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "scoreText": "",
+    "developer": "AI Software Studio",
+    "updated": "Nov 23, 2026",
+    "updatedTimestamp": 1795400000000
   }
 ];
 
