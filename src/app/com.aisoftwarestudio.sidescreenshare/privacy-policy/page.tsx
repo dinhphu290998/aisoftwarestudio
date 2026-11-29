@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ShieldCheck, Cast, Tv, Wifi, CheckCircle2, Lock, Smartphone, HardDrive, Monitor, Volume2 } from "lucide-react";
+import { ShieldCheck, Cast, Tv, Wifi, CheckCircle2, Lock, Smartphone, HardDrive, Monitor, Volume2, GitBranch, Code2 } from "lucide-react";
 
 export const metadata = {
   title: "Privacy Policy - Side Screen Share | AI Software Studio",
@@ -201,15 +201,52 @@ export default function SideScreenSharePrivacyPolicy() {
 
             {/* Section 9 */}
             <section className="space-y-3">
-              <h2 className="text-xl md:text-2xl font-bold text-white">9. Changes to This Privacy Policy</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                <GitBranch className="w-5 h-5 text-cyan-400" />
+                <span>9. Open-Source Attribution &amp; Licensing</span>
+              </h2>
               <p>
-                We may periodically update this Privacy Policy to reflect modifications in application functionality or regulatory requirements. Any updates will be published directly to this public webpage with an updated &quot;Last Updated&quot; date.
+                Side Screen Share is built with gratitude upon open-source software and adheres strictly to open-source copyright and licensing principles:
+              </p>
+              
+              <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4 my-4">
+                <div className="flex items-start gap-3">
+                  <Code2 className="w-5 h-5 text-cyan-400 mt-1 shrink-0" />
+                  <div>
+                    <p className="text-white font-semibold text-sm">Core Application</p>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                      Based on <a href="https://github.com/tranvuongquocdat/SideScreen" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline font-mono">Side Screen</a> by tranvuongquocdat, distributed under the <strong className="text-white font-medium">MIT License</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t border-white/5 pt-3 flex items-start gap-3">
+                  <Monitor className="w-5 h-5 text-blue-400 mt-1 shrink-0" />
+                  <div>
+                    <p className="text-white font-semibold text-sm">Windows &amp; Linux Server Infrastructure</p>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                      The Windows &amp; Linux server components are based on <a href="https://github.com/duynguyenxdev/SideScreen" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline font-mono">duynguyenxdev/SideScreen</a>, distributed under the <strong className="text-white font-medium">MIT License</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-400 leading-relaxed">
+                In compliance with the MIT License, original copyright notices and permission notices are retained. The software is provided &quot;as is&quot;, without warranty of any kind, express or implied.
               </p>
             </section>
 
             {/* Section 10 */}
             <section className="space-y-3">
-              <h2 className="text-xl md:text-2xl font-bold text-white">10. Contact &amp; Support</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-white">10. Changes to This Privacy Policy</h2>
+              <p>
+                We may periodically update this Privacy Policy to reflect modifications in application functionality or regulatory requirements. Any updates will be published directly to this public webpage with an updated &quot;Last Updated&quot; date.
+              </p>
+            </section>
+
+            {/* Section 11 */}
+            <section className="space-y-3">
+              <h2 className="text-xl md:text-2xl font-bold text-white">11. Contact &amp; Support</h2>
               <p>
                 If you have questions, feedback, or privacy-related inquiries regarding Side Screen Share, please reach out to our dedicated support team:
               </p>
