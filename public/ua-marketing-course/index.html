@@ -4476,7 +4476,12 @@
                         <p class="text-xs text-slate-500 mt-0.5">Xếp hạng theo Điểm Cơ Hội (Opportunity Score) và số tín hiệu đạt chuẩn cho ứng dụng Android trên Google Play.</p>
                     </div>
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-medium text-slate-600 flex items-center gap-1.5">
+                            <span>Đã quét:</span>
+                            <b id="seenHistoryCount" class="font-mono font-bold text-slate-900">0</b>
+                            <span>từ</span>
+                        </span>
                         <button onclick="clearHistory()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-xs font-medium text-slate-700 hover:text-rose-600 rounded-lg transition flex items-center gap-1.5 cursor-pointer" title="Xóa lịch sử từ khóa đã quét">
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
                             <span>Xóa lịch sử</span>
@@ -4519,6 +4524,127 @@
                 </div>
             </div>
         </div>
+    <!-- ================= ASO KEYWORD BLUEPRINT DETAIL MODAL ================= -->
+    <div id="detailModal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-slate-950 text-slate-100 border border-slate-800 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <!-- Modal Header -->
+            <div class="p-4 sm:p-6 bg-slate-900 border-b border-slate-800 flex items-start justify-between gap-4 flex-shrink-0">
+                <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="modalBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">ASO OPPORTUNITY</span>
+                        <span id="modalSignalsSummary" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">Đạt 5/5 Tín Hiệu Thắng</span>
+                    </div>
+                    <h3 id="modalKeywordTitle" class="text-lg sm:text-2xl font-black text-white tracking-tight truncate"></h3>
+                </div>
+                <button onclick="closeModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer flex-shrink-0" title="Đóng chi tiết">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 space-y-6">
+                <!-- Row 1: Google Play Console Metadata + Android MVP Blueprint -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Google Play Console Deliverables</div>
+                        <div>
+                            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                                <span>App Title (max 30 ký tự)</span>
+                                <span id="modalTitleLen" class="text-emerald-400 font-mono">0/30 ký tự</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div id="modalRecTitle" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono font-bold text-white truncate select-all"></div>
+                                <button onclick="copyField('modalRecTitle', this)" class="px-2.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer flex-shrink-0">Copy</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                                <span>Short Description (max 80 ký tự)</span>
+                                <span id="modalDescLen" class="text-emerald-400 font-mono">0/80 ký tự</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div id="modalShortDesc" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 truncate select-all"></div>
+                                <button onclick="copyField('modalShortDesc', this)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer flex-shrink-0">Copy</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-400 mb-1">Recommended Package Name</div>
+                            <div class="flex items-center gap-2">
+                                <div id="modalPackage" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-sky-300 truncate select-all"></div>
+                                <button onclick="copyField('modalPackage', this)" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer flex-shrink-0">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Android MVP Build Blueprint</span>
+                                <span id="modalDevTime" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-emerald-300 border border-slate-700">1-2 ngày</span>
+                            </div>
+                            <p id="modalBlueprint" class="text-xs text-slate-300 leading-relaxed"></p>
+                            <div class="text-[11px] font-mono text-slate-400 pt-1">
+                                Android SDK / API: <span id="modalApiShort" class="text-indigo-300 font-semibold"></span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800 space-y-1.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bằng chứng thực nghiệm SERP</div>
+                            <ul id="modalEvidenceList" class="text-xs text-slate-300 space-y-1.5"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: 5 Winning Signals + 5 Factor Breakdown -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-300">5 Tín hiệu thắng (Winning Signals)</div>
+                        <div id="modalWinningSignalsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Điểm cơ hội tổng hợp</span>
+                            <span id="modalFinalScore" class="text-base font-mono font-black text-emerald-400">0 / 100</span>
+                        </div>
+                        <div class="space-y-2.5 text-xs">
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><span>D · Search Demand (30%)</span><span id="barValD" class="font-mono text-white">0 / 100</span></div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="barWidthD" class="h-full bg-emerald-500 rounded-full" style="width: 0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><span>C · Difficulty Penalty (30%)</span><span id="barValC" class="font-mono text-white">0 / 100</span></div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="barWidthC" class="h-full bg-rose-500 rounded-full" style="width: 0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><span>W · Weak Competitors (20%)</span><span id="barValW" class="font-mono text-white">0 / 100</span></div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="barWidthW" class="h-full bg-amber-400 rounded-full" style="width: 0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><span>R · Search Intent (10%)</span><span id="barValR" class="font-mono text-white">0 / 100</span></div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="barWidthR" class="h-full bg-sky-400 rounded-full" style="width: 0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><span>B · Build Ease (10%)</span><span id="barValB" class="font-mono text-white">0 / 100</span></div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="barWidthB" class="h-full bg-purple-400 rounded-full" style="width: 0%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Top 5 SERP Competitors -->
+                <div class="space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Top 5 Đối Thủ Hiện Tại Trên Google Play SERP</div>
+                    <div id="modalTop5List" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 sm:px-6 bg-slate-900 border-t border-slate-800 flex items-center justify-end flex-shrink-0">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition cursor-pointer">Đóng Blueprint</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Certificate Modal for Junior UA Candidate -->
     
     <!-- ================= ENTERPRISE INTERVIEW HUB & HIRING RUBRIC MODAL ================= -->
@@ -5106,7 +5232,8 @@ var lessonQuizSession = (typeof lessonQuizSession !== 'undefined') ? lessonQuizS
             try {
                 const res = await fetch('/api/ua-course/history-stats');
                 const data = await res.json();
-                document.getElementById('seenHistoryCount').innerText = data.total_seen || 0;
+                const seenEl = document.getElementById('seenHistoryCount');
+                if (seenEl) seenEl.innerText = data.total_seen || 0;
             } catch (e) {}
         }
 
@@ -5175,7 +5302,8 @@ var lessonQuizSession = (typeof lessonQuizSession !== 'undefined') ? lessonQuizS
                     }
 
                     if (data.total_seen_history !== undefined) {
-                        document.getElementById('seenHistoryCount').innerText = data.total_seen_history;
+                        const seenEl = document.getElementById('seenHistoryCount');
+                        if (seenEl) seenEl.innerText = data.total_seen_history;
                     }
                 } else {
                     alert(data.message || "Không thể lấy dữ liệu");
