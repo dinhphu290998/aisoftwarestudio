@@ -12,10 +12,10 @@ export const DONATE_CONFIG = {
   paypalMeUrl: '', // e.g. 'https://paypal.me/aisoftwarestudio'
   // Vietnam VietQR Bank Transfer (fill bankId, accountNo & accountName to auto-render VietQR)
   vietQr: {
-    bankId: '', // e.g. 'MB', 'VCB', 'TCB', 'ACB', 'TPB', 'VPB', 'BIDV'
-    bankName: '', // e.g. 'MB Bank'
-    accountNo: '', // e.g. '0397460055'
-    accountName: '', // e.g. 'NGUYEN DINH PHU'
+    bankId: 'TCB',
+    bankName: 'Techcombank',
+    accountNo: '19034420181011',
+    accountName: 'NGUYEN DINH PHU',
     transferMemo: 'Ung ho UA Academy',
   },
   // Optional Crypto Wallet
