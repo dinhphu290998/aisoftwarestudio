@@ -8,7 +8,7 @@ export const DONATE_CONFIG = {
   contactEmail: 'aisoftwaresupport@gmail.com',
   // Global channels (paste your real URL to activate the button immediately)
   buyMeACoffeeUrl: '', // e.g. 'https://buymeacoffee.com/aisoftwarestudio'
-  kofiUrl: '', // e.g. 'https://ko-fi.com/aisoftwarestudio'
+  kofiUrl: 'https://ko-fi.com/aisoftwarestudio',
   paypalMeUrl: '', // e.g. 'https://paypal.me/aisoftwarestudio'
   // Vietnam VietQR Bank Transfer (fill bankId, accountNo & accountName to auto-render VietQR)
   vietQr: {
