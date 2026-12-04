@@ -1100,49 +1100,72 @@
     var certSpan = document.querySelector('#btnViewCertificate span');
     if (certSpan) certSpan.textContent = isEn ? 'Certificate' : 'Chứng chỉ';
 
-    // Translate Career Roadmap & Sidebar static labels cleanly
-    var exactReplacements = isEn
-      ? [
-          ['Lộ trình năng lực nghề nghiệp User Acquisition', 'User Acquisition Career Roadmap'],
-          ['Mô hình tích luỹ năng lực chuẩn Studio: Đi từ nền tảng đến Chuyên viên UA độc lập vận hành và tối ưu chiến dịch đa kênh', 'Studio-grade competency track: Go from UA fundamentals to independently scaling multi-channel mobile ad budgets.'],
-          ['Nắm vững mô hình kiếm tiền App, 6 format AdMob, thiết lập MMP Adjust/AppsFlyer & lấy GAID.', 'Master app monetization models, 6 AdMob formats, Adjust/AppsFlyer MMP setup & GAID testing.'],
-          ['Tự chạy camp Google AC $50-$100/ngày, spy SocialPeta, dựng video 15s Hook 3s & bắt bệnh camp chết.', 'Launch $50–$100/day Google AC campaigns, spy competitor winners, brief 3s hooks & diagnose 0-spend issues.'],
-          ['Tối ưu Mediation eCPM, scale ngân sách $200-$500 lúc 00:00, A/B Testing Store & Báo cáo P&L Ban Giám Đốc.', 'Optimize Mediation eCPM, scale budgets at 00:00 safely, run Store A/B tests & present Studio P&L reports.'],
-          ['Mục tiêu: Đạt chuẩn Fresher', 'Goal: Fresher UA Ready'],
-          ['Mục tiêu: Độc lập chạy & tối ưu camp', 'Goal: Independent Campaign Ops'],
-          ['Mục tiêu: Tối ưu ROAS & Scale ngân sách', 'Goal: ROAS Optimization & Scaling'],
-          ['Fresher UA Thực Chiến', 'Hands-On Fresher UA'],
-          ['Tuần 1 - 2', 'Week 1 – 2'],
-          ['Tuần 3 - 4', 'Week 3 – 4'],
-          ['Tuần 5 - 8', 'Week 5 – 8'],
-          ['Mục lục tài liệu đào tạo', 'Course Syllabus'],
-          ['Mô hình đào tạo chuẩn quốc tế cho Chuyên viên UA', 'Global Studio-Standard UA Curriculum'],
-          ['7 Chuyên đề', '7 Modules'],
-          ['Lộ trình 8 tuần', '8-Week Track'],
-          ['Giả lập 1:1', '1:1 Sandboxes'],
-        ]
-      : [];
+    // Two-way lossless translation for Career Roadmap, Sidebar & Chrome labels
+    var exactMap = [
+      ['Lộ trình năng lực nghề nghiệp User Acquisition', 'User Acquisition Career Roadmap'],
+      ['Mô hình tích luỹ năng lực chuẩn Studio: Đi từ nền tảng đến Chuyên viên UA độc lập vận hành và tối ưu chiến dịch đa kênh', 'Studio-grade competency track: Go from UA fundamentals to independently scaling multi-channel mobile ad budgets.'],
+      ['Nắm vững mô hình kiếm tiền App, 6 format AdMob, thiết lập MMP Adjust/AppsFlyer & lấy GAID.', 'Master app monetization models, 6 AdMob formats, Adjust/AppsFlyer MMP setup & GAID testing.'],
+      ['Tự chạy camp Google AC $50-$100/ngày, spy SocialPeta, dựng video 15s Hook 3s & bắt bệnh camp chết.', 'Launch $50–$100/day Google AC campaigns, spy competitor winners, brief 3s hooks & diagnose 0-spend issues.'],
+      ['Tối ưu Mediation eCPM, scale ngân sách $200-$500 lúc 00:00, A/B Testing Store & Báo cáo P&L Ban Giám Đốc.', 'Optimize Mediation eCPM, scale budgets at 00:00 safely, run Store A/B tests & present Studio P&L reports.'],
+      ['Mục tiêu: Đạt chuẩn Fresher', 'Goal: Fresher UA Ready'],
+      ['Mục tiêu: Độc lập chạy & tối ưu camp', 'Goal: Independent Campaign Ops'],
+      ['Mục tiêu: Tối ưu ROAS & Scale ngân sách', 'Goal: ROAS Optimization & Scaling'],
+      ['Fresher UA Thực Chiến', 'Hands-On Fresher UA'],
+      ['Tuần 1 - 2', 'Week 1 – 2'],
+      ['Tuần 3 - 4', 'Week 3 – 4'],
+      ['Tuần 5 - 8', 'Week 5 – 8'],
+      ['Tiến độ tích luỹ năng lực:', 'Competency Progress:'],
+      ['Tiến độ tích lũy năng lực:', 'Competency Progress:'],
+      ['Mục lục tài liệu đào tạo', 'Course Syllabus'],
+      ['Mô hình đào tạo chuẩn quốc tế cho Chuyên viên UA', 'Global Studio-Standard UA Curriculum'],
+      ['7 Chuyên đề', '7 Modules'],
+      ['Lộ trình 8 tuần', '8-Week Track'],
+      ['Giả lập 1:1', '1:1 Sandboxes'],
+      ['Tài Nguyên Sát Hạch & Thực Chiến', 'Assessment & Studio Resources'],
+      ['Bộ câu hỏi phỏng vấn tuyển dụng', 'UA Hiring Interview Bank'],
+      ['15 Câu Sát Sườn', '15 Real Q&A'],
+      ['Quy trình chuẩn Studio (5 giai đoạn)', '5-Stage Studio UA SOP'],
+      ['SOP Thực Tế', 'Production SOP'],
+      ['Kỳ thi sát hạch chuẩn quốc tế', 'Global UA Certification Exam'],
+    ];
+
+    document.querySelectorAll('#tabContent-ua-academy h3, #tabContent-ua-academy p, #tabContent-ua-academy span, #tabContent-ua-academy div, #tabContent-ua-academy button, header span').forEach(function (el) {
+      if (el.children.length > 0) return;
+      if (!isEn) {
+        if (el.dataset && el.dataset.uaViOrig !== undefined) {
+          el.textContent = el.dataset.uaViOrig;
+        }
+        return;
+      }
+      var raw = el.dataset && el.dataset.uaViOrig !== undefined ? el.dataset.uaViOrig : (el.textContent || '');
+      var txt = raw.trim();
+      if (!txt) return;
+      var translated = null;
+      for (var i = 0; i < exactMap.length; i++) {
+        if (txt === exactMap[i][0]) {
+          translated = exactMap[i][1];
+          break;
+        }
+      }
+      if (!translated) {
+        if (txt.startsWith('Tất Cả (')) translated = txt.replace('Tất Cả', 'All');
+        else if (/^\d+\s+Bài$/.test(txt)) translated = txt.replace('Bài', 'Lessons');
+        else if (txt === 'Lý thuyết') translated = 'Theory';
+        else if (txt === 'Thực hành') translated = 'Lab';
+        else if (txt.startsWith('Cấp độ: Trainee') || txt.startsWith('Trạng thái: Trainee')) translated = 'Track: Trainee / Intern UA (Month 1)';
+        else if (txt.startsWith('Cấp độ: Fresher')) translated = 'Track: Hands-On Fresher UA (Month 1–2)';
+        else if (txt.startsWith('Cấp độ: Certified')) translated = 'Track: Certified Junior UA (Month 2–3)';
+        else if (txt.indexOf('Cần thêm ') === 0 || txt.indexOf('Cần 500 XP') === 0) translated = 'Earn XP from lessons & quizzes to unlock the next UA milestone';
+      }
+      if (translated !== null) {
+        if (el.dataset && el.dataset.uaViOrig === undefined) {
+          el.dataset.uaViOrig = raw;
+        }
+        el.textContent = translated;
+      }
+    });
 
     if (isEn) {
-      document.querySelectorAll('#tabContent-ua-academy h3, #tabContent-ua-academy p, #tabContent-ua-academy span, #tabContent-ua-academy div, header span').forEach(function (el) {
-        if (el.children.length > 0 || !el.textContent) return;
-        var txt = el.textContent.trim();
-        for (var i = 0; i < exactReplacements.length; i++) {
-          if (txt === exactReplacements[i][0]) {
-            el.textContent = exactReplacements[i][1];
-            return;
-          }
-        }
-        if (txt.startsWith('Tất Cả (')) el.textContent = txt.replace('Tất Cả', 'All');
-        else if (txt.endsWith(' Bài')) el.textContent = txt.replace(' Bài', ' Lessons');
-        else if (txt === 'Lý thuyết') el.textContent = 'Theory';
-        else if (txt === 'Thực hành') el.textContent = 'Lab';
-        else if (txt.startsWith('Cấp độ: Trainee')) el.textContent = 'Track: Trainee / Intern UA (Month 1)';
-        else if (txt.startsWith('Cấp độ: Fresher')) el.textContent = 'Track: Hands-On Fresher UA (Month 1–2)';
-        else if (txt.startsWith('Cấp độ: Certified')) el.textContent = 'Track: Certified Junior UA (Month 2–3)';
-        else if (txt.indexOf('Cần thêm ') === 0) el.textContent = 'Complete lessons & quizzes to unlock the next UA career milestone';
-      });
-
       var tree = document.getElementById('academySyllabusTree');
       if (tree) {
         Object.keys(EN_MODULE_TITLES).forEach(function (id) {
