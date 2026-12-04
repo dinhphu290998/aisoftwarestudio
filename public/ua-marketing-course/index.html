@@ -69,8 +69,25 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <style>
+        @media print {
+            body * { visibility: hidden !important; }
+            #uaCertPrintableSheet, #uaCertPrintableSheet * { visibility: visible !important; }
+            #uaCertPrintableSheet {
+                position: fixed !important;
+                inset: 0 !important;
+                margin: auto !important;
+                width: 100% !important;
+                max-width: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .ua-cert-no-print { display: none !important; }
+        }
+        .font-diploma { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -5182,47 +5199,147 @@
         </div>
     </div>
 
-<div id="academyCertModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white border-4 border-[#ffc800] rounded-3xl max-w-2xl w-full p-8 shadow-2xl relative text-center space-y-6">
-            <div class="space-y-1">
-                <div class="text-xs font-black uppercase tracking-widest text-amber-600">MOBILE APP GROWTH ACADEMY • GLOBAL STANDARD</div>
-                <h3 class="text-2xl font-black text-slate-900">CHỨNG NHẬN CHUYÊN VIÊN JUNIOR USER ACQUISITION</h3>
-                <div class="text-xs text-slate-500 font-mono">Mã xác thực: CERT-UA-2026-PRO-ACADEMY</div>
-            </div>
-
-            <div class="py-4 border-y border-slate-200 space-y-3">
-                <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Chứng nhận trao tặng học viên:</div>
-                <div class="max-w-md mx-auto">
-                    <input type="text" id="certCandidateNameInput" value="Học Viên User Acquisition" class="text-center text-2xl sm:text-3xl font-black text-slate-900 border-b-2 border-indigo-300 focus:border-indigo-600 focus:outline-none bg-transparent px-2 py-1 w-full" placeholder="Nhập họ và tên để in chứng chỉ...">
-                    <div class="text-[11px] text-slate-400 mt-1">💡 Bạn có thể nhấp vào để chỉnh sửa họ tên của mình in trên chứng chỉ</div>
+<div id="academyCertModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[9995] hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="w-full max-w-4xl my-auto space-y-4">
+            <!-- Action Bar (Hidden when printing) -->
+            <div class="ua-cert-no-print flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-slate-900/95 border border-white/15 text-white shadow-xl">
+                <div class="flex items-center gap-2.5 text-xs">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span class="font-semibold text-slate-200">Click the name on the certificate below to customize your full name before downloading.</span>
                 </div>
-                <div class="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed font-medium">
-                    Đã hoàn thành xuất sắc toàn diện 15 bài học chuyên sâu theo mô hình EdTech chuẩn quốc tế, nắm vững toàn diện quy trình Setup tracking MMP, Bidding tCPA/tROAS, Phân tích phễu D0, Creative Video và Scale Ngân sách.
-                </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-3 text-left text-xs bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 font-mono">
-                <div>
-                    <div class="text-[10px] text-slate-500 font-semibold">CẤP BẬC ĐẠT ĐƯỢC:</div>
-                    <div class="text-amber-600 font-black mt-0.5">Junior UA App</div>
-                </div>
-                <div>
-                    <div class="text-[10px] text-slate-500 font-semibold">ĐIỂM TỔNG KẾT:</div>
-                    <div id="certFinalXpText" class="text-[#58cc02] font-black mt-0.5">2,500 / 2,500 XP</div>
-                </div>
-                <div>
-                    <div class="text-[10px] text-slate-500 font-semibold">NGÀY CẤP:</div>
-                    <div class="text-slate-800 font-bold mt-0.5">29/11/2026</div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="downloadCertificatePng()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-xs inline-flex items-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        <span>Download HD PNG</span>
+                    </button>
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+                        <span>Print / PDF</span>
+                    </button>
+                    <button type="button" onclick="closeCertificateModal()" aria-label="Close certificate" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white font-bold text-xs cursor-pointer transition">
+                        Close &times;
+                    </button>
                 </div>
             </div>
 
-            <div class="flex items-center justify-center gap-3 pt-2">
-                <button onclick="window.print()" class="px-6 py-2.5 rounded-2xl bg-[#58cc02] hover:bg-[#61e002] border-b-4 border-[#46a302] text-white font-black text-xs shadow-sm cursor-pointer active:translate-y-0.5 active:border-b-2 transition">
-                    🖨️ In Chứng Chỉ (PDF)
-                </button>
-                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 border-b-4 border-slate-300 text-slate-700 font-bold text-xs cursor-pointer active:translate-y-0.5 active:border-b-2 transition">
-                    Đóng
-                </button>
+            <!-- Authentic Global English Diploma Frame -->
+            <div id="uaCertPrintableSheet" class="relative bg-[#fcfbf7] text-slate-900 rounded-2xl shadow-2xl overflow-hidden p-3 sm:p-5 border border-[#d6c396]">
+                <!-- Outer Deep Navy Structural Frame -->
+                <div class="relative border-[3px] border-[#0f172a] p-1.5 sm:p-2">
+                    <!-- Inner Metallic Gold Hairline Border -->
+                    <div class="relative border border-[#c89b3c] px-6 py-8 sm:px-12 sm:py-10 bg-[radial-gradient(circle_at_top_center,rgba(200,155,60,0.08),transparent_65%)] overflow-hidden">
+                        <!-- Ornamental Gold Corner Brackets -->
+                        <svg class="absolute top-2.5 left-2.5 w-8 h-8 text-[#c89b3c]" viewBox="0 0 32 32" fill="none"><path d="M2 22V2H22M6 16V6H16" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <svg class="absolute top-2.5 right-2.5 w-8 h-8 text-[#c89b3c]" viewBox="0 0 32 32" fill="none"><path d="M30 22V2H10M26 16V6H16" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <svg class="absolute bottom-2.5 left-2.5 w-8 h-8 text-[#c89b3c]" viewBox="0 0 32 32" fill="none"><path d="M2 10V30H22M6 16V26H16" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <svg class="absolute bottom-2.5 right-2.5 w-8 h-8 text-[#c89b3c]" viewBox="0 0 32 32" fill="none"><path d="M30 10V30H10M26 16V26H16" stroke="currentColor" stroke-width="1.6"/></svg>
+
+                        <!-- Subtle Center Security Watermark -->
+                        <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.035]">
+                            <svg class="w-80 h-80 text-[#0f172a]" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+                                <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M100 32 L52 152 H68 L100 72 L132 152 H148 L100 32Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+
+                        <!-- Top Institution Header -->
+                        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#e5dcc5]">
+                            <div class="flex items-center gap-3 text-left">
+                                <img src="/ai-software-studio-logo.png" alt="AI Software Studio" class="w-11 h-11 rounded-xl border border-[#c89b3c]/50 shadow-xs" />
+                                <div>
+                                    <div class="text-xs font-extrabold tracking-[0.22em] text-[#0f172a] uppercase">AI SOFTWARE STUDIO</div>
+                                    <div class="text-[11px] font-semibold tracking-[0.14em] text-[#9a7322] uppercase mt-0.5">UA Growth Academy · Global Standard</div>
+                                </div>
+                            </div>
+                            <div class="text-right font-mono text-[10.5px] text-slate-500 space-y-0.5">
+                                <div>CREDENTIAL ID: <span id="certCredentialId" class="font-bold text-[#0f172a]">AISS-UA-2026-84F2</span></div>
+                                <div>ISSUED: <span id="certIssueDateText" class="font-bold text-slate-800">December 4, 2026</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Main Diploma Proclamation -->
+                        <div class="relative z-10 text-center py-7 sm:py-8 space-y-4">
+                            <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.32em] text-[#9a7322]">
+                                Certificate of Professional Achievement
+                            </div>
+
+                            <h3 class="font-diploma text-2xl sm:text-4xl font-bold text-[#0f172a] tracking-tight leading-tight">
+                                Mobile App User Acquisition Specialist
+                            </h3>
+
+                            <div class="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500 pt-1">
+                                This certificate is proudly presented to
+                            </div>
+
+                            <!-- Editable Full Name Field -->
+                            <div class="max-w-xl mx-auto pt-1 pb-2">
+                                <input
+                                    type="text"
+                                    id="certCandidateNameInput"
+                                    value="Your Full Name"
+                                    oninput="updateCertificateDynamicMeta()"
+                                    aria-label="Recipient Full Name"
+                                    placeholder="Enter Your Full Name"
+                                    class="font-diploma text-center text-3xl sm:text-5xl font-bold text-[#0f172a] border-b-2 border-[#c89b3c]/70 hover:border-[#c89b3c] focus:border-[#0f172a] focus:outline-none bg-transparent px-3 py-1.5 w-full tracking-tight transition"
+                                />
+                            </div>
+
+                            <p class="text-xs sm:text-[13.5px] text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                                for successfully completing the comprehensive <strong class="text-slate-900">7-Module Mobile App User Acquisition &amp; Growth Engineering</strong> curriculum, demonstrating verified studio-level proficiency across Google App Campaigns (tCPI/tCPA/tROAS), Meta Advantage+ App Campaigns, TikTok Spark Ads, MMP Attribution, iOS SKAN 4.0, Creative Testing, ASO, Ad Mediation, and Studio P&amp;L.
+                            </p>
+
+                            <!-- Competency Strip -->
+                            <div class="flex flex-wrap items-center justify-center gap-1.5 pt-2">
+                                <span class="px-2.5 py-1 rounded-md bg-[#0f172a]/[0.05] border border-[#0f172a]/10 text-[10px] font-mono font-semibold text-slate-700">Google AC (tCPI/tROAS)</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#0f172a]/[0.05] border border-[#0f172a]/10 text-[10px] font-mono font-semibold text-slate-700">Meta AAA &amp; TikTok</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#0f172a]/[0.05] border border-[#0f172a]/10 text-[10px] font-mono font-semibold text-slate-700">MMP &amp; iOS SKAN 4.0</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#0f172a]/[0.05] border border-[#0f172a]/10 text-[10px] font-mono font-semibold text-slate-700">ASO &amp; Mediation P&amp;L</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Executive Footer: Signature + Gold Foil Seal + Verification -->
+                        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 items-end gap-6 pt-6 border-t border-[#e5dcc5]">
+                            <!-- Signature Column -->
+                            <div class="text-center sm:text-left space-y-1">
+                                <svg class="h-10 w-40 mx-auto sm:mx-0 text-[#0f172a]" viewBox="0 0 220 60" fill="none">
+                                    <path d="M12 44 C26 12, 42 10, 46 38 C50 52, 62 18, 76 28 C84 34, 88 44, 102 30 C114 18, 122 42, 138 32 C152 24, 162 36, 204 28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M22 48 Q108 42 192 45" stroke="#c89b3c" stroke-width="1" stroke-linecap="round"/>
+                                </svg>
+                                <div class="text-xs font-extrabold text-[#0f172a] tracking-wide">NGUYEN DINH PHU</div>
+                                <div class="text-[10.5px] text-slate-500 font-medium">Founder &amp; CEO, AI Software Studio JSC</div>
+                            </div>
+
+                            <!-- Official Embossed Gold Seal -->
+                            <div class="flex flex-col items-center justify-center">
+                                <svg class="w-20 h-20 drop-shadow-sm" viewBox="0 0 120 120" fill="none">
+                                    <defs>
+                                        <linearGradient id="certGoldSeal" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#f6d365"/>
+                                            <stop offset="50%" stop-color="#c89b3c"/>
+                                            <stop offset="100%" stop-color="#8c6318"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M44 82 L36 114 L52 104 L60 116 L60 84 Z" fill="#1e293b"/>
+                                    <path d="M76 82 L84 114 L68 104 L60 116 L60 84 Z" fill="#0f172a"/>
+                                    <circle cx="60" cy="54" r="38" fill="url(#certGoldSeal)"/>
+                                    <circle cx="60" cy="54" r="32" fill="none" stroke="#fff7d6" stroke-width="1.4" stroke-dasharray="3 2"/>
+                                    <circle cx="60" cy="54" r="25" fill="#0f172a"/>
+                                    <text x="60" y="51" text-anchor="middle" fill="#f6d365" font-family="Inter,sans-serif" font-size="9" font-weight="800" letter-spacing="1.2">VERIFIED</text>
+                                    <text x="60" y="63" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700">2026</text>
+                                </svg>
+                            </div>
+
+                            <!-- Credential Standing Column -->
+                            <div class="text-center sm:text-right space-y-1 font-mono text-[11px]">
+                                <div class="text-[10px] uppercase tracking-wider text-slate-500">Credential Standing</div>
+                                <div id="certStandingText" class="text-xs font-extrabold text-[#9a7322] font-sans">Certified UA Growth Specialist</div>
+                                <div id="certFinalXpText" class="text-[11px] font-bold text-emerald-700">0 / 2,500 XP</div>
+                                <div class="text-[10px] text-slate-400">aisoftwarestudio.co/ua-marketing-course</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -14534,18 +14651,242 @@ function renderSocialPetaWorkspace() {
     `).join('');
 }
 
-/* ---------------- CERTIFICATE MODAL ---------------- */
+/* ---------------- CERTIFICATE MODAL (GLOBAL ENGLISH HD DIPLOMA) ---------------- */
+function computeCertSerial(name) {
+    const clean = (name || 'STUDENT').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let hash = 2166136261;
+    for (let i = 0; i < clean.length; i++) {
+        hash ^= clean.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+    }
+    const hex = (hash >>> 0).toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+    const yr = new Date().getFullYear();
+    return `AISS-UA-${yr}-${hex}`;
+}
+
+function updateCertificateDynamicMeta() {
+    const input = document.getElementById('certCandidateNameInput');
+    const name = (input && input.value.trim()) ? input.value.trim() : 'Your Full Name';
+    try { localStorage.setItem('ua_cert_student_name', name); } catch (e) {}
+    const idEl = document.getElementById('certCredentialId');
+    if (idEl) idEl.innerText = computeCertSerial(name);
+}
+
 function openCertificateModal() {
     const modal = document.getElementById('academyCertModal');
     if (!modal) return;
+
+    const input = document.getElementById('certCandidateNameInput');
+    if (input) {
+        try {
+            const saved = localStorage.getItem('ua_cert_student_name');
+            if (saved && saved !== 'Học Viên User Acquisition') input.value = saved;
+        } catch (e) {}
+    }
+
+    const xp = (typeof uaAcademyState !== 'undefined' && uaAcademyState.xp) ? uaAcademyState.xp : 0;
     const certXp = document.getElementById('certFinalXpText');
-    if (certXp) certXp.innerText = `${uaAcademyState.xp.toLocaleString()} / 2,500 XP`;
+    if (certXp) certXp.innerText = `${xp.toLocaleString('en-US')} / 2,500 XP`;
+
+    const standing = document.getElementById('certStandingText');
+    if (standing) {
+        if (xp >= 2000) standing.innerText = 'Senior-Ready UA Specialist (Honors)';
+        else if (xp >= 1000) standing.innerText = 'Certified Junior UA Specialist';
+        else standing.innerText = 'Certified UA Growth Specialist';
+    }
+
+    const dateEl = document.getElementById('certIssueDateText');
+    if (dateEl) {
+        dateEl.innerText = new Date().toLocaleDateString('en-US', {
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+        });
+    }
+
+    updateCertificateDynamicMeta();
     modal.classList.remove('hidden');
 }
 
 function closeCertificateModal() {
     const modal = document.getElementById('academyCertModal');
     if (modal) modal.classList.add('hidden');
+}
+
+function downloadCertificatePng() {
+    const input = document.getElementById('certCandidateNameInput');
+    const studentName = (input && input.value.trim()) ? input.value.trim() : 'Your Full Name';
+    const serial = computeCertSerial(studentName);
+    const issueDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const xp = (typeof uaAcademyState !== 'undefined' && uaAcademyState.xp) ? uaAcademyState.xp : 0;
+    const standing = xp >= 2000 ? 'Senior-Ready UA Specialist (Honors)' : (xp >= 1000 ? 'Certified Junior UA Specialist' : 'Certified UA Growth Specialist');
+
+    const W = 2000, H = 1414;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Parchment background
+    ctx.fillStyle = '#fcfbf7';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle radial top gold wash
+    const grad = ctx.createRadialGradient(W / 2, 180, 60, W / 2, 420, 950);
+    grad.addColorStop(0, 'rgba(200,155,60,0.11)');
+    grad.addColorStop(1, 'rgba(252,251,247,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer navy frame & inner gold frame
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(58, 58, W - 116, H - 116);
+
+    ctx.strokeStyle = '#c89b3c';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(82, 82, W - 164, H - 164);
+
+    // Corner gold brackets
+    const drawCorner = (x, y, sx, sy) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(sx, sy);
+        ctx.strokeStyle = '#c89b3c';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, 52); ctx.lineTo(0, 0); ctx.lineTo(52, 0);
+        ctx.moveTo(14, 36); ctx.lineTo(14, 14); ctx.lineTo(36, 14);
+        ctx.stroke();
+        ctx.restore();
+    };
+    drawCorner(102, 102, 1, 1);
+    drawCorner(W - 102, 102, -1, 1);
+    drawCorner(102, H - 102, 1, -1);
+    drawCorner(W - 102, H - 102, -1, -1);
+
+    // Header Institution
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 28px Inter, Arial, sans-serif';
+    ctx.fillText('AI SOFTWARE STUDIO', 148, 180);
+    ctx.fillStyle = '#9a7322';
+    ctx.font = '700 20px Inter, Arial, sans-serif';
+    ctx.fillText('UA GROWTH ACADEMY  ·  GLOBAL STANDARD', 148, 214);
+
+    // Header Credential Meta
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 20px Consolas, monospace';
+    ctx.fillText('CREDENTIAL ID: ' + serial, W - 148, 180);
+    ctx.fillText('ISSUED: ' + issueDate.toUpperCase(), W - 148, 214);
+
+    // Top divider
+    ctx.strokeStyle = '#e5dcc5';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(148, 254); ctx.lineTo(W - 148, 254); ctx.stroke();
+
+    // Proclamation
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#9a7322';
+    ctx.font = '700 24px Inter, Arial, sans-serif';
+    ctx.fillText('CERTIFICATE OF PROFESSIONAL ACHIEVEMENT', W / 2, 345);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 68px "Playfair Display", Georgia, serif';
+    ctx.fillText('Mobile App User Acquisition Specialist', W / 2, 442);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 22px Inter, Arial, sans-serif';
+    ctx.fillText('THIS CERTIFICATE IS PROUDLY PRESENTED TO', W / 2, 530);
+
+    // Recipient Name
+    ctx.fillStyle = '#0f172a';
+    const nameFontSize = studentName.length > 26 ? 68 : 88;
+    ctx.font = '700 ' + nameFontSize + 'px "Playfair Display", Georgia, serif';
+    ctx.fillText(studentName, W / 2, 650);
+
+    // Gold underline under name
+    ctx.strokeStyle = '#c89b3c';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 420, 682); ctx.lineTo(W / 2 + 420, 682); ctx.stroke();
+
+    // Citation lines
+    ctx.fillStyle = '#334155';
+    ctx.font = '500 25px Inter, Arial, sans-serif';
+    ctx.fillText('for successfully completing the comprehensive 7-Module Mobile App User Acquisition & Growth Engineering', W / 2, 756);
+    ctx.fillText('curriculum, demonstrating studio-grade proficiency across Google App Campaigns (tCPI/tCPA/tROAS),', W / 2, 798);
+    ctx.fillText('Meta Advantage+ App Campaigns, TikTok Spark Ads, MMP Attribution, iOS SKAN 4.0, ASO & Studio P&L.', W / 2, 840);
+
+    // Competency pill bar
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 20px Consolas, monospace';
+    ctx.fillText('GOOGLE AC   ·   META AAA   ·   TIKTOK ADS   ·   MMP & SKAN 4.0   ·   ASO & MEDIATION P&L', W / 2, 916);
+
+    // Footer divider
+    ctx.strokeStyle = '#e5dcc5';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(148, 995); ctx.lineTo(W - 148, 995); ctx.stroke();
+
+    // Signature Left
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(165, 1140);
+    ctx.bezierCurveTo(195, 1060, 235, 1065, 248, 1130);
+    ctx.bezierCurveTo(260, 1165, 290, 1085, 322, 1108);
+    ctx.bezierCurveTo(350, 1126, 375, 1130, 465, 1105);
+    ctx.stroke();
+    ctx.strokeStyle = '#c89b3c';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(155, 1165); ctx.lineTo(485, 1165); ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 24px Inter, Arial, sans-serif';
+    ctx.fillText('NGUYEN DINH PHU', 155, 1205);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 20px Inter, Arial, sans-serif';
+    ctx.fillText('Founder & CEO, AI Software Studio JSC', 155, 1238);
+
+    // Center Gold Seal
+    const sealGrad = ctx.createLinearGradient(W / 2 - 80, 1040, W / 2 + 80, 1200);
+    sealGrad.addColorStop(0, '#f6d365');
+    sealGrad.addColorStop(0.5, '#c89b3c');
+    sealGrad.addColorStop(1, '#8c6318');
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.moveTo(W / 2 - 36, 1190); ctx.lineTo(W / 2 - 52, 1275); ctx.lineTo(W / 2 - 14, 1245); ctx.lineTo(W / 2, 1278); ctx.lineTo(W / 2 + 14, 1245); ctx.lineTo(W / 2 + 52, 1275); ctx.lineTo(W / 2 + 36, 1190); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = sealGrad;
+    ctx.beginPath(); ctx.arc(W / 2, 1130, 82, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(W / 2, 1130, 56, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f6d365';
+    ctx.font = '800 18px Inter, Arial, sans-serif';
+    ctx.fillText('VERIFIED', W / 2, 1126);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 18px Consolas, monospace';
+    ctx.fillText(String(new Date().getFullYear()), W / 2, 1152);
+
+    // Right Credential Box
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 19px Consolas, monospace';
+    ctx.fillText('CREDENTIAL STANDING', W - 155, 1110);
+    ctx.fillStyle = '#9a7322';
+    ctx.font = '800 24px Inter, Arial, sans-serif';
+    ctx.fillText(standing, W - 155, 1148);
+    ctx.fillStyle = '#047857';
+    ctx.font = '700 22px Consolas, monospace';
+    ctx.fillText(xp.toLocaleString('en-US') + ' / 2,500 XP', W - 155, 1184);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 19px Consolas, monospace';
+    ctx.fillText('aisoftwarestudio.co/ua-marketing-course', W - 155, 1222);
+
+    const safeFile = studentName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ua-specialist';
+    const link = document.createElement('a');
+    link.download = 'AI-Software-Studio-UA-Certificate-' + safeFile + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
 }
 
 
