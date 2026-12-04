@@ -155,18 +155,7 @@ export function UaGlobalDonate({ locale, compact = false }: UaGlobalDonateProps)
               </a>
             )}
 
-            {DONATE_CONFIG.kofiUrl && (
-            <a
-              href={DONATE_CONFIG.kofiUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-xl bg-[#29abe0] hover:bg-[#1e9cd0] text-white font-bold text-xs inline-flex items-center gap-1.5 transition"
-            >
-              <Coffee className="w-3.5 h-3.5" />
-              <span>Support on Ko-fi</span>
-            </a>
-          )}
-          {DONATE_CONFIG.paypalMeUrl && (
+            {DONATE_CONFIG.paypalMeUrl && (
               <a
                 href={DONATE_CONFIG.paypalMeUrl}
                 target="_blank"
