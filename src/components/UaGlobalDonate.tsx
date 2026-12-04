@@ -8,9 +8,11 @@ import { DONATE_CONFIG, getVietQrImageUrl, hasAnyDonateChannel, type UaLocale } 
 interface UaGlobalDonateProps {
   locale: UaLocale;
   compact?: boolean;
+  variant?: 'full' | 'compact' | 'sidebar';
 }
 
-export function UaGlobalDonate({ locale, compact = false }: UaGlobalDonateProps) {
+export function UaGlobalDonate({ locale, compact = false, variant }: UaGlobalDonateProps) {
+  const mode = variant || (compact ? 'compact' : 'full');
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const isVi = locale === 'vi';
   const vietQrUrl = getVietQrImageUrl();
@@ -27,8 +29,122 @@ export function UaGlobalDonate({ locale, compact = false }: UaGlobalDonateProps)
     }
   };
 
+  // Prominent high-visibility Right Sidebar Card (Ko-fi + VietQR)
+  if (mode === 'sidebar') {
+    return (
+      <section
+        aria-label={isVi ? 'Ủng hộ khóa học UA' : 'Support UA Growth Academy'}
+        className="rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-amber-500/15 via-[#13100b] to-[#0b0c10] p-5 space-y-4 shadow-2xl shadow-amber-500/10 relative overflow-hidden"
+      >
+        <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-amber-400/20 blur-2xl pointer-events-none" />
+
+        <div className="space-y-1.5 relative z-10">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
+            <Heart className="w-3.5 h-3.5 text-amber-400 fill-amber-400/40" />
+            <span>{isVi ? 'Ủng Hộ Khóa Học Miễn Phí' : 'Support Free UA Academy'}</span>
+          </div>
+          <h3 className="text-base font-extrabold text-white leading-snug pt-0.5">
+            {isVi ? 'Mời đội ngũ 1 ly cà phê ☕' : 'Buy the Team a Coffee ☕'}
+          </h3>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            {isVi
+              ? 'Giúp AI Software Studio duy trì server, giả lập Ads 1:1 và tài liệu UA miễn phí 100%.'
+              : 'Help keep all 29 UA lessons, 1:1 Ads simulators & SEO guides 100% free worldwide.'}
+          </p>
+        </div>
+
+        {/* Global 1-Click Ko-fi / PayPal */}
+        <div className="space-y-2 relative z-10">
+          {DONATE_CONFIG.kofiUrl && (
+            <a
+              href={DONATE_CONFIG.kofiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/25"
+            >
+              <Coffee className="w-4 h-4" />
+              <span>{isVi ? 'Ủng hộ quốc tế qua Ko-fi' : 'Support on Ko-fi (Card / PayPal)'}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+          {DONATE_CONFIG.buyMeACoffeeUrl && (
+            <a
+              href={DONATE_CONFIG.buyMeACoffeeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition"
+            >
+              <Coffee className="w-4 h-4" />
+              <span>Buy Me a Coffee</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+          {DONATE_CONFIG.paypalMeUrl && (
+            <a
+              href={DONATE_CONFIG.paypalMeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-xs flex items-center justify-center gap-2 transition"
+            >
+              <CreditCard className="w-4 h-4" />
+              <span>Donate with PayPal</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
+
+        {/* Vietnam VietQR Compact Card */}
+        {vietQrUrl && (
+          <div className="p-3.5 rounded-xl bg-black/50 border border-white/10 space-y-3 relative z-10">
+            <div className="flex items-center justify-between text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5">
+                <QrCode className="w-3.5 h-3.5" />
+                <span>{isVi ? 'Quét VietQR (Việt Nam)' : 'Vietnam Bank (VietQR)'}</span>
+              </span>
+              <span className="text-slate-400 font-mono">{DONATE_CONFIG.vietQr.bankName}</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={vietQrUrl}
+                alt={`VietQR ${DONATE_CONFIG.vietQr.bankName}`}
+                className="w-24 h-24 rounded-lg bg-white p-1 object-contain shrink-0 shadow"
+              />
+              <div className="space-y-1.5 min-w-0 flex-1 text-xs">
+                <div className="font-bold text-white truncate">{DONATE_CONFIG.vietQr.accountName}</div>
+                <code className="block font-mono text-xs font-extrabold text-emerald-300 tracking-tight">
+                  {DONATE_CONFIG.vietQr.accountNo}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('sidebar-bank', DONATE_CONFIG.vietQr.accountNo)}
+                  className="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer transition"
+                >
+                  {copiedField === 'sidebar-bank' ? (
+                    <Check className="w-3 h-3 text-emerald-300" />
+                  ) : (
+                    <Copy className="w-3 h-3" />
+                  )}
+                  <span>{copiedField === 'sidebar-bank' ? (isVi ? 'Đã chép STK' : 'Copied!') : (isVi ? 'Copy STK' : 'Copy Account')}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <Link
+          href={donateHref}
+          className="block text-center text-[11px] text-amber-300/90 hover:text-amber-200 font-semibold underline underline-offset-2 relative z-10"
+        >
+          {isVi ? 'Xem trang Ủng hộ & Tài trợ đầy đủ →' : 'View Full Support & Sponsorship Page →'}
+        </Link>
+      </section>
+    );
+  }
+
   // Ultra-clean 1-row bar for embedding at bottom of articles
-  if (compact) {
+  if (mode === 'compact') {
     return (
       <section
         aria-label={isVi ? 'Ủng hộ khóa học UA' : 'Support UA Academy'}

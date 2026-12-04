@@ -249,8 +249,10 @@ export function UaKbArticleView({ article, initialLocale }: UaKbArticleViewProps
           <UaGlobalDonate locale={locale} compact />
         </div>
 
-        {/* Right Sidebar: Interactive Simulator CTA + Related Questions */}
+        {/* Right Sidebar: Prominent Donate Card + Interactive Simulator CTA + Related Questions */}
         <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <UaGlobalDonate locale={locale} variant="sidebar" />
+
           {/* Interactive Lab Deep Link */}
           <div className="rounded-2xl border border-indigo-500/35 bg-gradient-to-br from-indigo-950/60 to-[#0b0c10] p-6 space-y-4">
             <div className="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider">

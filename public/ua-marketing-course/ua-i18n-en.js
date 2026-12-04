@@ -959,6 +959,96 @@
     }
   }
 
+  var KOFI_URL = 'https://ko-fi.com/aisoftwarestudio';
+  var VIETQR_IMG = 'https://img.vietqr.io/image/TCB-19034420181011-compact2.png?addInfo=Ung%20ho%20UA%20Academy&accountName=NGUYEN%20DINH%20PHU';
+  var BANK_ACCOUNT_NO = '19034420181011';
+  var donateOpen = false;
+
+  function renderFloatingDonateWidget(lang) {
+    var isEn = lang === 'en';
+    var root = document.getElementById('uaFloatingDonateRoot');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'uaFloatingDonateRoot';
+      root.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:Inter,-apple-system,sans-serif;';
+      document.body.appendChild(root);
+    }
+
+    var donatePageHref = isEn ? '/ua-marketing-course/donate' : '/ua-marketing-course/vi/donate';
+
+    var cardHtml = donateOpen ? (
+      '<div style="width:min(360px,calc(100vw - 32px));background:linear-gradient(145deg,#0f172a 0%,#090d16 100%);color:#f8fafc;border:1.5px solid rgba(251,191,36,0.55);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.06);overflow:hidden;">' +
+        '<div style="padding:14px 16px;background:linear-gradient(90deg,rgba(245,158,11,0.18),rgba(249,115,22,0.08));border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+            '<img src="/ai-software-studio-logo.png" alt="AI Software Studio" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);" />' +
+            '<div>' +
+              '<div style="font-size:13px;font-weight:800;color:#ffffff;line-height:1.2;">' + (isEn ? 'Support UA Growth Academy' : 'Ủng Hộ UA Growth Academy') + '</div>' +
+              '<div style="font-size:11px;color:#fcd34d;font-weight:600;">' + (isEn ? 'Keep 29 labs &amp; simulators 100% free' : 'Duy trì 29 bài học &amp; giả lập miễn phí') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="uaDonateCloseBtn" aria-label="Close" style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>' +
+        '</div>' +
+        '<div style="padding:15px 16px;display:flex;flex-direction:column;gap:12px;">' +
+          '<a href="' + KOFI_URL + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border-radius:12px;background:linear-gradient(90deg,#fbbf24,#f97316);color:#0f172a;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 8px 20px rgba(245,158,11,0.28);">' +
+            '<span>&#9749;</span>' +
+            '<span>' + (isEn ? 'Support on Ko-fi (Card / PayPal)' : 'Ủng hộ quốc tế qua Ko-fi (Thẻ / PayPal)') + '</span>' +
+            '<span style="font-size:12px;">&#8599;</span>' +
+          '</a>' +
+          '<div style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:12px;">' +
+            '<img src="' + VIETQR_IMG + '" alt="VietQR Techcombank" style="width:94px;height:94px;border-radius:10px;background:#ffffff;padding:4px;object-fit:contain;flex-shrink:0;" />' +
+            '<div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;">' +
+              '<div style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#34d399;">' + (isEn ? 'Vietnam Bank · VietQR 24/7' : 'Chuyển khoản VN · VietQR 24/7') + '</div>' +
+              '<div style="font-size:12px;font-weight:700;color:#ffffff;">Techcombank</div>' +
+              '<div style="font-size:11px;color:#cbd5e1;font-weight:600;">NGUYEN DINH PHU</div>' +
+              '<div style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:800;color:#6ee7b7;">1903 4420 1810 11</div>' +
+              '<button type="button" id="uaDonateCopyStkBtn" style="margin-top:2px;align-self:flex-start;padding:4px 10px;border-radius:8px;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.16);color:#a7f3d0;font-size:11px;font-weight:700;cursor:pointer;">' + (isEn ? 'Copy Account No.' : 'Copy số tài khoản') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#94a3b8;padding-top:2px;">' +
+            '<span>' + (isEn ? '100% voluntary · Zero paywalls' : 'Hoàn toàn tự nguyện · Miễn phí 100%') + '</span>' +
+            '<a href="' + donatePageHref + '" style="color:#fcd34d;font-weight:700;text-decoration:underline;">' + (isEn ? 'Full page' : 'Trang chi tiết') + '</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    ) : '';
+
+    var triggerHtml =
+      '<button type="button" id="uaDonateFabBtn" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9999px;border:1.5px solid rgba(251,191,36,0.7);background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);color:#fef3c7;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(15,23,42,0.42),0 0 22px rgba(245,158,11,0.28);transition:transform 0.15s ease;">' +
+        '<span style="width:8px;height:8px;border-radius:9999px;background:#fbbf24;box-shadow:0 0 10px #fbbf24;display:inline-block;"></span>' +
+        '<span>&#9749;</span>' +
+        '<span>' + (isEn ? 'Buy Us a Coffee' : 'Ủng hộ khóa học') + '</span>' +
+      '</button>';
+
+    root.innerHTML = cardHtml + triggerHtml;
+
+    var fab = document.getElementById('uaDonateFabBtn');
+    if (fab) {
+      fab.onclick = function () {
+        donateOpen = !donateOpen;
+        renderFloatingDonateWidget(currentLang);
+      };
+    }
+    var closeBtn = document.getElementById('uaDonateCloseBtn');
+    if (closeBtn) {
+      closeBtn.onclick = function () {
+        donateOpen = false;
+        renderFloatingDonateWidget(currentLang);
+      };
+    }
+    var copyBtn = document.getElementById('uaDonateCopyStkBtn');
+    if (copyBtn) {
+      copyBtn.onclick = function () {
+        try {
+          navigator.clipboard.writeText(BANK_ACCOUNT_NO);
+          copyBtn.textContent = isEn ? '✓ Copied!' : '✓ Đã sao chép!';
+          setTimeout(function () {
+            if (copyBtn) copyBtn.textContent = isEn ? 'Copy Account No.' : 'Copy số tài khoản';
+          }, 1800);
+        } catch (e) {}
+      };
+    }
+  }
+
   function translateStaticDom(lang) {
     var isEn = lang === 'en';
     document.documentElement.lang = lang;
@@ -989,7 +1079,15 @@
     });
     document.querySelectorAll('a[data-ua-link="donate"]').forEach(function (a) {
       a.setAttribute('href', isEn ? '/ua-marketing-course/donate' : '/ua-marketing-course/vi/donate');
-      a.textContent = isEn ? 'Donate' : 'Ủng hộ';
+      a.textContent = isEn ? '☕ Donate' : '☕ Ủng hộ';
+      if (!a.__uaDonatePopupBound) {
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          donateOpen = true;
+          renderFloatingDonateWidget(currentLang);
+        });
+        a.__uaDonatePopupBound = true;
+      }
     });
 
     // Translate key chrome buttons
@@ -1002,8 +1100,49 @@
     var certSpan = document.querySelector('#btnViewCertificate span');
     if (certSpan) certSpan.textContent = isEn ? 'Certificate' : 'Chứng chỉ';
 
-    // Translate sidebar module headings rendered inside #academySyllabusTree
+    // Translate Career Roadmap & Sidebar static labels cleanly
+    var exactReplacements = isEn
+      ? [
+          ['Lộ trình năng lực nghề nghiệp User Acquisition', 'User Acquisition Career Roadmap'],
+          ['Mô hình tích luỹ năng lực chuẩn Studio: Đi từ nền tảng đến Chuyên viên UA độc lập vận hành và tối ưu chiến dịch đa kênh', 'Studio-grade competency track: Go from UA fundamentals to independently scaling multi-channel mobile ad budgets.'],
+          ['Nắm vững mô hình kiếm tiền App, 6 format AdMob, thiết lập MMP Adjust/AppsFlyer & lấy GAID.', 'Master app monetization models, 6 AdMob formats, Adjust/AppsFlyer MMP setup & GAID testing.'],
+          ['Tự chạy camp Google AC $50-$100/ngày, spy SocialPeta, dựng video 15s Hook 3s & bắt bệnh camp chết.', 'Launch $50–$100/day Google AC campaigns, spy competitor winners, brief 3s hooks & diagnose 0-spend issues.'],
+          ['Tối ưu Mediation eCPM, scale ngân sách $200-$500 lúc 00:00, A/B Testing Store & Báo cáo P&L Ban Giám Đốc.', 'Optimize Mediation eCPM, scale budgets at 00:00 safely, run Store A/B tests & present Studio P&L reports.'],
+          ['Mục tiêu: Đạt chuẩn Fresher', 'Goal: Fresher UA Ready'],
+          ['Mục tiêu: Độc lập chạy & tối ưu camp', 'Goal: Independent Campaign Ops'],
+          ['Mục tiêu: Tối ưu ROAS & Scale ngân sách', 'Goal: ROAS Optimization & Scaling'],
+          ['Fresher UA Thực Chiến', 'Hands-On Fresher UA'],
+          ['Tuần 1 - 2', 'Week 1 – 2'],
+          ['Tuần 3 - 4', 'Week 3 – 4'],
+          ['Tuần 5 - 8', 'Week 5 – 8'],
+          ['Mục lục tài liệu đào tạo', 'Course Syllabus'],
+          ['Mô hình đào tạo chuẩn quốc tế cho Chuyên viên UA', 'Global Studio-Standard UA Curriculum'],
+          ['7 Chuyên đề', '7 Modules'],
+          ['Lộ trình 8 tuần', '8-Week Track'],
+          ['Giả lập 1:1', '1:1 Sandboxes'],
+        ]
+      : [];
+
     if (isEn) {
+      document.querySelectorAll('#tabContent-ua-academy h3, #tabContent-ua-academy p, #tabContent-ua-academy span, #tabContent-ua-academy div, header span').forEach(function (el) {
+        if (el.children.length > 0 || !el.textContent) return;
+        var txt = el.textContent.trim();
+        for (var i = 0; i < exactReplacements.length; i++) {
+          if (txt === exactReplacements[i][0]) {
+            el.textContent = exactReplacements[i][1];
+            return;
+          }
+        }
+        if (txt.startsWith('Tất Cả (')) el.textContent = txt.replace('Tất Cả', 'All');
+        else if (txt.endsWith(' Bài')) el.textContent = txt.replace(' Bài', ' Lessons');
+        else if (txt === 'Lý thuyết') el.textContent = 'Theory';
+        else if (txt === 'Thực hành') el.textContent = 'Lab';
+        else if (txt.startsWith('Cấp độ: Trainee')) el.textContent = 'Track: Trainee / Intern UA (Month 1)';
+        else if (txt.startsWith('Cấp độ: Fresher')) el.textContent = 'Track: Hands-On Fresher UA (Month 1–2)';
+        else if (txt.startsWith('Cấp độ: Certified')) el.textContent = 'Track: Certified Junior UA (Month 2–3)';
+        else if (txt.indexOf('Cần thêm ') === 0) el.textContent = 'Complete lessons & quizzes to unlock the next UA career milestone';
+      });
+
       var tree = document.getElementById('academySyllabusTree');
       if (tree) {
         Object.keys(EN_MODULE_TITLES).forEach(function (id) {
@@ -1041,7 +1180,19 @@
           .replace(/Đánh giá chuẩn năng lực làm việc thực tế tại Studio/g, 'Real-world mobile UA studio competency benchmark')
           .replace(/<b>Chứng chỉ:<\/b>/g, '<b>Certificate:</b>');
       }
+
+      // Ensure non-exam EN lessons render clean 100% English content without Vietnamese prereq wrappers
+      if (typeof uaAcademyState !== 'undefined' && typeof ACADEMY_LESSONS !== 'undefined') {
+        var activeId = uaAcademyState.currentLessonId || '0.1';
+        var enSpec = EN_LESSONS[activeId];
+        var contentEl = document.getElementById('academyLessonContent');
+        if (enSpec && enSpec.spec && contentEl) {
+          contentEl.innerHTML = buildLessonHtml(enSpec.spec);
+        }
+      }
     }
+
+    renderFloatingDonateWidget(lang);
   }
 
   function setUaCourseLanguage(lang, updateUrl) {
