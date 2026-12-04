@@ -25,24 +25,23 @@ import { UaGlobalDonate } from './UaGlobalDonate';
 
 interface UaKbExplorerProps {
   initialLocale: UaLocale;
-  detectedRegion: 'VN' | 'GLOBAL';
+  detectedRegion?: 'VN' | 'GLOBAL';
 }
 
-export function UaKbExplorer({ initialLocale, detectedRegion }: UaKbExplorerProps) {
-  const [locale, setLocale] = useState<UaLocale>(initialLocale);
+export function UaKbExplorer({ initialLocale }: UaKbExplorerProps) {
+  const locale = initialLocale;
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<KbCategory | 'all'>('all');
   const [activeLevel, setActiveLevel] = useState<KbLevel | 'all'>('all');
 
   const isVi = locale === 'vi';
+  const kbBasePath = isVi ? '/ua-marketing-course/vi/kb' : '/ua-marketing-course/kb';
+  const guidesBasePath = isVi ? '/ua-marketing-course/vi/guides' : '/ua-marketing-course/guides';
+  const courseBasePath = isVi ? '/ua-marketing-course/vi' : '/ua-marketing-course';
 
-  const handleLocaleChange = (nextLocale: UaLocale) => {
-    setLocale(nextLocale);
+  const setLocaleCookie = (nextLocale: UaLocale) => {
     try {
       document.cookie = `ua_locale=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', nextLocale);
-      window.history.replaceState({}, '', url.toString());
     } catch {
       // ignore
     }
@@ -65,7 +64,7 @@ export function UaKbExplorer({ initialLocale, detectedRegion }: UaKbExplorerProp
     if (lessonId) params.set('lesson', lessonId);
     if (tab && tab !== 'ua-academy') params.set('tab', tab);
     const qs = params.toString();
-    return qs ? `/ua-marketing-course?${qs}` : '/ua-marketing-course';
+    return qs ? `${courseBasePath}?${qs}` : courseBasePath;
   };
 
   return (
@@ -78,40 +77,35 @@ export function UaKbExplorer({ initialLocale, detectedRegion }: UaKbExplorerProp
               <Terminal className="w-3.5 h-3.5" />
               <span>{isVi ? 'UA KNOWLEDGE BASE (KIỂU STACKOVERFLOW)' : 'UA TROUBLESHOOTING & KNOWLEDGE BASE'}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-slate-400 text-[11px] font-medium">
-              <Globe className="w-3 h-3 text-emerald-400" />
-              <span>
-                {detectedRegion === 'VN'
-                  ? isVi
-                    ? 'Khu vực gợi ý: Việt Nam'
-                    : 'Detected Region: Vietnam'
-                  : isVi
-                  ? 'Khu vực: Toàn cầu'
-                  : 'Region: Global'}
-              </span>
-            </span>
+            <Link
+              href={guidesBasePath}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-semibold transition"
+            >
+              <Globe className="w-3 h-3" />
+              <span>{isVi ? 'Xem 10 Cẩm nang SEO UA chuyên sâu →' : 'Read 10 Deep-Dive UA Guides →'}</span>
+            </Link>
           </div>
 
-          {/* Multilingual Switcher */}
+          {/* Multilingual Path Switcher (Clean SEO URLs) */}
           <div className="flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => handleLocaleChange('en')}
-              className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
+            <Link
+              href="/ua-marketing-course/kb"
+              onClick={() => setLocaleCookie('en')}
+              className={`px-3 py-1.5 rounded-lg transition ${
                 locale === 'en' ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white'
               }`}
             >
               English (Global)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLocaleChange('vi')}
-              className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
+            </Link>
+            <Link
+              href="/ua-marketing-course/vi/kb"
+              onClick={() => setLocaleCookie('vi')}
+              className={`px-3 py-1.5 rounded-lg transition ${
                 locale === 'vi' ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white'
               }`}
             >
               Tiếng Việt (VN)
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -256,7 +250,7 @@ export function UaKbExplorer({ initialLocale, detectedRegion }: UaKbExplorerProp
 
                   <h2 className="text-base sm:text-lg font-bold text-white leading-snug">
                     <Link
-                      href={`/ua-marketing-course/kb/${art.slug}?lang=${locale}`}
+                      href={`${kbBasePath}/${art.slug}`}
                       className="hover:text-blue-400 transition-colors"
                     >
                       {loc.title}
@@ -289,7 +283,7 @@ export function UaKbExplorer({ initialLocale, detectedRegion }: UaKbExplorerProp
                         <span>{isVi ? 'Thực hành Lab' : 'Open Lab'}</span>
                       </a>
                       <Link
-                        href={`/ua-marketing-course/kb/${art.slug}?lang=${locale}`}
+                        href={`${kbBasePath}/${art.slug}`}
                         className="text-blue-400 hover:text-blue-300 flex items-center gap-1"
                       >
                         <span>{isVi ? 'Xem lời giải chi tiết' : 'Read Accepted Answer'}</span>

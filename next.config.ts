@@ -37,6 +37,14 @@ const nextConfig: NextConfig = {
         source: "/ua-marketing-course",
         destination: "/ua-marketing-course/index.html",
       },
+      {
+        source: "/ua-marketing-course/en",
+        destination: "/ua-marketing-course/index.html",
+      },
+      {
+        source: "/ua-marketing-course/vi",
+        destination: "/ua-marketing-course/index.html",
+      },
     ],
     afterFiles: [],
     fallback: [],

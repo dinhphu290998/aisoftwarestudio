@@ -86,9 +86,23 @@ export function Header() {
           </a>
 
           <Link 
+            href="/ua-marketing-course/guides" 
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+              pathname?.includes("/ua-marketing-course") && pathname?.includes("/guides")
+                ? "bg-emerald-600/25 text-emerald-300 font-bold"
+                : "text-slate-300 hover:text-white hover:bg-white/10"
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+            <span>UA Guides</span>
+          </Link>
+
+          <Link 
             href="/ua-marketing-course/kb" 
             className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              pathname?.startsWith("/ua-marketing-course/kb") ? "bg-indigo-600/25 text-indigo-300 font-bold" : "text-slate-300 hover:text-white hover:bg-white/10"
+              pathname?.includes("/ua-marketing-course") && pathname?.includes("/kb")
+                ? "bg-indigo-600/25 text-indigo-300 font-bold"
+                : "text-slate-300 hover:text-white hover:bg-white/10"
             }`}
           >
             <Terminal className="w-3.5 h-3.5 text-indigo-400" />
@@ -162,6 +176,14 @@ export function Header() {
               <GraduationCap className="w-4 h-4 text-emerald-400" />
               <span>UA Growth Academy (1:1 Simulators)</span>
             </a>
+            <Link 
+              href="/ua-marketing-course/guides" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl bg-emerald-500/10 text-emerald-200 text-sm font-semibold flex items-center gap-2 hover:bg-emerald-500/20 transition-colors"
+            >
+              <BookOpen className="w-4 h-4 text-emerald-400" />
+              <span>UA Deep-Dive Guides (EN / VI)</span>
+            </Link>
             <Link 
               href="/ua-marketing-course/kb" 
               onClick={() => setMobileMenuOpen(false)}

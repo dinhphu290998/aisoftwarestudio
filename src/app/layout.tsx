@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
+const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -50,10 +54,10 @@ export const metadata: Metadata = {
     siteName: "AI Software Studio",
     images: [
       {
-        url: "/icon.svg", // Fallback to our SVG icon
-        width: 800,
-        height: 600,
-        alt: "AI Software Studio Logo",
+        url: "/og-studio.png",
+        width: 1200,
+        height: 630,
+        alt: "AI Software Studio - Mobile Apps & UA Growth Academy",
       },
     ],
     locale: "en_US",
@@ -63,8 +67,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Software Studio",
     description: "Pioneering the next generation of mobile applications.",
-    images: ["/icon.svg"],
+    images: ["/og-studio.png"],
   },
+  verification: GSC_VERIFICATION ? { google: GSC_VERIFICATION } : undefined,
   robots: {
     index: true,
     follow: true,
@@ -125,7 +130,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        )}
+      </body>
     </html>
   );
 }

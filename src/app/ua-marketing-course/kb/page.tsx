@@ -3,66 +3,56 @@ import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { UaKbExplorer } from '@/components/UaKbExplorer';
-import { resolveUaLocale } from '@/lib/uaLocale';
 import { UA_KB_ARTICLES } from '@/data/uaKnowledgeBase';
+import { UA_SITE_URLS } from '@/data/uaCourseConfig';
 
-interface KbPageProps {
-  searchParams: Promise<{ lang?: string }>;
-}
-
-export async function generateMetadata({ searchParams }: KbPageProps): Promise<Metadata> {
-  const { lang } = await searchParams;
-  const { locale } = await resolveUaLocale(lang);
-  const isVi = locale === 'vi';
-
-  const title = isVi
-    ? 'Giải Đáp UA Marketing, Lỗi Chạy Ads & SKAN 4.0 (Knowledge Base) | AI Software Studio'
-    : 'Mobile UA Troubleshooting, StackOverflow Q&A & SKAN Playbooks | AI Software Studio';
-  const description = isVi
-    ? 'Tổng hợp bài viết chuyên sâu giải đáp các lỗi hay gặp khi chạy User Acquisition: Google App Campaign không cắn tiền, lệch MMP, SKAN 4.0 Null, Ad Fatigue và tối ưu Studio P&L.'
-    : 'Verified StackOverflow-style Q&A guides for Mobile App User Acquisition: Google AC 0-spend troubleshooting, Adjust/AppsFlyer discrepancy, SKAN 4.0, Meta AAA Creative Fatigue & Studio P&L.';
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: 'https://aisoftwarestudio.co/ua-marketing-course/kb',
-      languages: {
-        en: 'https://aisoftwarestudio.co/ua-marketing-course/kb?lang=en',
-        vi: 'https://aisoftwarestudio.co/ua-marketing-course/kb?lang=vi',
-        'x-default': 'https://aisoftwarestudio.co/ua-marketing-course/kb',
-      },
+export const metadata: Metadata = {
+  title: 'Mobile UA Troubleshooting & Q&A Knowledge Base | AI Software Studio',
+  description:
+    '28 verified Mobile App User Acquisition Q&A guides: Google App Campaign 0-spend fixes, Adjust vs AppsFlyer discrepancy, SKAN 4.0 Null values, Meta AAA fatigue & Studio P&L.',
+  alternates: {
+    canonical: UA_SITE_URLS.kb,
+    languages: {
+      en: UA_SITE_URLS.kb,
+      vi: UA_SITE_URLS.kbVi,
+      'x-default': UA_SITE_URLS.kb,
     },
-    openGraph: {
-      title,
-      description,
-      url: 'https://aisoftwarestudio.co/ua-marketing-course/kb',
-      siteName: 'AI Software Studio',
-      type: 'website',
-    },
-  };
-}
+  },
+  openGraph: {
+    title: 'Mobile UA Troubleshooting & Q&A Knowledge Base | AI Software Studio',
+    description:
+      '28 verified StackOverflow-style Mobile App UA playbooks covering Google AC, Meta AAA, TikTok Ads, MMP Attribution, SKAN 4.0, ASO & Mediation.',
+    url: UA_SITE_URLS.kb,
+    siteName: 'AI Software Studio',
+    images: [{ url: UA_SITE_URLS.ogImage, width: 1200, height: 630, alt: 'UA Growth Academy Knowledge Base' }],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Mobile UA Troubleshooting & Q&A Knowledge Base',
+    description: '28 verified Mobile App User Acquisition Q&A playbooks.',
+    images: [UA_SITE_URLS.ogImage],
+  },
+};
 
-export default async function UaKnowledgeBasePage({ searchParams }: KbPageProps) {
-  const { lang } = await searchParams;
-  const { locale, detectedRegion } = await resolveUaLocale(lang);
-
+export default function UaKnowledgeBasePageEn() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'UA Growth Academy Knowledge Base & Troubleshooting Q&A',
     description:
-      'Bilingual Mobile App User Acquisition Q&A and practical troubleshooting guides covering Google Ads AC, Meta AAA, TikTok Ads, MMP Attribution, SKAN 4.0, ASO, and Studio P&L.',
-    url: 'https://aisoftwarestudio.co/ua-marketing-course/kb',
-    inLanguage: locale,
+      'Mobile App User Acquisition Q&A and practical troubleshooting guides covering Google Ads AC, Meta AAA, TikTok Ads, MMP Attribution, SKAN 4.0, ASO, and Studio P&L.',
+    url: UA_SITE_URLS.kb,
+    inLanguage: 'en',
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: UA_KB_ARTICLES.length,
       itemListElement: UA_KB_ARTICLES.map((art, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        name: art[locale].title,
-        url: `https://aisoftwarestudio.co/ua-marketing-course/kb/${art.slug}?lang=${locale}`,
+        name: art.en.title,
+        url: `${UA_SITE_URLS.kb}/${art.slug}`,
       })),
     },
   };
@@ -77,7 +67,7 @@ export default async function UaKnowledgeBasePage({ searchParams }: KbPageProps)
       <div className="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[180px] pointer-events-none" />
 
       <Header />
-      <UaKbExplorer initialLocale={locale} detectedRegion={detectedRegion} />
+      <UaKbExplorer initialLocale="en" detectedRegion="GLOBAL" />
       <Footer />
     </main>
   );

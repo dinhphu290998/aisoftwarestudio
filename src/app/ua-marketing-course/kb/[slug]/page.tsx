@@ -5,62 +5,66 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { UaKbArticleView } from '@/components/UaKbArticleView';
 import { getKbArticleBySlug, UA_KB_ARTICLES } from '@/data/uaKnowledgeBase';
-import { resolveUaLocale } from '@/lib/uaLocale';
+import { UA_SITE_URLS } from '@/data/uaCourseConfig';
 
 interface KbArticlePageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ lang?: string }>;
 }
 
 export async function generateStaticParams() {
   return UA_KB_ARTICLES.map((art) => ({ slug: art.slug }));
 }
 
-export async function generateMetadata({ params, searchParams }: KbArticlePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: KbArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { lang } = await searchParams;
   const article = getKbArticleBySlug(slug);
   if (!article) {
     return { title: 'UA Question Not Found | AI Software Studio' };
   }
 
-  const { locale } = await resolveUaLocale(lang);
-  const content = article[locale];
-  const canonicalUrl = `https://aisoftwarestudio.co/ua-marketing-course/kb/${article.slug}`;
+  const content = article.en;
+  const enUrl = `${UA_SITE_URLS.kb}/${article.slug}`;
+  const viUrl = `${UA_SITE_URLS.kbVi}/${article.slug}`;
 
   return {
     title: `${content.title} | UA Knowledge Base`,
     description: content.summary,
     keywords: article.tags,
     alternates: {
-      canonical: canonicalUrl,
+      canonical: enUrl,
       languages: {
-        en: `${canonicalUrl}?lang=en`,
-        vi: `${canonicalUrl}?lang=vi`,
-        'x-default': canonicalUrl,
+        en: enUrl,
+        vi: viUrl,
+        'x-default': enUrl,
       },
     },
     openGraph: {
       title: content.title,
       description: content.summary,
-      url: canonicalUrl,
+      url: enUrl,
       siteName: 'AI Software Studio',
+      images: [{ url: UA_SITE_URLS.ogImage, width: 1200, height: 630, alt: content.title }],
+      locale: 'en_US',
       type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: content.title,
+      description: content.summary,
+      images: [UA_SITE_URLS.ogImage],
     },
   };
 }
 
-export default async function UaKbDetailPage({ params, searchParams }: KbArticlePageProps) {
+export default async function UaKbDetailPageEn({ params }: KbArticlePageProps) {
   const { slug } = await params;
-  const { lang } = await searchParams;
   const article = getKbArticleBySlug(slug);
   if (!article) {
     notFound();
   }
 
-  const { locale } = await resolveUaLocale(lang);
-  const content = article[locale];
-  const pageUrl = `https://aisoftwarestudio.co/ua-marketing-course/kb/${article.slug}`;
+  const content = article.en;
+  const pageUrl = `${UA_SITE_URLS.kb}/${article.slug}`;
 
   const answerText = [
     content.acceptedAnswerIntro,
@@ -72,6 +76,7 @@ export default async function UaKbDetailPage({ params, searchParams }: KbArticle
     '@graph': [
       {
         '@type': 'QAPage',
+        inLanguage: 'en',
         mainEntity: {
           '@type': 'Question',
           name: content.title,
@@ -84,7 +89,7 @@ export default async function UaKbDetailPage({ params, searchParams }: KbArticle
             '@type': 'Answer',
             text: answerText,
             upvoteCount: article.votes,
-            url: `${pageUrl}?lang=${locale}`,
+            url: pageUrl,
             dateCreated: article.updatedAt,
             author: { '@type': 'Organization', name: 'AI Software Studio' },
           },
@@ -94,12 +99,7 @@ export default async function UaKbDetailPage({ params, searchParams }: KbArticle
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'AI Software Studio', item: 'https://aisoftwarestudio.co' },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'UA Knowledge Base',
-            item: 'https://aisoftwarestudio.co/ua-marketing-course/kb',
-          },
+          { '@type': 'ListItem', position: 2, name: 'UA Knowledge Base', item: UA_SITE_URLS.kb },
           { '@type': 'ListItem', position: 3, name: content.title, item: pageUrl },
         ],
       },
@@ -116,7 +116,7 @@ export default async function UaKbDetailPage({ params, searchParams }: KbArticle
       <div className="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-[180px] pointer-events-none" />
 
       <Header />
-      <UaKbArticleView article={article} initialLocale={locale} />
+      <UaKbArticleView article={article} initialLocale="en" />
       <Footer />
     </main>
   );

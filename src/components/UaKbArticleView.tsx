@@ -23,11 +23,13 @@ interface UaKbArticleViewProps {
 }
 
 export function UaKbArticleView({ article, initialLocale }: UaKbArticleViewProps) {
-  const [locale, setLocale] = useState<UaLocale>(initialLocale);
+  const locale = initialLocale;
   const [hasVoted, setHasVoted] = useState(false);
 
   const isVi = locale === 'vi';
   const loc = article[locale];
+  const kbBasePath = isVi ? '/ua-marketing-course/vi/kb' : '/ua-marketing-course/kb';
+  const courseBasePath = isVi ? '/ua-marketing-course/vi' : '/ua-marketing-course';
 
   useEffect(() => {
     try {
@@ -48,13 +50,9 @@ export function UaKbArticleView({ article, initialLocale }: UaKbArticleViewProps
     }
   };
 
-  const handleLocaleChange = (nextLocale: UaLocale) => {
-    setLocale(nextLocale);
+  const setLocaleCookie = (nextLocale: UaLocale) => {
     try {
       document.cookie = `ua_locale=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', nextLocale);
-      window.history.replaceState({}, '', url.toString());
     } catch {
       // ignore
     }
@@ -67,7 +65,7 @@ export function UaKbArticleView({ article, initialLocale }: UaKbArticleViewProps
   const labParams = new URLSearchParams();
   if (article.relatedLessonId) labParams.set('lesson', article.relatedLessonId);
   if (article.relatedTab && article.relatedTab !== 'ua-academy') labParams.set('tab', article.relatedTab);
-  const labUrl = labParams.toString() ? `/ua-marketing-course?${labParams.toString()}` : '/ua-marketing-course';
+  const labUrl = labParams.toString() ? `${courseBasePath}?${labParams.toString()}` : courseBasePath;
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-8 relative z-10">
@@ -79,35 +77,35 @@ export function UaKbArticleView({ article, initialLocale }: UaKbArticleViewProps
           </Link>
           <span>/</span>
           <Link
-            href={`/ua-marketing-course/kb?lang=${locale}`}
+            href={kbBasePath}
             className="hover:text-white transition flex items-center gap-1 text-blue-400 font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{isVi ? 'UA Knowledge Base' : 'UA Knowledge Base'}</span>
+            <span>UA Knowledge Base</span>
           </Link>
           <span>/</span>
           <span className="text-slate-200 font-medium">{KB_CATEGORIES[article.category][locale]}</span>
         </div>
 
         <div className="flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-semibold">
-          <button
-            type="button"
-            onClick={() => handleLocaleChange('en')}
-            className={`px-3 py-1 rounded-lg transition cursor-pointer ${
+          <Link
+            href={`/ua-marketing-course/kb/${article.slug}`}
+            onClick={() => setLocaleCookie('en')}
+            className={`px-3 py-1 rounded-lg transition ${
               locale === 'en' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
             EN
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLocaleChange('vi')}
-            className={`px-3 py-1 rounded-lg transition cursor-pointer ${
+          </Link>
+          <Link
+            href={`/ua-marketing-course/vi/kb/${article.slug}`}
+            onClick={() => setLocaleCookie('vi')}
+            className={`px-3 py-1 rounded-lg transition ${
               locale === 'vi' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
             VI
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -287,7 +285,7 @@ export function UaKbArticleView({ article, initialLocale }: UaKbArticleViewProps
               {relatedArticles.map((rel) => (
                 <Link
                   key={rel.slug}
-                  href={`/ua-marketing-course/kb/${rel.slug}?lang=${locale}`}
+                  href={`${kbBasePath}/${rel.slug}`}
                   className="block p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-blue-500/35 transition space-y-1.5 group"
                 >
                   <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">

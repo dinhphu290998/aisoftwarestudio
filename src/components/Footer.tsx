@@ -57,13 +57,18 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <Link href="/ua-marketing-course/guides" className="hover:text-emerald-400 transition-colors text-slate-300">
+                  UA Marketing Deep-Dive Guides (EN / VI)
+                </Link>
+              </li>
+              <li>
                 <Link href="/ua-marketing-course/kb" className="hover:text-indigo-400 transition-colors text-slate-300">
-                  UA Knowledge Base (Q&amp;A)
+                  UA Knowledge Base (28 Q&amp;A · EN / VI)
                 </Link>
               </li>
               <li>
                 <Link href="/ua-marketing-course/donate" className="hover:text-amber-400 transition-colors text-slate-300">
-                  Support UA Course (Global Donate)
+                  Support UA Course (Donate)
                 </Link>
               </li>
               <li>
