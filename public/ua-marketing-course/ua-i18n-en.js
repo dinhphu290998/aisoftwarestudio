@@ -963,68 +963,116 @@
   var VIETQR_IMG = 'https://img.vietqr.io/image/TCB-19034420181011-compact2.png?addInfo=Ung%20ho%20UA%20Academy&accountName=NGUYEN%20DINH%20PHU';
   var BANK_ACCOUNT_NO = '19034420181011';
   var donateOpen = false;
+  var donateNudgeDismissed = false;
+  try { donateNudgeDismissed = sessionStorage.getItem('ua_donate_nudge_closed') === '1'; } catch (e) {}
+
+  function ensureDonateStyles() {
+    if (document.getElementById('uaDonatePremiumStyles')) return;
+    var style = document.createElement('style');
+    style.id = 'uaDonatePremiumStyles';
+    style.textContent = [
+      '@keyframes uaShimmerSweep { 0% { transform: translateX(-140%) skewX(-22deg); } 35%, 100% { transform: translateX(240%) skewX(-22deg); } }',
+      '@keyframes uaPulseRing { 0% { transform: scale(0.95); opacity: 0.75; } 70% { transform: scale(1.65); opacity: 0; } 100% { transform: scale(1.65); opacity: 0; } }',
+      '@keyframes uaPopSpring { 0% { opacity: 0; transform: translateY(14px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }',
+      '#uaDonateFabBtn { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:11px; padding:9px 16px 9px 10px; border-radius:9999px; border:1px solid rgba(251,191,36,0.55); background:linear-gradient(135deg,#0b1020 0%,#151b33 55%,#1f1429 100%); color:#ffffff; cursor:pointer; box-shadow:0 16px 38px rgba(2,6,23,0.45),0 0 0 1px rgba(255,255,255,0.08) inset,0 0 28px rgba(245,158,11,0.32); transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s ease,border-color 0.2s ease; }',
+      '#uaDonateFabBtn:hover { transform:translateY(-3px) scale(1.02); border-color:rgba(252,211,77,0.95); box-shadow:0 22px 44px rgba(2,6,23,0.52),0 0 36px rgba(245,158,11,0.48); }',
+      '#uaDonateFabBtn::after { content:""; position:absolute; top:0; left:0; width:42%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent); animation:uaShimmerSweep 4.2s ease-in-out infinite; pointer-events:none; }',
+      '.ua-donate-icon-wrap { position:relative; width:36px; height:36px; border-radius:9999px; background:linear-gradient(135deg,#fbbf24 0%,#f97316 60%,#ec4899 100%); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 6px 16px rgba(249,115,22,0.45); }',
+      '.ua-donate-icon-wrap::before { content:""; position:absolute; inset:-3px; border-radius:9999px; border:2px solid rgba(251,191,36,0.65); animation:uaPulseRing 2.6s cubic-bezier(0,0,0.2,1) infinite; }',
+      '#uaDonatePopoverCard { width:min(380px,calc(100vw - 28px)); background:rgba(9,13,24,0.96); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); color:#f8fafc; border:1px solid rgba(251,191,36,0.38); border-radius:22px; box-shadow:0 30px 70px rgba(2,6,23,0.62),0 0 0 1px rgba(255,255,255,0.06) inset,0 0 40px rgba(245,158,11,0.14); overflow:hidden; animation:uaPopSpring 0.24s cubic-bezier(.22,1,.36,1); }',
+      '.ua-kofi-cta { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:13px 16px; border-radius:14px; background:linear-gradient(135deg,#fbbf24 0%,#f97316 55%,#ea580c 100%); color:#090d16; font-weight:800; font-size:13.5px; text-decoration:none; box-shadow:0 10px 24px rgba(249,115,22,0.35); transition:transform 0.16s ease,filter 0.16s ease; }',
+      '.ua-kofi-cta:hover { transform:translateY(-1px); filter:brightness(1.06); }',
+      '.ua-donate-nudge { display:flex; align-items:center; gap:8px; padding:7px 10px 7px 12px; border-radius:12px; background:rgba(15,23,42,0.94); color:#e2e8f0; border:1px solid rgba(251,191,36,0.35); font-size:11.5px; font-weight:600; box-shadow:0 10px 25px rgba(2,6,23,0.32); animation:uaPopSpring 0.28s ease; }',
+    ].join('\n');
+    document.head.appendChild(style);
+  }
 
   function renderFloatingDonateWidget(lang) {
+    ensureDonateStyles();
     var isEn = lang === 'en';
     var root = document.getElementById('uaFloatingDonateRoot');
     if (!root) {
       root = document.createElement('div');
       root.id = 'uaFloatingDonateRoot';
-      root.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:Inter,-apple-system,sans-serif;';
+      root.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;';
       document.body.appendChild(root);
     }
 
     var donatePageHref = isEn ? '/ua-marketing-course/donate' : '/ua-marketing-course/vi/donate';
 
+    var cupSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b1020" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>';
+    var heartSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#090d16" stroke="#090d16" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+    var arrowUpSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>';
+    var extSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+
     var cardHtml = donateOpen ? (
-      '<div style="width:min(360px,calc(100vw - 32px));background:linear-gradient(145deg,#0f172a 0%,#090d16 100%);color:#f8fafc;border:1.5px solid rgba(251,191,36,0.55);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.06);overflow:hidden;">' +
-        '<div style="padding:14px 16px;background:linear-gradient(90deg,rgba(245,158,11,0.18),rgba(249,115,22,0.08));border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
-          '<div style="display:flex;align-items:center;gap:10px;">' +
-            '<img src="/ai-software-studio-logo.png" alt="AI Software Studio" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);" />' +
+      '<div id="uaDonatePopoverCard">' +
+        '<div style="height:3px;width:100%;background:linear-gradient(90deg,#fbbf24,#f97316,#ec4899,#38bdf8);"></div>' +
+        '<div style="padding:16px 18px 14px;background:radial-gradient(circle at top right,rgba(245,158,11,0.18),transparent 65%);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div style="display:flex;align-items:center;gap:11px;">' +
+            '<img src="/ai-software-studio-logo.png" alt="AI Software Studio" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(251,191,36,0.35);box-shadow:0 6px 16px rgba(0,0,0,0.4);" />' +
             '<div>' +
-              '<div style="font-size:13px;font-weight:800;color:#ffffff;line-height:1.2;">' + (isEn ? 'Support UA Growth Academy' : 'Ủng Hộ UA Growth Academy') + '</div>' +
-              '<div style="font-size:11px;color:#fcd34d;font-weight:600;">' + (isEn ? 'Keep 29 labs &amp; simulators 100% free' : 'Duy trì 29 bài học &amp; giả lập miễn phí') + '</div>' +
+              '<div style="font-size:14px;font-weight:800;color:#ffffff;letter-spacing:-0.01em;line-height:1.25;">' + (isEn ? 'Support UA Growth Academy' : 'Ủng Hộ UA Growth Academy') + '</div>' +
+              '<div style="font-size:11.5px;color:#fcd34d;font-weight:600;margin-top:2px;">' + (isEn ? 'Keep all 29 labs &amp; simulators 100% free' : 'Giữ 29 bài học &amp; giả lập Ads miễn phí 100%') + '</div>' +
             '</div>' +
           '</div>' +
-          '<button type="button" id="uaDonateCloseBtn" aria-label="Close" style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>' +
+          '<button type="button" id="uaDonateCloseBtn" aria-label="Close" style="width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>' +
         '</div>' +
-        '<div style="padding:15px 16px;display:flex;flex-direction:column;gap:12px;">' +
-          '<a href="' + KOFI_URL + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border-radius:12px;background:linear-gradient(90deg,#fbbf24,#f97316);color:#0f172a;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 8px 20px rgba(245,158,11,0.28);">' +
-            '<span>&#9749;</span>' +
-            '<span>' + (isEn ? 'Support on Ko-fi (Card / PayPal)' : 'Ủng hộ quốc tế qua Ko-fi (Thẻ / PayPal)') + '</span>' +
-            '<span style="font-size:12px;">&#8599;</span>' +
-          '</a>' +
-          '<div style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:12px;">' +
-            '<img src="' + VIETQR_IMG + '" alt="VietQR Techcombank" style="width:94px;height:94px;border-radius:10px;background:#ffffff;padding:4px;object-fit:contain;flex-shrink:0;" />' +
+        '<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;">' +
+          '<div style="display:flex;flex-direction:column;gap:6px;">' +
+            '<div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#94a3b8;">' + (isEn ? 'International · Visa / Mastercard / PayPal' : 'Quốc tế · Thẻ Visa / Mastercard / PayPal') + '</div>' +
+            '<a href="' + KOFI_URL + '" target="_blank" rel="noopener noreferrer" class="ua-kofi-cta">' +
+              heartSvg +
+              '<span>' + (isEn ? 'Support on Ko-fi (1-Click)' : 'Ủng hộ ngay qua Ko-fi (1 chạm)') + '</span>' +
+              extSvg +
+            '</a>' +
+          '</div>' +
+          '<div style="padding:14px;border-radius:16px;background:linear-gradient(145deg,rgba(16,185,129,0.08),rgba(255,255,255,0.03));border:1px solid rgba(52,211,153,0.28);display:flex;align-items:center;gap:14px;">' +
+            '<img src="' + VIETQR_IMG + '" alt="VietQR Techcombank" style="width:104px;height:104px;border-radius:12px;background:#ffffff;padding:5px;object-fit:contain;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,0.35);" />' +
             '<div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;">' +
-              '<div style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#34d399;">' + (isEn ? 'Vietnam Bank · VietQR 24/7' : 'Chuyển khoản VN · VietQR 24/7') + '</div>' +
-              '<div style="font-size:12px;font-weight:700;color:#ffffff;">Techcombank</div>' +
-              '<div style="font-size:11px;color:#cbd5e1;font-weight:600;">NGUYEN DINH PHU</div>' +
-              '<div style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:800;color:#6ee7b7;">1903 4420 1810 11</div>' +
-              '<button type="button" id="uaDonateCopyStkBtn" style="margin-top:2px;align-self:flex-start;padding:4px 10px;border-radius:8px;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.16);color:#a7f3d0;font-size:11px;font-weight:700;cursor:pointer;">' + (isEn ? 'Copy Account No.' : 'Copy số tài khoản') + '</button>' +
+              '<div style="display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#34d399;">' +
+                '<span style="width:6px;height:6px;border-radius:9999px;background:#34d399;display:inline-block;"></span>' +
+                '<span>' + (isEn ? 'Vietnam · VietQR 24/7' : 'Việt Nam · VietQR 24/7') + '</span>' +
+              '</div>' +
+              '<div style="font-size:13px;font-weight:800;color:#ffffff;">Techcombank</div>' +
+              '<div style="font-size:11.5px;color:#cbd5e1;font-weight:600;">NGUYEN DINH PHU</div>' +
+              '<div style="font-family:JetBrains Mono,monospace;font-size:13px;font-weight:800;color:#6ee7b7;letter-spacing:0.02em;">1903 4420 1810 11</div>' +
+              '<button type="button" id="uaDonateCopyStkBtn" style="margin-top:4px;align-self:flex-start;padding:5px 11px;border-radius:9px;border:1px solid rgba(52,211,153,0.5);background:rgba(16,185,129,0.2);color:#d1fae5;font-size:11px;font-weight:700;cursor:pointer;">' + (isEn ? 'Copy Account No.' : 'Sao chép STK') + '</button>' +
             '</div>' +
           '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#94a3b8;padding-top:2px;">' +
-            '<span>' + (isEn ? '100% voluntary · Zero paywalls' : 'Hoàn toàn tự nguyện · Miễn phí 100%') + '</span>' +
-            '<a href="' + donatePageHref + '" style="color:#fcd34d;font-weight:700;text-decoration:underline;">' + (isEn ? 'Full page' : 'Trang chi tiết') + '</a>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#94a3b8;padding-top:2px;border-top:1px solid rgba(255,255,255,0.06);">' +
+            '<span>' + (isEn ? '100% voluntary · No paywalls' : 'Tự nguyện 100% · Không thu phí học') + '</span>' +
+            '<a href="' + donatePageHref + '" style="color:#fcd34d;font-weight:700;text-decoration:underline;text-underline-offset:3px;">' + (isEn ? 'Full Support Page' : 'Trang tài trợ đầy đủ') + '</a>' +
           '</div>' +
         '</div>' +
       '</div>'
     ) : '';
 
+    var nudgeHtml = (!donateOpen && !donateNudgeDismissed) ? (
+      '<div class="ua-donate-nudge">' +
+        '<span>' + (isEn ? 'Enjoying the free 1:1 Ads labs?' : 'Thấy khóa học &amp; giả lập hữu ích?') + '</span>' +
+        '<button type="button" id="uaDonateNudgeClose" aria-label="Dismiss" style="border:none;background:transparent;color:#94a3b8;font-size:14px;line-height:1;cursor:pointer;padding:0 2px;">&times;</button>' +
+      '</div>'
+    ) : '';
+
     var triggerHtml =
-      '<button type="button" id="uaDonateFabBtn" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9999px;border:1.5px solid rgba(251,191,36,0.7);background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);color:#fef3c7;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(15,23,42,0.42),0 0 22px rgba(245,158,11,0.28);transition:transform 0.15s ease;">' +
-        '<span style="width:8px;height:8px;border-radius:9999px;background:#fbbf24;box-shadow:0 0 10px #fbbf24;display:inline-block;"></span>' +
-        '<span>&#9749;</span>' +
-        '<span>' + (isEn ? 'Buy Us a Coffee' : 'Ủng hộ khóa học') + '</span>' +
+      '<button type="button" id="uaDonateFabBtn">' +
+        '<span class="ua-donate-icon-wrap">' + cupSvg + '</span>' +
+        '<span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15;">' +
+          '<span style="font-size:13px;font-weight:800;letter-spacing:-0.01em;color:#ffffff;">' + (isEn ? 'Support UA Academy' : 'Ủng Hộ Khóa Học') + '</span>' +
+          '<span style="font-size:10.5px;font-weight:700;color:#fcd34d;margin-top:2px;">Ko-fi &middot; VietQR 24/7</span>' +
+        '</span>' +
+        '<span style="width:24px;height:24px;border-radius:9999px;background:rgba(255,255,255,0.09);color:#fde68a;display:flex;align-items:center;justify-content:center;margin-left:2px;transform:' + (donateOpen ? 'rotate(180deg)' : 'rotate(0deg)') + ';transition:transform 0.2s ease;">' + arrowUpSvg + '</span>' +
       '</button>';
 
-    root.innerHTML = cardHtml + triggerHtml;
+    root.innerHTML = cardHtml + nudgeHtml + triggerHtml;
 
     var fab = document.getElementById('uaDonateFabBtn');
     if (fab) {
       fab.onclick = function () {
         donateOpen = !donateOpen;
+        donateNudgeDismissed = true;
+        try { sessionStorage.setItem('ua_donate_nudge_closed', '1'); } catch (e) {}
         renderFloatingDonateWidget(currentLang);
       };
     }
@@ -1035,6 +1083,15 @@
         renderFloatingDonateWidget(currentLang);
       };
     }
+    var nudgeClose = document.getElementById('uaDonateNudgeClose');
+    if (nudgeClose) {
+      nudgeClose.onclick = function (e) {
+        e.stopPropagation();
+        donateNudgeDismissed = true;
+        try { sessionStorage.setItem('ua_donate_nudge_closed', '1'); } catch (err) {}
+        renderFloatingDonateWidget(currentLang);
+      };
+    }
     var copyBtn = document.getElementById('uaDonateCopyStkBtn');
     if (copyBtn) {
       copyBtn.onclick = function () {
@@ -1042,7 +1099,7 @@
           navigator.clipboard.writeText(BANK_ACCOUNT_NO);
           copyBtn.textContent = isEn ? '✓ Copied!' : '✓ Đã sao chép!';
           setTimeout(function () {
-            if (copyBtn) copyBtn.textContent = isEn ? 'Copy Account No.' : 'Copy số tài khoản';
+            if (copyBtn) copyBtn.textContent = isEn ? 'Copy Account No.' : 'Sao chép STK';
           }, 1800);
         } catch (e) {}
       };
