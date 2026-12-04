@@ -11,7 +11,7 @@ export const config = {
      * - icon.svg (favicon)
      * - favicon.ico
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|icon.svg).*)',
+    '/((?!api|_next/static|_next/image|favicon.ico|icon.svg|ua-marketing-course).*)',
   ],
 };
 
@@ -27,6 +27,7 @@ export function proxy(request: NextRequest) {
   if (
     url.pathname.startsWith("/_next") ||
     url.pathname.startsWith("/api") ||
+    url.pathname.startsWith("/ua-marketing-course") ||
     (isStaticFile && url.pathname !== "/app-ads.txt")
   ) {
     return NextResponse.next();

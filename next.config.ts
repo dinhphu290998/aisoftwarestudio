@@ -31,6 +31,20 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
+  rewrites: async () => ({
+    beforeFiles: [
+      {
+        source: "/ua-marketing-course",
+        destination: "https://ua-marketing-course.vercel.app/",
+      },
+      {
+        source: "/ua-marketing-course/:path*",
+        destination: "https://ua-marketing-course.vercel.app/:path*",
+      },
+    ],
+    afterFiles: [],
+    fallback: [],
+  }),
 };
 
 export default nextConfig;
