@@ -622,6 +622,14 @@ export interface AsoAnalysisResult {
   feature_blueprint: string;
   android_api: string;
   dev_time: string;
+  recommendation: {
+    app_title: string;
+    short_description: string;
+    package_name: string;
+    feature_blueprint: string;
+    android_api: string;
+    dev_time: string;
+  };
   win_reason: string;
   evidence_points: string[];
   top1_app: Record<string, unknown> | null;
@@ -807,6 +815,10 @@ export async function analyzeKeyword(
     badgeColor = 'yellow';
   }
 
+  const recommendedTitle = generateTitleSuggestion(keyword, lang);
+  const shortDesc = generateShortDescription(keyword, lang);
+  const pkgName = generatePackageName(keyword);
+
   return {
     keyword,
     suggest_rank: suggestRank,
@@ -831,12 +843,20 @@ export async function analyzeKeyword(
     tier_label: tierLabel,
     badge_color: badgeColor,
     is_jackpot: isJackpot,
-    recommended_title: generateTitleSuggestion(keyword, lang),
-    short_description: generateShortDescription(keyword, lang),
-    package_name: generatePackageName(keyword),
+    recommended_title: recommendedTitle,
+    short_description: shortDesc,
+    package_name: pkgName,
     feature_blueprint: bpInfo.blueprint,
     android_api: bpInfo.android_api,
     dev_time: bpInfo.dev_time,
+    recommendation: {
+      app_title: recommendedTitle,
+      short_description: shortDesc,
+      package_name: pkgName,
+      feature_blueprint: bpInfo.blueprint,
+      android_api: bpInfo.android_api,
+      dev_time: bpInfo.dev_time,
+    },
     win_reason: `Top 10 có ${appsUnder100k}/10 app dưới 100K lượt tải, đối thủ chưa tối ưu tiêu đề chính xác (${exactMatchesTop5}/5 app). Đạt ${winningSignalsCount}/5 Tín Hiệu Thắng với Điểm Cơ Hội ${opportunityScore}/100.`,
     evidence_points: [
       `Search Demand (D = ${D}/100): Xuất hiện tại vị trí #${suggestRank} trên Google Play Suggest.`,
