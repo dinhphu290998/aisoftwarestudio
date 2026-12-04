@@ -1264,18 +1264,27 @@
     var style = document.createElement('style');
     style.id = 'uaDonatePremiumStyles';
     style.textContent = [
-      '@keyframes uaShimmerSweep { 0% { transform: translateX(-140%) skewX(-22deg); } 35%, 100% { transform: translateX(240%) skewX(-22deg); } }',
-      '@keyframes uaPulseRing { 0% { transform: scale(0.95); opacity: 0.75; } 70% { transform: scale(1.65); opacity: 0; } 100% { transform: scale(1.65); opacity: 0; } }',
-      '@keyframes uaPopSpring { 0% { opacity: 0; transform: translateY(14px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }',
-      '#uaDonateFabBtn { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; padding:6px 12px 6px 7px; border-radius:9999px; border:1px solid rgba(251,191,36,0.6); background:linear-gradient(135deg,#0b1020 0%,#151b33 55%,#1f1429 100%); color:#ffffff; cursor:pointer; box-shadow:0 12px 28px rgba(2,6,23,0.38),0 0 0 1px rgba(255,255,255,0.08) inset,0 0 22px rgba(245,158,11,0.28); transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s ease,border-color 0.2s ease; }',
-      '#uaDonateFabBtn:hover { transform:translateY(-2px) scale(1.02); border-color:rgba(252,211,77,0.95); box-shadow:0 16px 34px rgba(2,6,23,0.48),0 0 30px rgba(245,158,11,0.45); }',
-      '#uaDonateFabBtn::after { content:""; position:absolute; top:0; left:0; width:42%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent); animation:uaShimmerSweep 4.2s ease-in-out infinite; pointer-events:none; }',
-      '.ua-donate-icon-wrap { position:relative; width:28px; height:28px; border-radius:9999px; background:linear-gradient(135deg,#fbbf24 0%,#f97316 60%,#ec4899 100%); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 12px rgba(249,115,22,0.45); }',
-      '.ua-donate-icon-wrap::before { content:""; position:absolute; inset:-3px; border-radius:9999px; border:2px solid rgba(251,191,36,0.65); animation:uaPulseRing 2.6s cubic-bezier(0,0,0.2,1) infinite; }',
-      '#uaDonatePopoverCard { width:min(380px,calc(100vw - 28px)); background:rgba(9,13,24,0.96); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); color:#f8fafc; border:1px solid rgba(251,191,36,0.38); border-radius:22px; box-shadow:0 30px 70px rgba(2,6,23,0.62),0 0 0 1px rgba(255,255,255,0.06) inset,0 0 40px rgba(245,158,11,0.14); overflow:hidden; animation:uaPopSpring 0.24s cubic-bezier(.22,1,.36,1); }',
-      '.ua-kofi-cta { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:13px 16px; border-radius:14px; background:linear-gradient(135deg,#fbbf24 0%,#f97316 55%,#ea580c 100%); color:#090d16; font-weight:800; font-size:13.5px; text-decoration:none; box-shadow:0 10px 24px rgba(249,115,22,0.35); transition:transform 0.16s ease,filter 0.16s ease; }',
-      '.ua-kofi-cta:hover { transform:translateY(-1px); filter:brightness(1.06); }',
-      '.ua-donate-nudge { display:flex; align-items:center; gap:8px; padding:7px 10px 7px 12px; border-radius:12px; background:rgba(15,23,42,0.94); color:#e2e8f0; border:1px solid rgba(251,191,36,0.35); font-size:11.5px; font-weight:600; box-shadow:0 10px 25px rgba(2,6,23,0.32); animation:uaPopSpring 0.28s ease; }',
+      '@keyframes uaOrbFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }',
+      '@keyframes uaAuroraSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }',
+      '@keyframes uaHaloPulse { 0% { transform: scale(0.95); opacity: 0.55; } 70% { transform: scale(1.42); opacity: 0; } 100% { transform: scale(1.42); opacity: 0; } }',
+      '@keyframes uaHeartBeat { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.16); } 34% { transform: scale(1); } 50% { transform: scale(1.1); } 68% { transform: scale(1); } }',
+      '@keyframes uaSparkleTwinkle { 0%, 100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.18); } }',
+      '@keyframes uaPopSpring { 0% { opacity: 0; transform: translateY(12px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }',
+      '.ua-fab-dock { display:flex; align-items:center; gap:10px; }',
+      '.ua-fab-label { opacity:0; transform:translateX(8px); pointer-events:none; padding:7px 12px; border-radius:12px; background:rgba(255,255,255,0.96); backdrop-filter:blur(12px); border:1px solid #e2e8f0; color:#0f172a; font-size:12px; font-weight:700; white-space:nowrap; box-shadow:0 10px 25px rgba(15,23,42,0.10); transition:opacity 0.2s ease,transform 0.2s ease; }',
+      '.ua-fab-dock:hover .ua-fab-label { opacity:1; transform:translateX(0); }',
+      '#uaDonateFabBtn { position:relative; width:54px; height:54px; border-radius:18px; border:none; padding:2px; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; animation:uaOrbFloat 3.4s ease-in-out infinite; transition:transform 0.2s cubic-bezier(.22,1,.36,1); }',
+      '#uaDonateFabBtn:hover { animation-play-state:paused; transform:scale(1.08) translateY(-2px); }',
+      '.ua-orb-halo { position:absolute; inset:-4px; border-radius:22px; background:linear-gradient(135deg,#4f46e5,#06b6d4,#7c3aed); opacity:0.45; filter:blur(10px); animation:uaHaloPulse 2.8s cubic-bezier(0,0,0.2,1) infinite; pointer-events:none; }',
+      '.ua-orb-ring { position:absolute; inset:0; border-radius:18px; overflow:hidden; pointer-events:none; box-shadow:0 12px 28px rgba(79,70,229,0.34),0 2px 6px rgba(15,23,42,0.12); }',
+      '.ua-orb-ring::before { content:""; position:absolute; inset:-60%; background:conic-gradient(from 0deg,#4f46e5,#06b6d4,#8b5cf6,#ec4899,#4f46e5); animation:uaAuroraSpin 4.5s linear infinite; }',
+      '.ua-orb-core { position:relative; z-index:1; width:100%; height:100%; border-radius:16px; background:linear-gradient(145deg,#4f46e5 0%,#4338ca 52%,#0284c7 100%); display:flex; align-items:center; justify-content:center; box-shadow:inset 0 1px 1px rgba(255,255,255,0.35); }',
+      '.ua-heart-anim { transform-origin:center; animation:uaHeartBeat 2.4s ease-in-out infinite; }',
+      '.ua-sparkle-1 { transform-origin:19px 5px; animation:uaSparkleTwinkle 2.1s ease-in-out infinite; }',
+      '.ua-sparkle-2 { transform-origin:5px 7px; animation:uaSparkleTwinkle 2.1s ease-in-out 0.9s infinite; }',
+      '#uaDonatePopoverCard { width:min(368px,calc(100vw - 28px)); background:rgba(255,255,255,0.97); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); color:#0f172a; border:1px solid #e2e8f0; border-radius:22px; box-shadow:0 24px 60px rgba(15,23,42,0.18),0 4px 16px rgba(79,70,229,0.08); overflow:hidden; animation:uaPopSpring 0.24s cubic-bezier(.22,1,.36,1); }',
+      '.ua-kofi-cta { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:12px 16px; border-radius:13px; background:linear-gradient(135deg,#4f46e5 0%,#6366f1 55%,#0284c7 100%); color:#ffffff; font-weight:700; font-size:13.5px; text-decoration:none; box-shadow:0 8px 20px rgba(79,70,229,0.28); transition:transform 0.16s ease,filter 0.16s ease; }',
+      '.ua-kofi-cta:hover { transform:translateY(-1px); filter:brightness(1.07); }',
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -1287,85 +1296,82 @@
     if (!root) {
       root = document.createElement('div');
       root.id = 'uaFloatingDonateRoot';
-      root.style.cssText = 'position:fixed;bottom:84px;right:18px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;';
+      root.style.cssText = 'position:fixed;bottom:24px;right:20px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;';
       document.body.appendChild(root);
     }
 
     var donatePageHref = isEn ? '/ua-marketing-course/donate' : '/ua-marketing-course/vi/donate';
 
-    var cupSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0b1020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>';
-    var heartSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#090d16" stroke="#090d16" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
-    var arrowUpSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>';
+    var animatedOrbSvg =
+      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none">' +
+        '<path class="ua-heart-anim" d="M12 20.4c-.35 0-.7-.12-.98-.36C7.1 16.7 4 13.72 4 9.9 4 7.18 6.12 5.1 8.8 5.1c1.38 0 2.68.62 3.2 1.62.52-1 1.82-1.62 3.2-1.62 2.68 0 4.8 2.08 4.8 4.8 0 3.82-3.1 6.8-7.02 10.14-.28.24-.63.36-.98.36Z" fill="#ffffff"/>' +
+        '<path class="ua-sparkle-1" d="M19 2.5l.65 1.85L21.5 5l-1.85.65L19 7.5l-.65-1.85L16.5 5l1.85-.65L19 2.5Z" fill="#67e8f9"/>' +
+        '<circle class="ua-sparkle-2" cx="4.8" cy="5.2" r="1.15" fill="#fde68a"/>' +
+      '</svg>';
+
+    var closeSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    var heartBtnSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#ffffff"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
     var extSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
 
     var cardHtml = donateOpen ? (
       '<div id="uaDonatePopoverCard">' +
-        '<div style="height:3px;width:100%;background:linear-gradient(90deg,#fbbf24,#f97316,#ec4899,#38bdf8);"></div>' +
-        '<div style="padding:16px 18px 14px;background:radial-gradient(circle at top right,rgba(245,158,11,0.18),transparent 65%);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+        '<div style="height:3px;width:100%;background:linear-gradient(90deg,#4f46e5,#06b6d4,#8b5cf6);"></div>' +
+        '<div style="padding:15px 18px 13px;background:linear-gradient(135deg,#f8fafc 0%,#eef2ff 100%);border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
           '<div style="display:flex;align-items:center;gap:11px;">' +
-            '<img src="/ai-software-studio-logo.png" alt="AI Software Studio" style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(251,191,36,0.35);box-shadow:0 6px 16px rgba(0,0,0,0.4);" />' +
+            '<img src="/ai-software-studio-logo.png" alt="AI Software Studio" style="width:36px;height:36px;border-radius:11px;border:1px solid #cbd5e1;box-shadow:0 4px 10px rgba(15,23,42,0.1);" />' +
             '<div>' +
-              '<div style="font-size:14px;font-weight:800;color:#ffffff;letter-spacing:-0.01em;line-height:1.25;">' + (isEn ? 'Support UA Growth Academy' : 'Ủng Hộ UA Growth Academy') + '</div>' +
-              '<div style="font-size:11.5px;color:#fcd34d;font-weight:600;margin-top:2px;">' + (isEn ? 'Keep all 29 labs &amp; simulators 100% free' : 'Giữ 29 bài học &amp; giả lập Ads miễn phí 100%') + '</div>' +
+              '<div style="font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-0.01em;line-height:1.25;">' + (isEn ? 'Support UA Growth Academy' : 'Ủng Hộ UA Growth Academy') + '</div>' +
+              '<div style="font-size:11.5px;color:#4f46e5;font-weight:600;margin-top:1px;">' + (isEn ? 'Keep 29 labs &amp; simulators 100% free' : 'Giữ 29 bài học &amp; giả lập Ads miễn phí 100%') + '</div>' +
             '</div>' +
           '</div>' +
-          '<button type="button" id="uaDonateCloseBtn" aria-label="Close" style="width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>' +
+          '<button type="button" id="uaDonateCloseBtn" aria-label="Close" style="width:28px;height:28px;border-radius:9px;border:1px solid #e2e8f0;background:#ffffff;color:#64748b;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>' +
         '</div>' +
-        '<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;">' +
+        '<div style="padding:16px 18px 17px;display:flex;flex-direction:column;gap:14px;">' +
           '<div style="display:flex;flex-direction:column;gap:6px;">' +
-            '<div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#94a3b8;">' + (isEn ? 'International · Visa / Mastercard / PayPal' : 'Quốc tế · Thẻ Visa / Mastercard / PayPal') + '</div>' +
+            '<div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#64748b;">' + (isEn ? 'Global · Visa / Mastercard / PayPal' : 'Quốc tế · Thẻ Visa / Mastercard / PayPal') + '</div>' +
             '<a href="' + KOFI_URL + '" target="_blank" rel="noopener noreferrer" class="ua-kofi-cta">' +
-              heartSvg +
+              heartBtnSvg +
               '<span>' + (isEn ? 'Support on Ko-fi (1-Click)' : 'Ủng hộ ngay qua Ko-fi (1 chạm)') + '</span>' +
               extSvg +
             '</a>' +
           '</div>' +
-          '<div style="padding:14px;border-radius:16px;background:linear-gradient(145deg,rgba(16,185,129,0.08),rgba(255,255,255,0.03));border:1px solid rgba(52,211,153,0.28);display:flex;align-items:center;gap:14px;">' +
-            '<img src="' + VIETQR_IMG + '" alt="VietQR Techcombank" style="width:104px;height:104px;border-radius:12px;background:#ffffff;padding:5px;object-fit:contain;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,0.35);" />' +
-            '<div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;">' +
-              '<div style="display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#34d399;">' +
-                '<span style="width:6px;height:6px;border-radius:9999px;background:#34d399;display:inline-block;"></span>' +
+          '<div style="padding:13px;border-radius:15px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;gap:13px;">' +
+            '<img src="' + VIETQR_IMG + '" alt="VietQR Techcombank" style="width:98px;height:98px;border-radius:11px;background:#ffffff;padding:4px;border:1px solid #e2e8f0;object-fit:contain;flex-shrink:0;" />' +
+            '<div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;">' +
+              '<div style="display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#059669;">' +
+                '<span style="width:6px;height:6px;border-radius:9999px;background:#10b981;display:inline-block;"></span>' +
                 '<span>' + (isEn ? 'Vietnam · VietQR 24/7' : 'Việt Nam · VietQR 24/7') + '</span>' +
               '</div>' +
-              '<div style="font-size:13px;font-weight:800;color:#ffffff;">Techcombank</div>' +
-              '<div style="font-size:11.5px;color:#cbd5e1;font-weight:600;">NGUYEN DINH PHU</div>' +
-              '<div style="font-family:JetBrains Mono,monospace;font-size:13px;font-weight:800;color:#6ee7b7;letter-spacing:0.02em;">1903 4420 1810 11</div>' +
-              '<button type="button" id="uaDonateCopyStkBtn" style="margin-top:4px;align-self:flex-start;padding:5px 11px;border-radius:9px;border:1px solid rgba(52,211,153,0.5);background:rgba(16,185,129,0.2);color:#d1fae5;font-size:11px;font-weight:700;cursor:pointer;">' + (isEn ? 'Copy Account No.' : 'Sao chép STK') + '</button>' +
+              '<div style="font-size:13px;font-weight:800;color:#0f172a;">Techcombank</div>' +
+              '<div style="font-size:11.5px;color:#475569;font-weight:600;">NGUYEN DINH PHU</div>' +
+              '<div style="font-family:JetBrains Mono,monospace;font-size:12.5px;font-weight:800;color:#4f46e5;">1903 4420 1810 11</div>' +
+              '<button type="button" id="uaDonateCopyStkBtn" style="margin-top:4px;align-self:flex-start;padding:5px 10px;border-radius:8px;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;font-size:11px;font-weight:700;cursor:pointer;">' + (isEn ? 'Copy Account No.' : 'Sao chép STK') + '</button>' +
             '</div>' +
           '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#94a3b8;padding-top:2px;border-top:1px solid rgba(255,255,255,0.06);">' +
-            '<span>' + (isEn ? '100% voluntary · No paywalls' : 'Tự nguyện 100% · Không thu phí học') + '</span>' +
-            '<a href="' + donatePageHref + '" style="color:#fcd34d;font-weight:700;text-decoration:underline;text-underline-offset:3px;">' + (isEn ? 'Full Support Page' : 'Trang tài trợ đầy đủ') + '</a>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748b;padding-top:6px;border-top:1px solid #f1f5f9;">' +
+            '<span>' + (isEn ? '100% voluntary · No paywalls' : 'Tự nguyện 100% · Miễn phí 100%') + '</span>' +
+            '<a href="' + donatePageHref + '" style="color:#4f46e5;font-weight:700;text-decoration:underline;text-underline-offset:2px;">' + (isEn ? 'Full Page' : 'Trang chi tiết') + '</a>' +
           '</div>' +
         '</div>' +
       '</div>'
     ) : '';
 
-    var nudgeHtml = (!donateOpen && !donateNudgeDismissed) ? (
-      '<div class="ua-donate-nudge">' +
-        '<span>' + (isEn ? 'Enjoying the free 1:1 Ads labs?' : 'Thấy khóa học &amp; giả lập hữu ích?') + '</span>' +
-        '<button type="button" id="uaDonateNudgeClose" aria-label="Dismiss" style="border:none;background:transparent;color:#94a3b8;font-size:14px;line-height:1;cursor:pointer;padding:0 2px;">&times;</button>' +
-      '</div>'
-    ) : '';
-
     var triggerHtml =
-      '<button type="button" id="uaDonateFabBtn">' +
-        '<span class="ua-donate-icon-wrap">' + cupSvg + '</span>' +
-        '<span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15;">' +
-          '<span style="font-size:12px;font-weight:800;letter-spacing:-0.01em;color:#ffffff;">' + (isEn ? 'Buy a Coffee' : 'Ủng Hộ') + '</span>' +
-          '<span style="font-size:9.5px;font-weight:700;color:#fcd34d;margin-top:1px;">Ko-fi &middot; VietQR</span>' +
-        '</span>' +
-        '<span style="width:20px;height:20px;border-radius:9999px;background:rgba(255,255,255,0.09);color:#fde68a;display:flex;align-items:center;justify-content:center;transform:' + (donateOpen ? 'rotate(180deg)' : 'rotate(0deg)') + ';transition:transform 0.2s ease;">' + arrowUpSvg + '</span>' +
-      '</button>';
+      '<div class="ua-fab-dock">' +
+        (!donateOpen ? '<span class="ua-fab-label">' + (isEn ? 'Support Free UA Academy' : 'Ủng hộ Khóa học UA') + '</span>' : '') +
+        '<button type="button" id="uaDonateFabBtn" aria-label="' + (isEn ? 'Support UA Growth Academy' : 'Ủng hộ khóa học') + '">' +
+          '<span class="ua-orb-halo"></span>' +
+          '<span class="ua-orb-ring"></span>' +
+          '<span class="ua-orb-core">' + (donateOpen ? closeSvg : animatedOrbSvg) + '</span>' +
+        '</button>' +
+      '</div>';
 
-    root.innerHTML = cardHtml + nudgeHtml + triggerHtml;
+    root.innerHTML = cardHtml + triggerHtml;
 
     var fab = document.getElementById('uaDonateFabBtn');
     if (fab) {
       fab.onclick = function () {
         donateOpen = !donateOpen;
-        donateNudgeDismissed = true;
-        try { sessionStorage.setItem('ua_donate_nudge_closed', '1'); } catch (e) {}
         renderFloatingDonateWidget(currentLang);
       };
     }
@@ -1373,15 +1379,6 @@
     if (closeBtn) {
       closeBtn.onclick = function () {
         donateOpen = false;
-        renderFloatingDonateWidget(currentLang);
-      };
-    }
-    var nudgeClose = document.getElementById('uaDonateNudgeClose');
-    if (nudgeClose) {
-      nudgeClose.onclick = function (e) {
-        e.stopPropagation();
-        donateNudgeDismissed = true;
-        try { sessionStorage.setItem('ua_donate_nudge_closed', '1'); } catch (err) {}
         renderFloatingDonateWidget(currentLang);
       };
     }
