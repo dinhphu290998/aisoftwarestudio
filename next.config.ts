@@ -35,11 +35,7 @@ const nextConfig: NextConfig = {
     beforeFiles: [
       {
         source: "/ua-marketing-course",
-        destination: "https://ua-marketing-course.vercel.app/",
-      },
-      {
-        source: "/ua-marketing-course/:path*",
-        destination: "https://ua-marketing-course.vercel.app/:path*",
+        destination: "/ua-marketing-course/index.html",
       },
     ],
     afterFiles: [],
