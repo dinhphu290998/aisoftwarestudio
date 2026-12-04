@@ -1629,6 +1629,9 @@
       renderAcademyLesson(uaAcademyState.currentLessonId || '0.1');
     }
     translateStaticDom(currentLang);
+    if (typeof window.applyUaSimLanguage === 'function') {
+      window.applyUaSimLanguage(currentLang);
+    }
   }
 
   // Expose global switcher for navbar buttons
