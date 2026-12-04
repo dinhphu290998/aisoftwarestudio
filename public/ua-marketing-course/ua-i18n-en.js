@@ -883,12 +883,271 @@
     }
   }
 
+  var EN_MILESTONE_EXAMS = {
+    'M0.EXAM': {
+      title: 'Module 0 Exam: Funnel Audit & Metrics Diagnosis',
+      levelBadge: 'Level: Trainee / Intern UA',
+      certificateName: 'Certified UA Foundations Specialist',
+      scenario: 'You just joined AI Software Studio as a UA Analyst. Review the 7-day multi-channel performance table below across 4 live campaigns (Google AC, Meta AAA, TikTok, and SDK) and answer the diagnostic questions to decide which campaigns to scale, fix, or pause.',
+      questions: [
+        {
+          type: 'math',
+          typeLabel: 'Unit Economics',
+          question: 'A campaign spends $1,200, delivers 120,000 impressions, 2,400 clicks, and 800 installs. What are its IPM and CPI?',
+          options: [
+            { id: 'a', text: 'IPM = 6.67 and CPI = $1.50', isCorrect: true, feedback: 'Exact! IPM = (800 / 120,000) × 1,000 = 6.67; CPI = $1,200 / 800 = $1.50.' },
+            { id: 'b', text: 'IPM = 20.0 and CPI = $0.50', isCorrect: false, feedback: 'Check formula: IPM uses Installs / Impressions × 1,000.' },
+            { id: 'c', text: 'IPM = 66.7 and CPI = $15.00', isCorrect: false, feedback: 'Incorrect decimal placement.' },
+            { id: 'd', text: 'IPM = 3.33 and CPI = $3.00', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+        {
+          type: 'scenario',
+          typeLabel: 'Funnel Diagnosis',
+          question: 'Campaign B has a strong 3.4% CTR, but Play Store CVR is only 12% and D1 Retention is 14%. What is the root cause?',
+          options: [
+            { id: 'a', text: 'Misleading / clickbait ad creative that fails Store expectations and attracts low-intent users', isCorrect: true, feedback: 'Spot on! High CTR + collapsing Store CVR & D1 Retention is the classic signature of misleading creatives.' },
+            { id: 'b', text: 'Auction CPM is too low', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'c', text: 'The 3-second opening hook is too weak', isCorrect: false, feedback: '3.4% CTR proves the hook already attracts clicks.' },
+            { id: 'd', text: 'Google Play billing fees are too high', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+      ],
+    },
+    'M1.EXAM': {
+      title: 'Module 1 Exam: MMP Attribution & Tracking Audit',
+      levelBadge: 'Level: Hands-On Fresher UA',
+      certificateName: 'Certified Mobile Attribution & MMP Specialist',
+      scenario: 'Your studio runs Android & iOS campaigns simultaneously on Google Ads, Meta, and TikTok. Total installs reported by the three ad networks sum to 14,200, while Adjust reports 11,400 paid installs. Diagnose the discrepancy and validate S2S event postbacks.',
+      questions: [
+        {
+          type: 'theory',
+          typeLabel: 'Deduplication',
+          question: 'Why does the sum of installs across Google, Meta, and TikTok dashboards (14,200) exceed Adjust’s deduplicated total (11,400)?',
+          options: [
+            { id: 'a', text: 'Self-reporting ad networks claim overlapping multi-touch users, while the MMP applies Last-Touch deduplication', isCorrect: true, feedback: 'Correct! Every ad network claims credit if it touched the user, whereas the MMP awards each install only once.' },
+            { id: 'b', text: 'Adjust deletes 20% of installs randomly', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'c', text: 'Google Play blocks Adjust SDK on Android', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'd', text: 'Because CPM changed overnight', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+        {
+          type: 'theory',
+          typeLabel: 'Revenue Postbacks',
+          question: 'What is the biggest risk of sending unverified client-side `in_app_purchase` events to ad networks for tROAS bidding?',
+          options: [
+            { id: 'a', text: 'Cracked APKs or emulator fraudsters can fire fake $999 purchases and poison the tROAS algorithm', isCorrect: true, feedback: 'Exactly! Always validate Google Play / App Store receipts server-side before firing purchase postbacks.' },
+            { id: 'b', text: 'It slows down video playback', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'c', text: 'It removes app icons from Google Play', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'd', text: 'It resets app-ads.txt', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+      ],
+    },
+    'M2.EXAM': {
+      title: 'Module 2 Exam: Creative Spy, Video Hooks & Brief Spec',
+      levelBadge: 'Level: Hands-On Fresher UA',
+      certificateName: 'Certified Performance Creative Strategist',
+      scenario: 'Your top scaling video on Meta & TikTok has dropped from 39% Thumbstop Rate to 19% after 3 weeks, causing CPI to double. Design a high-velocity modular creative recovery brief.',
+      questions: [
+        {
+          type: 'scenario',
+          typeLabel: 'Creative Recovery',
+          question: 'What is the fastest, highest-ROI way to revive a winning ad whose Thumbstop Rate just dropped from 39% to 19%?',
+          options: [
+            { id: 'a', text: 'Keep the proven 9-second core demo body and test 3–5 fresh 3-second visual hooks + captions', isCorrect: true, feedback: 'Correct! Modular hook swaps restore novelty at 20% of the production cost of a full reshoot.' },
+            { id: 'b', text: 'Add a 3-second animated studio logo at the start of the video', isCorrect: false, feedback: 'Logo intros destroy 3-second Thumbstop Rate.' },
+            { id: 'c', text: 'Delete the campaign and lower the budget to $5/day', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'd', text: 'Switch the video from 9:16 vertical to 16:9 horizontal on TikTok', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+      ],
+    },
+    'M3.EXAM': {
+      title: 'Module 3 Exam: Multi-Channel Campaign Architecture',
+      levelBadge: 'Level: Junior UA Specialist',
+      certificateName: 'Certified Multi-Channel UA Operator',
+      scenario: 'You have $1,500/day to scale a global hybrid mobile app across Google App Campaigns, Meta AAA, TikTok Spark Ads, and Apple Search Ads. Validate each platform’s mandatory launch rules.',
+      questions: [
+        {
+          type: 'theory',
+          typeLabel: 'ASA Architecture',
+          question: 'When running Apple Search Ads with 4 campaigns (Brand, Generic, Competitor, Discovery), what is mandatory inside the Discovery campaign?',
+          options: [
+            { id: 'a', text: 'Add all Exact Match keywords from Brand, Generic, and Competitor campaigns as Negative Keywords', isCorrect: true, feedback: 'Spot on! This prevents your Discovery campaign from cannibalizing and inflating your Exact Match bids.' },
+            { id: 'b', text: 'Turn off Search Match permanently', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'c', text: 'Bid $0.05 on every keyword', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'd', text: 'Merge all countries into one global campaign', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+      ],
+    },
+    'M4.EXAM': {
+      title: 'Module 4 Exam: Cohort ROAS, Mediation & Budget Scaling',
+      levelBadge: 'Level: Junior UA Specialist',
+      certificateName: 'Certified UA Optimization & Mediation Analyst',
+      scenario: 'Your US Android campaign achieved 68% D7 ROAS (target 55%) for 5 consecutive days at $300/day, while AdMob Show Rate recently dipped to 42%. Decide your exact scaling and mediation actions.',
+      questions: [
+        {
+          type: 'scenario',
+          typeLabel: 'Safe Scaling',
+          question: 'How should you scale this winning $300/day campaign without breaking its learning phase?',
+          options: [
+            { id: 'a', text: 'Increase daily budget by +15% to +20% (to ~$350–$360/day) at 00:00 account timezone and hold for 48–72 hours', isCorrect: true, feedback: 'Correct! Controlled 15%–20% steps at midnight preserve ML stability and ROAS.' },
+            { id: 'b', text: 'Jump immediately from $300/day to $1,500/day mid-afternoon', isCorrect: false, feedback: 'A 5x jump mid-day forces the algorithm into expensive low-intent auctions.' },
+            { id: 'c', text: 'Pause all winning assets to reset the algorithm', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'd', text: 'Change the target bid 4 times in one day', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+      ],
+    },
+    'M5.EXAM': {
+      title: 'Module 5 Exam: ASO Store Experiments & Executive P&L',
+      levelBadge: 'Level: Senior-Ready Junior UA',
+      certificateName: 'Certified ASO & Mobile Media Planner',
+      scenario: 'Your Play Store Listing Experiment shows Variant B lifting CVR from 26% to 34% after 12 days at 95% confidence, and leadership requests a $30,000 monthly P&L forecast.',
+      questions: [
+        {
+          type: 'math',
+          typeLabel: 'ASO Impact on CPI',
+          question: 'If Play Store CVR increases from 25% to 35% while CPM and CTR remain constant, how does your Paid CPI change?',
+          options: [
+            { id: 'a', text: 'Paid CPI drops by ~28.6% because IPM increases by 40%', isCorrect: true, feedback: 'Exact! CPI = CPM / IPM; when CVR rises by 35/25 = 1.4x, CPI becomes 1 / 1.4 = 0.714x (-28.6%).' },
+            { id: 'b', text: 'Paid CPI increases by 10%', isCorrect: false, feedback: 'Higher Store CVR lowers CPI.' },
+            { id: 'c', text: 'Paid CPI does not change at all', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'd', text: 'Paid CPI drops by 90%', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+      ],
+    },
+    'M6.EXAM': {
+      title: 'Module 6 Exam: iOS SKAN 4.0, Creative Lab & Studio P&L',
+      levelBadge: 'Level: Senior-Ready Junior UA',
+      certificateName: 'Certified Senior-Ready UA Growth Manager',
+      scenario: 'Final Studio Assessment: Audit an iOS SKAN 4.0 account returning 78% Null values, build a weekly modular creative cadence, and verify full-studio Blended ROAS after Google Play / Apple 15% store fees.',
+      questions: [
+        {
+          type: 'theory',
+          typeLabel: 'SKAN 4.0 + P&L',
+          question: 'Which pair of actions solves 78% SKAN 4.0 Null values AND protects Studio P&L accuracy?',
+          options: [
+            { id: 'a', text: 'Consolidate fragmented iOS campaigns to pass Crowd Anonymity thresholds + deduct 15%–30% Store Fees on Gross IAP before computing Blended ROAS', isCorrect: true, feedback: 'Master-level answer! Consolidating volume unlocks Fine/Coarse values, and net-of-fee revenue keeps Studio P&L honest.' },
+            { id: 'b', text: 'Split iOS budget into 12 tiny campaigns and calculate ROAS on Gross IAP', isCorrect: false, feedback: 'Both actions hurt performance and distort P&L.' },
+            { id: 'c', text: 'Disable Coarse Conversion Values completely', isCorrect: false, feedback: 'Incorrect.' },
+            { id: 'd', text: 'Stop tracking Sub-Publishers on SDK networks', isCorrect: false, feedback: 'Incorrect.' },
+          ],
+        },
+      ],
+    },
+  };
+
+  var EN_WEEKS_SYLLABUS = [
+    { title: 'Week 1: UA Foundations & Core Math', objective: 'Master app monetization models, CPI/IPM/ROAS equations, and funnel diagnostics.', deliverableSummary: 'Completed Funnel & Benchmark Sheet' },
+    { title: 'Week 2: MMP Attribution & Event Postbacks', objective: 'Configure Adjust/AppsFlyer attribution windows, Firebase linking & ILRD revenue.', deliverableSummary: 'Verified Tracking & S2S Postback Map' },
+    { title: 'Week 3: Competitor Spy & Creative Mechanics', objective: 'Analyze 30+ day winning ads on Meta Library & TikTok CC; master 3s Hook + Hold Rate.', deliverableSummary: 'Top-10 Competitor Creative Spy Deck' },
+    { title: 'Week 4: Creative Briefs & Google App Campaigns', objective: 'Write 3s–9s–3s briefs and launch tCPI / tCPA / tROAS Google AC campaigns.', deliverableSummary: 'Live Google AC Setup + Asset Groups' },
+    { title: 'Week 5: Meta AAA, TikTok Spark Ads & ASA', objective: 'Build Sandbox + Scale Meta AAA, TikTok Spark Ads, and 4-campaign Apple Search Ads.', deliverableSummary: 'Multi-Channel Launch Blueprint' },
+    { title: 'Week 6: Cohort Retention, Mediation & Scaling', objective: 'Read D1/D7/D30 cohorts, optimize AdMob/MAX In-App Bidding & 00:00 scaling.', deliverableSummary: 'Cohort & Mediation Optimization Audit' },
+    { title: 'Week 7: ASO Keyword Sniper & Executive P&L', objective: 'Find Title Gap keywords, design Store A/B tests, and forecast monthly Studio P&L.', deliverableSummary: 'ASO Metadata Spec & Studio P&L Sheet' },
+    { title: 'Week 8: iOS SKAN 4.0, Creative Lab & SDK Scale', objective: 'Eliminate SKAN Null postbacks, run modular sprints & audit SDK Sub-Publishers.', deliverableSummary: 'Senior-Ready UA Certification' },
+  ];
+
+  // Fill English quizzes for ALL remaining lessons so zero lessons fall back to Vietnamese quizzes
+  Object.assign(EN_QUIZZES, {
+    '1.2': [{ type: 'theory', typeLabel: 'Tracking', question: 'Why should you pass real-time ILRD (Impression-Level Ad Revenue) events to Firebase and your MMP?', options: [
+      { id: 'a', text: 'So Google AC and Meta/TikTok tROAS models can bid directly on ad-monetization revenue per user', isCorrect: true, feedback: 'Correct! Without ILRD, tROAS algorithms cannot distinguish high-eCPM ad watchers from zero-value installs.' },
+      { id: 'b', text: 'To reduce APK download size', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'c', text: 'To bypass Google Play review', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'To change your app icon', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '1.3': [{ type: 'math', typeLabel: 'Unit Economics', question: 'If your projected D30 Net LTV is $2.00 and your studio requires a 25% profit margin above breakeven, what is your Maximum Allowable CPI?', options: [
+      { id: 'a', text: '$1.50', isCorrect: true, feedback: 'Exact! Max CPI = $2.00 × (1 - 0.25) = $1.50.' },
+      { id: 'b', text: '$2.50', isCorrect: false, feedback: 'Bidding above LTV guarantees a loss.' },
+      { id: 'c', text: '$0.50', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: '$2.00', isCorrect: false, feedback: '$2.00 is 0% margin (breakeven), not 25% margin.' },
+    ]}],
+    '2.1': [{ type: 'theory', typeLabel: 'Ad Spy', question: 'When researching competitor ads in Meta Ad Library, what is the strongest signal that an ad creative is profitably scaling?', options: [
+      { id: 'a', text: 'The exact ad concept has been running actively for 30+ days with multiple iterations', isCorrect: true, feedback: 'Correct! Studios quickly pause losing ads; concepts running 30+ days are proven profit winners.' },
+      { id: 'b', text: 'The ad launched 2 hours ago', isCorrect: false, feedback: 'Too early to know if it is profitable.' },
+      { id: 'c', text: 'The ad uses a 5-second black logo screen', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'The advertiser has only 1 active ad total', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '2.2': [{ type: 'scenario', typeLabel: 'Creative Math', question: 'Your video achieves a strong 42% Thumbstop Rate (3s view) but only a 5% Hold Rate (15s view). Which part of the video needs fixing?', options: [
+      { id: 'a', text: 'The middle body (seconds 3–12): speed up pacing and show clear app value faster', isCorrect: true, feedback: 'Spot on! 42% Thumbstop proves the hook works; users drop because the middle demo loses momentum.' },
+      { id: 'b', text: 'Replace the first 1 second completely', isCorrect: false, feedback: 'Your 3s hook is already strong at 42%.' },
+      { id: 'c', text: 'Raise your tCPI bid by 50%', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Turn off captions', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '2.3': [{ type: 'theory', typeLabel: 'Creative Brief', question: 'Which structure is the studio benchmark for high-IPM 15-second performance mobile app videos?', options: [
+      { id: 'a', text: '3s Scroll-Stopper Hook + 9s Fast App Value Demo + 3s Clear CTA End-Card', isCorrect: true, feedback: 'Correct! Captures attention immediately, proves utility visually, and drives store clicks.' },
+      { id: 'b', text: '5s Company Logo + 8s Text Disclaimer + 2s Fade Out', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'c', text: '60-second slow corporate interview', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Static black screen with voiceover only', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '3.2': [{ type: 'theory', typeLabel: 'Meta AAA', question: 'When graduating a winning video from your Meta Creative Sandbox into your Scaling AAA campaign, what is the best practice?', options: [
+      { id: 'a', text: 'Transfer the ad using its existing Post ID to preserve likes, comments, and social proof', isCorrect: true, feedback: 'Correct! Keeping the original Post ID preserves engagement proof and boosts CTR.' },
+      { id: 'b', text: 'Split the scaling campaign into 12 tiny interest ad sets', isCorrect: false, feedback: 'Broad targeting works best on Meta AAA.' },
+      { id: 'c', text: 'Delete the Sandbox campaign immediately', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Turn off Meta SDK tracking', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '3.3': [{ type: 'theory', typeLabel: 'TikTok Ads', question: 'Why do TikTok Spark Ads typically deliver higher CTR and lower CPI than standard dark ads?', options: [
+      { id: 'a', text: 'They boost real organic TikTok posts with native creator identity, comments, and shares intact', isCorrect: true, feedback: 'Correct! Native social proof blends seamlessly into the For You feed.' },
+      { id: 'b', text: 'They are completely free with $0 CPM', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'c', text: 'They only run on desktop browsers', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'They never experience creative fatigue', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '3.4': [{ type: 'theory', typeLabel: 'Apple Search Ads', question: 'Which keyword match type should you use in your Apple Search Ads Brand, Generic, and Competitor scaling campaigns?', options: [
+      { id: 'a', text: 'Exact Match (with Discovery running Broad/Search Match plus Exact terms as Negatives)', isCorrect: true, feedback: 'Spot on! Exact Match gives strict bid control per keyword intent.' },
+      { id: 'b', text: 'Broad Match everywhere with zero Negative Keywords', isCorrect: false, feedback: 'Causes wasted spend and self-competition.' },
+      { id: 'c', text: 'No keywords at all', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Android package names only', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '4.1': [{ type: 'theory', typeLabel: 'Cohort Analysis', question: 'Why should UA managers evaluate D7 ROAS using Cohort tables instead of dividing today’s total app revenue by today’s ad spend?', options: [
+      { id: 'a', text: 'Daily revenue includes older users from prior months and masks whether today’s new installs are actually profitable', isCorrect: true, feedback: 'Correct! Cohort ROAS isolates exact revenue generated by each install date group.' },
+      { id: 'b', text: 'Cohort tables ignore ad spend', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'c', text: 'Daily revenue does not include IAP', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Cohort tables only work on iOS', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '4.2': [{ type: 'scenario', typeLabel: 'AdMob Mediation', question: 'Your AdMob Match Rate is 92% but Show Rate has fallen to 35%. What is the most likely technical cause?', options: [
+      { id: 'a', text: 'Your app is pre-loading too many ads on startup or on screens users rarely reach', isCorrect: true, feedback: 'Correct! Load interstitials just-in-time before the actual transition to keep Show Rate >= 75%.' },
+      { id: 'b', text: 'Your eCPM is too high', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'c', text: 'Users are watching too many rewarded videos', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'In-App Bidding is enabled', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '4.3': [{ type: 'theory', typeLabel: 'Scaling SOP', question: 'What is the safest vertical budget increase rhythm for a profitable Google AC or Meta AAA campaign?', options: [
+      { id: 'a', text: '+15% to +20% every 48–72 hours at 00:00 account timezone', isCorrect: true, feedback: 'Correct! Gradual steps protect machine learning calibration.' },
+      { id: 'b', text: '+200% every morning at 10:00 AM', isCorrect: false, feedback: 'Resets learning and spikes CPI.' },
+      { id: 'c', text: 'Toggle campaign Off and On every 6 hours', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Lower budget to $1 overnight', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '5.1': [{ type: 'theory', typeLabel: 'ASO Metadata', question: 'Which Google Play metadata field carries the single highest keyword ranking weight?', options: [
+      { id: 'a', text: 'The 30-character App Title', isCorrect: true, feedback: 'Correct! Always place your Brand + highest-value exact core keyword in the 30-char App Title.' },
+      { id: 'b', text: 'The release notes (What’s New)', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'c', text: 'Your privacy policy URL', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Developer physical address', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '5.2': [{ type: 'math', typeLabel: 'K-Factor', question: 'If 1,000 paid installs at $1.00 CPI generate 250 incremental organic installs (K-Factor = 0.25), what is your Blended eCPI?', options: [
+      { id: 'a', text: '$0.80', isCorrect: true, feedback: 'Exact! $1,000 total spend / 1,250 total installs = $0.80 Blended eCPI.' },
+      { id: 'b', text: '$1.25', isCorrect: false, feedback: 'Organic uplift lowers Blended eCPI.' },
+      { id: 'c', text: '$0.25', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: '$1.00', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+    '5.3': [{ type: 'theory', typeLabel: 'Cashflow & P&L', question: 'Why can a studio with positive 130% D60 ROAS still run out of cash if it scales spend 5× in one month?', options: [
+      { id: 'a', text: 'Ad networks bill weekly while AdMob and App Store payouts arrive 21–45+ days later (working capital lag)', isCorrect: true, feedback: 'Correct! Always match scaling velocity to working capital and payback window.' },
+      { id: 'b', text: 'Because Google Analytics stops counting after 10,000 users', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'c', text: 'Because ROAS 130% means losing money', isCorrect: false, feedback: 'Incorrect.' },
+      { id: 'd', text: 'Because Android apps have 0% retention', isCorrect: false, feedback: 'Incorrect.' },
+    ]}],
+  });
+
   function snapshotVietnamese() {
     if (viBackup) return;
     viBackup = {
       lessons: {},
       pedagogy: {},
       quizzes: {},
+      exams: {},
+      weeks: [],
     };
     if (typeof ACADEMY_LESSONS !== 'undefined') {
       Object.keys(ACADEMY_LESSONS).forEach(function (k) {
@@ -904,6 +1163,14 @@
       Object.keys(LESSON_MULTI_QUIZZES_DB).forEach(function (k) {
         viBackup.quizzes[k] = LESSON_MULTI_QUIZZES_DB[k];
       });
+    }
+    if (typeof MODULE_MILESTONE_EXAMS_DB !== 'undefined') {
+      Object.keys(MODULE_MILESTONE_EXAMS_DB).forEach(function (k) {
+        viBackup.exams[k] = Object.assign({}, MODULE_MILESTONE_EXAMS_DB[k]);
+      });
+    }
+    if (typeof EIGHT_WEEKS_SYLLABUS_DB !== 'undefined' && Array.isArray(EIGHT_WEEKS_SYLLABUS_DB)) {
+      viBackup.weeks = EIGHT_WEEKS_SYLLABUS_DB.map(function (w) { return Object.assign({}, w); });
     }
   }
 
@@ -927,10 +1194,20 @@
           LESSON_MULTI_QUIZZES_DB[k] = viBackup.quizzes[k];
         });
       }
+      if (typeof MODULE_MILESTONE_EXAMS_DB !== 'undefined') {
+        Object.keys(viBackup.exams).forEach(function (k) {
+          MODULE_MILESTONE_EXAMS_DB[k] = Object.assign({}, viBackup.exams[k]);
+        });
+      }
+      if (typeof EIGHT_WEEKS_SYLLABUS_DB !== 'undefined' && viBackup.weeks.length) {
+        viBackup.weeks.forEach(function (w, idx) {
+          if (EIGHT_WEEKS_SYLLABUS_DB[idx]) Object.assign(EIGHT_WEEKS_SYLLABUS_DB[idx], w);
+        });
+      }
       return;
     }
 
-    // Apply English Pack
+    // Apply English Pack across ALL lessons, exams, weeks, and quizzes
     if (typeof ACADEMY_LESSONS !== 'undefined') {
       Object.keys(EN_LESSONS).forEach(function (k) {
         var en = EN_LESSONS[k];
@@ -952,9 +1229,25 @@
         });
       });
     }
+    if (typeof MODULE_MILESTONE_EXAMS_DB !== 'undefined') {
+      Object.keys(EN_MILESTONE_EXAMS).forEach(function (k) {
+        if (!MODULE_MILESTONE_EXAMS_DB[k]) return;
+        MODULE_MILESTONE_EXAMS_DB[k] = Object.assign({}, viBackup.exams[k], EN_MILESTONE_EXAMS[k]);
+      });
+    }
+    if (typeof EIGHT_WEEKS_SYLLABUS_DB !== 'undefined' && Array.isArray(EIGHT_WEEKS_SYLLABUS_DB)) {
+      EN_WEEKS_SYLLABUS.forEach(function (w, idx) {
+        if (EIGHT_WEEKS_SYLLABUS_DB[idx]) Object.assign(EIGHT_WEEKS_SYLLABUS_DB[idx], w);
+      });
+    }
     if (typeof LESSON_MULTI_QUIZZES_DB !== 'undefined') {
       Object.keys(EN_QUIZZES).forEach(function (k) {
         LESSON_MULTI_QUIZZES_DB[k] = EN_QUIZZES[k];
+      });
+      Object.keys(EN_MILESTONE_EXAMS).forEach(function (k) {
+        if (EN_MILESTONE_EXAMS[k].questions) {
+          LESSON_MULTI_QUIZZES_DB[k] = EN_MILESTONE_EXAMS[k].questions;
+        }
       });
     }
   }
@@ -974,10 +1267,10 @@
       '@keyframes uaShimmerSweep { 0% { transform: translateX(-140%) skewX(-22deg); } 35%, 100% { transform: translateX(240%) skewX(-22deg); } }',
       '@keyframes uaPulseRing { 0% { transform: scale(0.95); opacity: 0.75; } 70% { transform: scale(1.65); opacity: 0; } 100% { transform: scale(1.65); opacity: 0; } }',
       '@keyframes uaPopSpring { 0% { opacity: 0; transform: translateY(14px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }',
-      '#uaDonateFabBtn { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:11px; padding:9px 16px 9px 10px; border-radius:9999px; border:1px solid rgba(251,191,36,0.55); background:linear-gradient(135deg,#0b1020 0%,#151b33 55%,#1f1429 100%); color:#ffffff; cursor:pointer; box-shadow:0 16px 38px rgba(2,6,23,0.45),0 0 0 1px rgba(255,255,255,0.08) inset,0 0 28px rgba(245,158,11,0.32); transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s ease,border-color 0.2s ease; }',
-      '#uaDonateFabBtn:hover { transform:translateY(-3px) scale(1.02); border-color:rgba(252,211,77,0.95); box-shadow:0 22px 44px rgba(2,6,23,0.52),0 0 36px rgba(245,158,11,0.48); }',
+      '#uaDonateFabBtn { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; padding:6px 12px 6px 7px; border-radius:9999px; border:1px solid rgba(251,191,36,0.6); background:linear-gradient(135deg,#0b1020 0%,#151b33 55%,#1f1429 100%); color:#ffffff; cursor:pointer; box-shadow:0 12px 28px rgba(2,6,23,0.38),0 0 0 1px rgba(255,255,255,0.08) inset,0 0 22px rgba(245,158,11,0.28); transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s ease,border-color 0.2s ease; }',
+      '#uaDonateFabBtn:hover { transform:translateY(-2px) scale(1.02); border-color:rgba(252,211,77,0.95); box-shadow:0 16px 34px rgba(2,6,23,0.48),0 0 30px rgba(245,158,11,0.45); }',
       '#uaDonateFabBtn::after { content:""; position:absolute; top:0; left:0; width:42%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent); animation:uaShimmerSweep 4.2s ease-in-out infinite; pointer-events:none; }',
-      '.ua-donate-icon-wrap { position:relative; width:36px; height:36px; border-radius:9999px; background:linear-gradient(135deg,#fbbf24 0%,#f97316 60%,#ec4899 100%); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 6px 16px rgba(249,115,22,0.45); }',
+      '.ua-donate-icon-wrap { position:relative; width:28px; height:28px; border-radius:9999px; background:linear-gradient(135deg,#fbbf24 0%,#f97316 60%,#ec4899 100%); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 12px rgba(249,115,22,0.45); }',
       '.ua-donate-icon-wrap::before { content:""; position:absolute; inset:-3px; border-radius:9999px; border:2px solid rgba(251,191,36,0.65); animation:uaPulseRing 2.6s cubic-bezier(0,0,0.2,1) infinite; }',
       '#uaDonatePopoverCard { width:min(380px,calc(100vw - 28px)); background:rgba(9,13,24,0.96); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); color:#f8fafc; border:1px solid rgba(251,191,36,0.38); border-radius:22px; box-shadow:0 30px 70px rgba(2,6,23,0.62),0 0 0 1px rgba(255,255,255,0.06) inset,0 0 40px rgba(245,158,11,0.14); overflow:hidden; animation:uaPopSpring 0.24s cubic-bezier(.22,1,.36,1); }',
       '.ua-kofi-cta { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:13px 16px; border-radius:14px; background:linear-gradient(135deg,#fbbf24 0%,#f97316 55%,#ea580c 100%); color:#090d16; font-weight:800; font-size:13.5px; text-decoration:none; box-shadow:0 10px 24px rgba(249,115,22,0.35); transition:transform 0.16s ease,filter 0.16s ease; }',
@@ -994,13 +1287,13 @@
     if (!root) {
       root = document.createElement('div');
       root.id = 'uaFloatingDonateRoot';
-      root.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;';
+      root.style.cssText = 'position:fixed;bottom:84px;right:18px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;';
       document.body.appendChild(root);
     }
 
     var donatePageHref = isEn ? '/ua-marketing-course/donate' : '/ua-marketing-course/vi/donate';
 
-    var cupSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b1020" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>';
+    var cupSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0b1020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>';
     var heartSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#090d16" stroke="#090d16" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
     var arrowUpSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>';
     var extSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
@@ -1059,10 +1352,10 @@
       '<button type="button" id="uaDonateFabBtn">' +
         '<span class="ua-donate-icon-wrap">' + cupSvg + '</span>' +
         '<span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15;">' +
-          '<span style="font-size:13px;font-weight:800;letter-spacing:-0.01em;color:#ffffff;">' + (isEn ? 'Support UA Academy' : 'Ủng Hộ Khóa Học') + '</span>' +
-          '<span style="font-size:10.5px;font-weight:700;color:#fcd34d;margin-top:2px;">Ko-fi &middot; VietQR 24/7</span>' +
+          '<span style="font-size:12px;font-weight:800;letter-spacing:-0.01em;color:#ffffff;">' + (isEn ? 'Buy a Coffee' : 'Ủng Hộ') + '</span>' +
+          '<span style="font-size:9.5px;font-weight:700;color:#fcd34d;margin-top:1px;">Ko-fi &middot; VietQR</span>' +
         '</span>' +
-        '<span style="width:24px;height:24px;border-radius:9999px;background:rgba(255,255,255,0.09);color:#fde68a;display:flex;align-items:center;justify-content:center;margin-left:2px;transform:' + (donateOpen ? 'rotate(180deg)' : 'rotate(0deg)') + ';transition:transform 0.2s ease;">' + arrowUpSvg + '</span>' +
+        '<span style="width:20px;height:20px;border-radius:9999px;background:rgba(255,255,255,0.09);color:#fde68a;display:flex;align-items:center;justify-content:center;transform:' + (donateOpen ? 'rotate(180deg)' : 'rotate(0deg)') + ';transition:transform 0.2s ease;">' + arrowUpSvg + '</span>' +
       '</button>';
 
     root.innerHTML = cardHtml + nudgeHtml + triggerHtml;
@@ -1184,6 +1477,16 @@
       ['Quy trình chuẩn Studio (5 giai đoạn)', '5-Stage Studio UA SOP'],
       ['SOP Thực Tế', 'Production SOP'],
       ['Kỳ thi sát hạch chuẩn quốc tế', 'Global UA Certification Exam'],
+      ['Bài kiểm tra cuối chương (10 câu)', 'Module Milestone Exam'],
+      ['Làm bài →', 'Start Exam →'],
+      ['✓ Đạt chuẩn', '✓ Passed'],
+      ['✓ Đã xong', '✓ Done'],
+      ['Mục tiêu tuần:', 'Weekly Goal:'],
+      ['Sản phẩm đầu ra:', 'Deliverable:'],
+      ['Bài trước', 'Previous Lesson'],
+      ['← Bài Trước', '← Previous Lesson'],
+      ['Bài tiếp theo', 'Next Lesson'],
+      ['Bài Tiếp Theo →', 'Next Lesson →'],
     ];
 
     document.querySelectorAll('#tabContent-ua-academy h3, #tabContent-ua-academy p, #tabContent-ua-academy span, #tabContent-ua-academy div, #tabContent-ua-academy button, header span').forEach(function (el) {
@@ -1207,6 +1510,7 @@
       if (!translated) {
         if (txt.startsWith('Tất Cả (')) translated = txt.replace('Tất Cả', 'All');
         else if (/^\d+\s+Bài$/.test(txt)) translated = txt.replace('Bài', 'Lessons');
+        else if (/^Bài\s+\d+\s*\/\s*\d+$/.test(txt)) translated = txt.replace(/^Bài/, 'Lesson');
         else if (txt === 'Lý thuyết') translated = 'Theory';
         else if (txt === 'Thực hành') translated = 'Lab';
         else if (txt.startsWith('Cấp độ: Trainee') || txt.startsWith('Trạng thái: Trainee')) translated = 'Track: Trainee / Intern UA (Month 1)';
@@ -1268,7 +1572,42 @@
         var contentEl = document.getElementById('academyLessonContent');
         if (enSpec && enSpec.spec && contentEl) {
           contentEl.innerHTML = buildLessonHtml(enSpec.spec);
+        } else if (contentEl && activeId && activeId.indexOf('EXAM') !== -1) {
+          contentEl.innerHTML = contentEl.innerHTML
+            .replace(/BỐI CẢNH TÁC CHIẾN THỰC TẾ TẠI STUDIO \(SCENARIO BRIEFING\)/g, 'REAL STUDIO SCENARIO BRIEFING')
+            .replace(/BẢNG DỮ LIỆU HIỆU QUẢ 7 NGÀY \(4 CHIẾN DỊCH THỰC TẾ\)/g, '7-DAY MULTI-CHANNEL PERFORMANCE DATA (4 LIVE CAMPAIGNS)')
+            .replace(/⇄ Cuộn ngang để xem đủ 13 cột số liệu/g, '⇄ Scroll horizontally to inspect all 13 metrics')
+            .replace(/Gợi ý phân tích của Lead UA:/g, 'Lead UA Diagnostic Hint:')
+            .replace(/Chứng chỉ mở khóa khi đạt chuẩn/g, 'Certificate Unlocked Upon Passing')
+            .replace(/Chiến Dịch/g, 'Campaign')
+            .replace(/Kênh \(Platform\)/g, 'Platform');
         }
+      }
+
+      // Translate Quiz Card chrome completely to English
+      var quizEl = document.getElementById('academyLessonQuizCard');
+      if (quizEl) {
+        quizEl.innerHTML = quizEl.innerHTML
+          .replace(/Bài kiểm tra đánh giá năng lực/g, 'Competency Assessment Quiz')
+          .replace(/Kiểm tra tổng hợp chương/g, 'Module Milestone Assessment')
+          .replace(/Cấp độ Junior UA/g, 'Junior UA Level')
+          .replace(/Cấp độ Fresher UA/g, 'Fresher UA Level')
+          .replace(/Lý thuyết cốt lõi/g, 'Core Theory')
+          .replace(/Hoàn thành đúng <b>(\d+) câu hỏi<\/b> theo đúng nội dung bài học để nghiệm thu/g, 'Answer all <b>$1 questions</b> correctly to complete this lesson')
+          .replace(/Đã đúng:/g, 'Correct:')
+          .replace(/Câu (\d+) \/ (\d+)/g, 'Question $1 / $2')
+          .replace(/Hoàn thành bài kiểm tra đánh giá năng lực/g, 'Competency Assessment Completed')
+          .replace(/Bạn đã trả lời chính xác toàn bộ/g, 'You accurately answered all')
+          .replace(/câu hỏi \(/g, 'questions (')
+          .replace(/ĐẠT CHUẨN 100%/g, '100% PASSED')
+          .replace(/Đạt ✓/g, 'Pass ✓')
+          .replace(/Làm lại bài kiểm tra/g, 'Retake Quiz')
+          .replace(/Chuyển sang bài tiếp theo →/g, 'Continue to Next Lesson →')
+          .replace(/Chính xác!/g, 'Correct!')
+          .replace(/Chưa chính xác/g, 'Not quite right')
+          .replace(/Câu tiếp theo →/g, 'Next Question →')
+          .replace(/Hoàn thành bài học/g, 'Complete Lesson')
+          .replace(/Nghiệm thu &amp; Nhận/g, 'Complete &amp; Claim');
       }
     }
 
@@ -1326,6 +1665,15 @@
         return res;
       };
       window.__uaI18nHeaderHooked = true;
+    }
+    if (typeof window.renderLessonQuizCard === 'function' && !window.__uaI18nQuizHooked) {
+      var origQuiz = window.renderLessonQuizCard;
+      window.renderLessonQuizCard = function () {
+        var res = origQuiz.apply(this, arguments);
+        translateStaticDom(currentLang);
+        return res;
+      };
+      window.__uaI18nQuizHooked = true;
     }
   }
 
