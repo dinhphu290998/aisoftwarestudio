@@ -335,6 +335,101 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ================= MULTI-SCREEN RESPONSIVE (MOBILE & TABLET) ================= */
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        .touch-scroll-x {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+        }
+        #academyLessonContent pre,
+        #academyLessonContent code {
+            max-width: 100%;
+        }
+        #academyLessonContent pre {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        #academyLessonContent p,
+        #academyLessonContent li,
+        #academyLessonContent h1,
+        #academyLessonContent h2,
+        #academyLessonContent h3,
+        #academyLessonContent h4 {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        @media (max-width: 1023px) {
+            #academySyllabusSidebar {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                bottom: 0 !important;
+                width: min(360px, 88vw) !important;
+                max-height: 100dvh !important;
+                height: 100dvh !important;
+                border-radius: 0 1.25rem 1.25rem 0 !important;
+                z-index: 9994 !important;
+                transform: translateX(-105%);
+                transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+                box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32) !important;
+            }
+            #academySyllabusSidebar.ua-drawer-open {
+                transform: translateX(0) !important;
+            }
+        }
+        @media (max-width: 639px) {
+            #academyLessonContent {
+                font-size: 14px;
+                line-height: 1.72;
+            }
+            #academyLessonContent p {
+                font-size: 14px !important;
+                line-height: 1.75 !important;
+            }
+            #academyLessonContent li {
+                font-size: 13.5px;
+                line-height: 1.7;
+            }
+            #academyLessonContent > .space-y-6,
+            #academyLessonContent > .space-y-5,
+            #academyLessonContent .ua-lesson-body > div {
+                gap: 1.25rem;
+            }
+            #academyLessonContent .ua-lesson-body > div > div.rounded-2xl,
+            #academyLessonContent .ua-lesson-body > div > div.rounded-xl {
+                padding: 1rem !important;
+            }
+            #academyLessonContent .grid > div[class*="rounded-"] {
+                padding: 0.95rem 1rem !important;
+                gap: 0.6rem;
+            }
+            #academyLessonContent div:has(> .overflow-x-auto > table) {
+                padding: 0.9rem !important;
+            }
+            #academyLessonContent th,
+            #academyLessonContent td {
+                padding: 0.6rem 0.65rem !important;
+                font-size: 12.5px !important;
+            }
+            #uaFloatingDonateRoot {
+                bottom: 14px !important;
+                right: 12px !important;
+            }
+            #uaDonateFabBtn {
+                width: 46px !important;
+                height: 46px !important;
+                border-radius: 15px !important;
+            }
+            .ua-fab-label {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen antialiased flex flex-col font-sans">
@@ -342,17 +437,20 @@
     <header class="sticky top-0 z-50 shadow-sm">
         <!-- Row 1: Editorial Documentation Top Bar -->
         <div class="bg-white/95 backdrop-blur border-b border-slate-200/90">
-            <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
-                <!-- Left: Clean Documentation Brand -->
-                <div class="flex items-center gap-2.5 flex-shrink-0">
-                    <div class="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-white font-bold text-[11px] tracking-tight shadow-2xs">
+            <div class="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-2 sm:gap-4">
+                <!-- Left: Mobile Syllabus Button + Clean Documentation Brand -->
+                <div class="flex items-center gap-2 min-w-0">
+                    <button type="button" id="btnHeaderMobileSyllabus" onclick="toggleMobileSyllabusDrawer(true)" class="lg:hidden p-1.5 -ml-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 transition cursor-pointer shrink-0" aria-label="Course Syllabus" title="Mục lục khóa học">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                    </button>
+                    <div class="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-white font-bold text-[11px] tracking-tight shadow-2xs shrink-0">
                         UA
                     </div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-sm sm:text-[15px] font-bold tracking-tight text-slate-900">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <h1 class="text-[13px] sm:text-[15px] font-bold tracking-tight text-slate-900 truncate">
                             UA Growth Academy
                         </h1>
-                        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
+                        <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
                             Docs &amp; Lab
                         </span>
                         <nav class="hidden md:flex items-center gap-1 border-l border-slate-200 pl-2.5 text-xs font-medium">
@@ -365,13 +463,13 @@
                 </div>
 
                 <!-- Right: Minimal Learner Credentials & Stats -->
-                <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
                     <!-- Bilingual EN / VI Switcher -->
                     <div class="flex items-center gap-0.5 p-0.5 rounded-lg bg-slate-100 border border-slate-200" role="group" aria-label="Course Language">
-                        <button type="button" id="uaLangBtn-en" onclick="window.setUaCourseLanguage && window.setUaCourseLanguage('en', true)" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white font-bold text-[11px] cursor-pointer transition">EN</button>
-                        <button type="button" id="uaLangBtn-vi" onclick="window.setUaCourseLanguage && window.setUaCourseLanguage('vi', true)" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 font-semibold text-[11px] cursor-pointer transition">VI</button>
+                        <button type="button" id="uaLangBtn-en" onclick="window.setUaCourseLanguage && window.setUaCourseLanguage('en', true)" class="px-2 sm:px-2.5 py-1 rounded-md bg-indigo-600 text-white font-bold text-[11px] cursor-pointer transition">EN</button>
+                        <button type="button" id="uaLangBtn-vi" onclick="window.setUaCourseLanguage && window.setUaCourseLanguage('vi', true)" class="px-2 sm:px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 font-semibold text-[11px] cursor-pointer transition">VI</button>
                     </div>
-                    <div id="topNavbarLevelWrapper" class="flex items-center">
+                    <div id="topNavbarLevelWrapper" class="hidden sm:flex items-center">
                         <span id="topNavbarLevelText" class="px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span>Fresher (L1)</span>
@@ -389,27 +487,27 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700" title="Điểm kinh nghiệm tích lũy">
+                    <div class="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700" title="Điểm kinh nghiệm tích lũy">
                         <span class="text-amber-500"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg></span>
-                        <span id="topNavbarXpText" class="text-xs font-semibold font-mono">0 XP</span>
+                        <span id="topNavbarXpText" class="text-[11px] sm:text-xs font-semibold font-mono">0 XP</span>
                         <span id="academyXpText" class="hidden">XP: 0 / 2,500</span>
                     </div>
 
-                    <button onclick="openCertificateModal()" id="btnViewCertificate" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs shadow-2xs flex items-center gap-1.5 transition cursor-pointer">
+                    <button onclick="openCertificateModal()" id="btnViewCertificate" class="px-2 sm:px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs shadow-2xs flex items-center gap-1.5 transition cursor-pointer">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
                         <span class="hidden sm:inline">Chứng chỉ</span>
                     </button>
 
-                    <button onclick="resetAcademyProgress()" class="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer" title="Đặt lại tiến độ học tập">
+                    <button onclick="resetAcademyProgress()" class="hidden sm:inline-flex p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer" title="Đặt lại tiến độ học tập">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Row 2: High-Contrast Prominent Simulator & Docs Command Bar (Crisp Web SVG Icons) -->
+        <!-- Row 2: High-Contrast Prominent Simulator & Docs Command Bar (Swipeable on Mobile) -->
         <div class="bg-[#0f172a] border-b border-slate-800">
-            <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 overflow-x-auto custom-scrollbar">
+            <div class="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar touch-scroll-x">
                 <div class="flex items-center gap-2 shrink-0">
                     <button id="tabBtn-ua-academy" onclick="switchTab('ua-academy')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all duration-150 bg-indigo-600 text-white shadow-sm ring-1 ring-indigo-400/70 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
@@ -469,14 +567,14 @@
         </div>
     </header>
 
-    <!-- Main Container: Full Widescreen Enterprise Layout -->
-    <main class="flex-1 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+    <!-- Main Container: Full Widescreen Enterprise Layout (Responsive Phone → Tablet → Desktop) -->
+    <main class="flex-1 w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-5 space-y-4 sm:space-y-5">
         <!-- ================= TAB 1: HỌC VIỆN UA APP ACADEMY PRO ================= -->
-        <div id="tabContent-ua-academy" class="space-y-5">
-            <!-- 2-Column Enterprise Curriculum View: Left Syllabus, Right Lesson Viewport -->
+        <div id="tabContent-ua-academy" class="space-y-4 sm:space-y-5">
+            <!-- 2-Column Enterprise Curriculum View: Left Syllabus (Slide-Over Drawer on Mobile/Tablet), Right Lesson Viewport -->
             <div id="academyModeView-curriculum">
             <!-- ================= TOP CAREER MILESTONES & SALARY PROGRESSION BANNER ================= -->
-            <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-3.5 mb-5">
+            <div class="p-3.5 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-3 sm:space-y-3.5 mb-4 sm:mb-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-2xs">
@@ -500,10 +598,10 @@
                     </div>
                 </div>
 
-                <!-- 3 Career Stage Milestone Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <!-- 3 Career Stage Milestone Cards (Horizontal Snap Carousel on Mobile, 3-Col Grid on Tablet/Desktop) -->
+                <div class="flex md:grid md:grid-cols-3 gap-3 pt-1 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar touch-scroll-x -mx-1 px-1">
                     <!-- Stage 1: Trainee / Intern -->
-                    <div id="careerMilestoneCard-1" class="p-3.5 rounded-xl border transition border-emerald-300 bg-emerald-50/50 space-y-1.5">
+                    <div id="careerMilestoneCard-1" class="min-w-[260px] sm:min-w-[280px] md:min-w-0 snap-start p-3.5 rounded-xl border transition border-emerald-300 bg-emerald-50/50 space-y-1.5 shrink-0 md:shrink">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
                                 <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">1</span>
@@ -521,7 +619,7 @@
                     </div>
 
                     <!-- Stage 2: Fresher UA -->
-                    <div id="careerMilestoneCard-2" class="p-3.5 rounded-xl border transition border-slate-200 bg-slate-50 space-y-1.5">
+                    <div id="careerMilestoneCard-2" class="min-w-[260px] sm:min-w-[280px] md:min-w-0 snap-start p-3.5 rounded-xl border transition border-slate-200 bg-slate-50 space-y-1.5 shrink-0 md:shrink">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
                                 <span class="w-5 h-5 rounded-full bg-slate-400 text-white flex items-center justify-center text-[10px]">2</span>
@@ -539,7 +637,7 @@
                     </div>
 
                     <!-- Stage 3: Certified Junior UA -->
-                    <div id="careerMilestoneCard-3" class="p-3.5 rounded-xl border transition border-slate-200 bg-slate-50 space-y-1.5">
+                    <div id="careerMilestoneCard-3" class="min-w-[260px] sm:min-w-[280px] md:min-w-0 snap-start p-3.5 rounded-xl border transition border-slate-200 bg-slate-50 space-y-1.5 shrink-0 md:shrink">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900">
                                 <span class="w-5 h-5 rounded-full bg-slate-400 text-white flex items-center justify-center text-[10px]">3</span>
@@ -572,12 +670,27 @@
                 </div>
             </div>
 
+                <!-- Mobile & Tablet Quick Syllabus Bar (Opens Slide-Over Drawer) -->
+                <div class="lg:hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs mb-3.5">
+                    <button type="button" onclick="toggleMobileSyllabusDrawer(true)" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow-xs">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                        <span>Mục lục tài liệu đào tạo</span>
+                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="navigateLesson('prev')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">←</button>
+                        <button type="button" onclick="navigateLesson('next')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">→</button>
+                    </div>
+                </div>
+
+                <!-- Backdrop for Mobile/Tablet Syllabus Slide-Over Drawer -->
+                <div id="uaMobileSyllabusBackdrop" onclick="toggleMobileSyllabusDrawer(false)" class="hidden lg:hidden fixed inset-0 z-[9993] bg-slate-900/55 backdrop-blur-xs"></div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                    <!-- Left: Enterprise Syllabus Sidebar (Col 4) -->
-                    <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-4 sticky top-20 max-h-[calc(100vh-5.5rem)] overflow-y-auto custom-scrollbar shadow-xs">
+                    <!-- Left: Enterprise Syllabus Sidebar (Slide-Over Drawer on < lg, Sticky Col 4 on lg+) -->
+                    <div id="academySyllabusSidebar" class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-6.5rem)] overflow-y-auto custom-scrollbar shadow-xs">
                         <!-- Syllabus Header -->
                         <div class="space-y-3 border-b border-slate-100 pb-3">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <div>
                                     <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
                                         <span class="text-indigo-600"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg></span>
@@ -585,7 +698,10 @@
                                     </h3>
                                     <p class="text-[11px] text-slate-500 mt-0.5">Mô hình đào tạo chuẩn quốc tế cho Chuyên viên UA</p>
                                 </div>
-                                <span id="syllabusCountBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 flex-shrink-0">22 Bài</span>
+                                <div class="flex items-center gap-1.5 flex-shrink-0">
+                                    <span id="syllabusCountBadge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">22 Bài</span>
+                                    <button type="button" onclick="toggleMobileSyllabusDrawer(false)" class="lg:hidden w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-base flex items-center justify-center cursor-pointer" aria-label="Close">&times;</button>
+                                </div>
                             </div>
 
                             <!-- Level Filter Tabs (Fresher vs Junior UA) -->
@@ -648,7 +764,7 @@
                     </div>
 
                     <!-- Right: Enterprise Main Lesson Viewport (Col 8) -->
-                    <div class="lg:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-7 sm:p-10 lg:p-11 space-y-8 shadow-xs">
+                    <div id="academyLessonViewport" class="lg:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-8 lg:p-11 space-y-6 sm:space-y-8 shadow-xs min-w-0">
                         <!-- Lesson Header -->
                         <div id="academyLessonHeader" class="border-b border-slate-100 pb-7 space-y-4">
                             <!-- Loaded dynamically via JS -->
@@ -686,10 +802,10 @@
         <div id="tabContent-meta-sim" class="hidden w-full bg-white rounded-xl shadow-sm border border-slate-300/80 overflow-hidden">
             <!-- ================= 1:1 META ADS MANAGER WORKSPACE (ADSMANAGER.FACEBOOK.COM) ================= -->
             <div id="fullscreen-meta" class="space-y-0 text-slate-800 font-sans text-xs">
-                <div class="flex h-[820px] bg-[#f0f2f5] overflow-hidden">
-                    <!-- LEFT SLIM ICON BAR (Exact Meta Business / Ads Manager Rail) -->
-                    <div class="w-12 bg-white border-r border-slate-200 flex flex-col items-center py-3 justify-between flex-shrink-0 z-20">
-                        <div class="flex flex-col items-center gap-3 w-full">
+                <div class="flex flex-col md:flex-row min-h-[580px] md:h-[820px] bg-[#f0f2f5] md:overflow-hidden">
+                    <!-- LEFT SLIM ICON BAR (Horizontal Strip on Mobile, Vertical Rail on Tablet/Desktop) -->
+                    <div class="w-full md:w-12 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-row md:flex-col items-center px-2 py-1.5 md:px-0 md:py-3 justify-between flex-shrink-0 z-20 overflow-x-auto no-scrollbar touch-scroll-x">
+                        <div class="flex flex-row md:flex-col items-center gap-2 md:gap-3 w-auto md:w-full">
                             <!-- Meta Infinity SVG Logo -->
                             <div class="w-8 h-8 rounded-lg hover:bg-blue-50 flex items-center justify-center text-[#1877f2] cursor-pointer transition" title="Meta Ads Manager">
                                 <svg class="w-6 h-6" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18.5C5.5 18.5 3 15.2 3 11.8C3 7.6 6 4.5 9.6 4.5C13.5 4.5 16.2 8.2 18 11.5C19.8 8.2 22.5 4.5 26.4 4.5C30 4.5 33 7.6 33 11.8C33 15.2 30.5 18.5 26.5 18.5C22.8 18.5 20.1 15.4 18 12C15.9 15.4 13.2 18.5 9.5 18.5Z"/></svg>
@@ -741,23 +857,23 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="flex flex-col items-center gap-2">
+                        <div class="flex flex-row md:flex-col items-center gap-2 shrink-0 ml-2 md:ml-0">
                             <button id="metaRailBtn_settings" onclick="metaSwitchSidebarSection('settings')" class="relative p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" title="Cài đặt tài khoản quảng cáo"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></button>
                             <button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" title="Trợ giúp"><span class="w-4 h-4 rounded-full border border-slate-400 flex items-center justify-center text-[10px] font-bold">?</span></button>
                         </div>
                     </div>
 
                     <!-- MAIN ADS MANAGER WORKSPACE -->
-                    <div class="flex-1 flex flex-col overflow-hidden bg-white">
+                    <div class="flex-1 flex flex-col overflow-hidden bg-white min-w-0">
                         <!-- TOP BAR (Exact adsmanager.facebook.com) -->
-                        <div class="h-13 px-4 bg-white border-b border-slate-200 flex items-center justify-between gap-3 flex-shrink-0">
-                            <div class="flex items-center gap-2.5">
-                                <span id="metaTopBarSectionTitle" class="font-extrabold text-slate-900 text-[15px]">Chiến dịch</span>
+                        <div class="min-h-[52px] h-auto px-3 sm:px-4 py-2 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 sm:gap-3 flex-shrink-0">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="metaTopBarSectionTitle" class="font-extrabold text-slate-900 text-sm sm:text-[15px] shrink-0">Chiến dịch</span>
                                 <!-- Account Selector Dropdown -->
-                                <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer text-xs transition bg-white">
-                                    <span class="w-4 h-4 rounded bg-[#1877f2] text-white flex items-center justify-center text-[9px] font-black">UA</span>
-                                    <span class="font-bold text-slate-900">UA App Studio Global (880893620967813)</span>
-                                    <span class="text-slate-400 text-[9px]">▼</span>
+                                <div class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer text-xs transition bg-white min-w-0">
+                                    <span class="w-4 h-4 rounded bg-[#1877f2] text-white flex items-center justify-center text-[9px] font-black shrink-0">UA</span>
+                                    <span class="font-bold text-slate-900 truncate max-w-[140px] sm:max-w-none">UA App Studio Global (880893620967813)</span>
+                                    <span class="text-slate-400 text-[9px] shrink-0">▼</span>
                                 </div>
                                 <!-- Opportunity Score -->
                                 <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs text-slate-700">
@@ -801,8 +917,8 @@
                                     <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg><span>Biểu đồ hiệu suất</span></span>
                                 </button>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <div class="relative w-64 sm:w-72">
+                            <div class="flex items-center gap-2 w-full sm:w-auto">
+                                <div class="relative w-full sm:w-72">
                                     <input type="text" id="metaTableSearch" placeholder="Tìm kiếm để lọc theo: tên, ID hoặc số liệu" class="w-full pl-7 pr-2.5 py-1 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:border-[#1877f2]" oninput="metaFilterTable(this.value)">
                                     <span class="absolute left-2 top-1.5 text-slate-400"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg></span>
                                 </div>
@@ -810,8 +926,8 @@
                         </div>
 
                         <!-- 3-TIER LEVEL TABS: CHIẾN DỊCH | NHÓM QUẢNG CÁO | QUẢNG CÁO -->
-                        <div class="px-4 pt-2 bg-[#f5f6f7] border-b border-slate-300 flex items-center justify-between gap-3 text-xs">
-                            <div class="flex items-center gap-1">
+                        <div class="px-3 sm:px-4 pt-2 bg-[#f5f6f7] border-b border-slate-300 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs overflow-x-auto no-scrollbar touch-scroll-x">
+                            <div class="flex items-center gap-1 shrink-0 whitespace-nowrap">
                                 <button onclick="metaSwitchTableTab('campaigns')" id="metaTabCampaigns" class="px-4 py-2 rounded-t-lg bg-white border-t border-x border-slate-300 font-bold text-[#1877f2] flex items-center gap-2 cursor-pointer -mb-px relative z-10">
                                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg> <span>Chiến dịch</span>
                                 </button>
@@ -2732,11 +2848,11 @@
     </div>
 
     <!-- 2. MAIN WORKSPACE: DUAL-TIER LEFT SIDEBAR + GOOGLE MATERIAL 3 CANVAS -->
-    <div class="flex h-[760px] bg-[#f8f9fa] overflow-hidden">
-        <!-- Far-Left Slim Icon Rail (Exact Google Ads 2025/2026 Navigation) -->
-        <div class="w-16 bg-[#f1f3f4] border-r border-slate-200 flex flex-col items-center py-3 gap-3 flex-shrink-0">
+    <div class="flex flex-col md:flex-row min-h-[580px] md:h-[760px] bg-[#f8f9fa] md:overflow-hidden">
+        <!-- Far-Left Slim Icon Rail (Horizontal Top Bar on Mobile, Vertical Rail on Tablet/Desktop) -->
+        <div class="w-full md:w-16 bg-[#f1f3f4] border-b md:border-b-0 md:border-r border-slate-200 flex flex-row md:flex-col items-center px-2 py-2 md:px-0 md:py-3 gap-2 md:gap-3 flex-shrink-0 overflow-x-auto no-scrollbar touch-scroll-x">
             <!-- Iconic Round Blue '+' FAB Button -->
-            <button onclick="gadsOpenCreateModal()" id="gadsBtnToggleWizard" title="Tạo chiến dịch mới" class="w-10 h-10 rounded-full bg-white hover:bg-[#e8f0fe] border border-slate-300 shadow-sm text-[#1a73e8] flex items-center justify-center text-xl font-bold cursor-pointer transition mb-1">
+            <button onclick="gadsOpenCreateModal()" id="gadsBtnToggleWizard" title="Tạo chiến dịch mới" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white hover:bg-[#e8f0fe] border border-slate-300 shadow-sm text-[#1a73e8] flex items-center justify-center text-xl font-bold cursor-pointer transition md:mb-1 shrink-0">
                 +
             </button>
 <button id="gadsRail_campaigns" onclick="gadsSwitchConsoleView('campaigns')" class="w-12 py-1.5 rounded-lg bg-[#d3e3fd] text-[#041e49] flex flex-col items-center gap-0.5 cursor-pointer">
@@ -2790,9 +2906,18 @@
         </div>
 
         <!-- Right Scrollable Google Ads Canvas -->
-        <div class="flex-1 flex flex-col overflow-hidden">
+        <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+            <!-- Mobile / Tablet Sub-Navigation Strip (Visible on < lg where Left Sub-Nav is hidden) -->
+            <div class="flex lg:hidden items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200 overflow-x-auto no-scrollbar touch-scroll-x text-[11px] font-semibold flex-shrink-0">
+                <button onclick="gadsSwitchConsoleView('campaigns')" class="px-2.5 py-1 rounded-full bg-[#e8f0fe] text-[#1a73e8] whitespace-nowrap cursor-pointer">Chiến dịch</button>
+                <button onclick="gadsSwitchConsoleView('adgroups')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Nhóm quảng cáo</button>
+                <button onclick="gadsSwitchConsoleView('assets')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Tài sản (Assets)</button>
+                <button onclick="gadsSwitchConsoleView('insights')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Thông tin chi tiết</button>
+                <button onclick="gadsSwitchConsoleView('locations')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Đối tượng &amp; Vị trí</button>
+                <button onclick="gadsSwitchConsoleView('recommendations')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Đề xuất (96,4%)</button>
+            </div>
             <!-- Page Title & Date Selector Bar -->
-            <div class="px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+            <div class="px-3 sm:px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
                 <div class="flex items-center gap-3">
                     <h2 id="gadsConsoleTitle" class="text-base font-bold text-slate-900">Chiến dịch</h2>
                     <span class="px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-[#1a73e8] font-semibold text-[10px]">App Campaigns (ACi / ACe / tROAS)</span>
@@ -3680,11 +3805,20 @@
         </div>
     </div>
 
+    <!-- Mobile Top Navigation Bar for TikTok Ads Manager (< md) -->
+    <div class="flex md:hidden items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200 overflow-x-auto no-scrollbar touch-scroll-x text-[11px] font-semibold">
+        <button onclick="ttSwitchTopSection('overview')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Trang tổng quan</button>
+        <button onclick="ttSwitchTopSection('campaigns')" class="px-2.5 py-1 rounded-full bg-slate-900 text-white whitespace-nowrap cursor-pointer">Chiến dịch</button>
+        <button onclick="ttSwitchTopSection('tools')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Công cụ</button>
+        <button onclick="ttSwitchTopSection('analytics')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Phân tích</button>
+        <button onclick="ttSwitchTopSection('assets')" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">Tài sản</button>
+    </div>
+
     <!-- 2. MAIN TIKTOK CAMPAIGN MANAGEMENT WORKSPACE -->
-    <div class="flex flex-col h-[760px] overflow-hidden">
+    <div class="flex flex-col min-h-[580px] md:h-[760px] md:overflow-hidden">
         <!-- 3-Level Tab Bar (Chiến dịch | Nhóm quảng cáo | Quảng cáo) -->
-        <div class="px-5 pt-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
-            <div class="flex items-center gap-1">
+        <div class="px-3 sm:px-5 pt-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 flex-shrink-0 overflow-x-auto no-scrollbar touch-scroll-x">
+            <div class="flex items-center gap-1 whitespace-nowrap">
                 <button onclick="ttSwitchTableTab('campaigns')" id="ttTabBtn_campaigns" class="px-4 py-2 font-bold text-slate-950 border-b-2 border-[#fe2c55] flex items-center gap-1.5 cursor-pointer">
                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg> <span>Chiến dịch</span>
                     <span id="ttTabCount_campaigns" class="px-1.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-mono text-slate-600">2</span>
@@ -3718,8 +3852,8 @@
                 <button onclick="ttToggleDataDrawer()" class="px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer"><span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg><span>Xem dữ liệu</span></span></button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-                <div class="relative w-56 sm:w-64">
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <div class="relative w-full sm:w-64">
                     <span class="absolute left-2.5 top-1.5 text-slate-400"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg></span>
                     <input type="text" id="ttDashSearch" placeholder="Tìm kiếm tên chiến dịch hoặc ID..." class="w-full pl-7 pr-2.5 py-1.5 rounded-md border border-slate-300 text-xs focus:outline-none focus:border-[#fe2c55]" oninput="renderTTCampaigns()">
                 </div>
@@ -3922,8 +4056,8 @@
                 </div>
 
                 <!-- MMP Sub-navigation Tabs -->
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white p-3 rounded-xl border border-slate-800 shadow-xs">
-                    <div class="flex flex-wrap items-center gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white p-2.5 sm:p-3 rounded-xl border border-slate-800 shadow-xs">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar touch-scroll-x pb-0.5 sm:pb-0 sm:flex-wrap w-full sm:w-auto whitespace-nowrap">
                         <button onclick="setMmpSubTab('overview')" id="btnMmpSub-overview" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white cursor-pointer">
                             📊 Bảng Đa Kênh (Overview)
                         </button>
@@ -22167,8 +22301,90 @@ function ttSwitchTopSection(section) {
 })();
 </script>
 
-<script src="/ua-marketing-course/ua-i18n-en.js?v=7"></script>
-<script src="/ua-marketing-course/ua-sim-i18n.js?v=2"></script>
-<script src="/ua-marketing-course/ua-appspy.js?v=1"></script>
+<script>
+(function () {
+    function isMobileViewport() {
+        return window.innerWidth < 1024;
+    }
+
+    window.toggleMobileSyllabusDrawer = function (forceState) {
+        var sidebar = document.getElementById('academySyllabusSidebar');
+        var backdrop = document.getElementById('uaMobileSyllabusBackdrop');
+        if (!sidebar || !backdrop) return;
+        var shouldOpen = typeof forceState === 'boolean' ? forceState : !sidebar.classList.contains('ua-drawer-open');
+        if (shouldOpen && isMobileViewport()) {
+            sidebar.classList.add('ua-drawer-open');
+            backdrop.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        } else {
+            sidebar.classList.remove('ua-drawer-open');
+            backdrop.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    };
+
+    document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+            window.toggleMobileSyllabusDrawer(false);
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (!isMobileViewport()) {
+            window.toggleMobileSyllabusDrawer(false);
+        }
+    });
+
+    // Auto-close mobile syllabus drawer on lesson selection or modal opens, and hide syllabus hamburger on non-curriculum tabs
+    window.addEventListener('DOMContentLoaded', function () {
+        if (typeof window.selectAcademyLesson === 'function' && !window.__uaMobileLessonHooked) {
+            var origSelect = window.selectAcademyLesson;
+            window.selectAcademyLesson = function () {
+                var res = origSelect.apply(this, arguments);
+                if (isMobileViewport()) {
+                    window.toggleMobileSyllabusDrawer(false);
+                    var vp = document.getElementById('academyLessonViewport');
+                    if (vp && vp.scrollIntoView) {
+                        setTimeout(function () {
+                            vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 60);
+                    }
+                }
+                return res;
+            };
+            window.__uaMobileLessonHooked = true;
+        }
+
+        ['openInterviewModal', 'openStudioSopModal', 'openExamModal'].forEach(function (fnName) {
+            if (typeof window[fnName] === 'function' && !window['__uaMob_' + fnName]) {
+                var origFn = window[fnName];
+                window[fnName] = function () {
+                    window.toggleMobileSyllabusDrawer(false);
+                    return origFn.apply(this, arguments);
+                };
+                window['__uaMob_' + fnName] = true;
+            }
+        });
+
+        if (typeof window.switchTab === 'function' && !window.__uaMobileTabHooked) {
+            var origSwitchTab = window.switchTab;
+            window.switchTab = function (tabName) {
+                var res = origSwitchTab.apply(this, arguments);
+                window.toggleMobileSyllabusDrawer(false);
+                var hdrBtn = document.getElementById('btnHeaderMobileSyllabus');
+                if (hdrBtn) {
+                    hdrBtn.classList.toggle('hidden', tabName !== 'ua-academy');
+                }
+                return res;
+            };
+            window.__uaMobileTabHooked = true;
+        }
+    });
+})();
+</script>
+
+<script src="/ua-marketing-course/ua-i18n-en.js?v=8"></script>
+<script src="/ua-marketing-course/ua-sim-i18n.js?v=3"></script>
+<script src="/ua-marketing-course/ua-appspy.js?v=2"></script>
 </body>
 </html>
