@@ -1304,7 +1304,10 @@
       id === 'certModalOverlay' ||
       id === 'uaFloatingDonateRoot' ||
       id === 'academyLessonContent' ||
-      id === 'academyLessonQuizCard'
+      id === 'academyLessonQuizCard' ||
+      id === 'appspyHeaderShell' ||
+      id === 'appspyChartsPanel' ||
+      id === 'appspyDetailModal'
     ) {
       return true;
     }

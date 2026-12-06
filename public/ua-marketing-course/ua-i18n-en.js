@@ -1442,7 +1442,7 @@
     if (tabCourse) tabCourse.textContent = isEn ? 'UA Curriculum' : 'Khóa học UA';
 
     var tabAso = document.querySelector('#tabBtn-aso span');
-    if (tabAso) tabAso.textContent = isEn ? 'ASO Keywords' : 'ASO Từ khóa';
+    if (tabAso) tabAso.textContent = 'AppSpy Radar';
 
     var certSpan = document.querySelector('#btnViewCertificate span');
     if (certSpan) certSpan.textContent = isEn ? 'Certificate' : 'Chứng chỉ';
@@ -1631,6 +1631,9 @@
     translateStaticDom(currentLang);
     if (typeof window.applyUaSimLanguage === 'function') {
       window.applyUaSimLanguage(currentLang);
+    }
+    if (typeof window.renderAppSpyLanguage === 'function') {
+      window.renderAppSpyLanguage(currentLang);
     }
   }
 
