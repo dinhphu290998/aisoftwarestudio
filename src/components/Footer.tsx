@@ -5,12 +5,12 @@ import { Mail, Phone, ShieldCheck, Sparkles, ShoppingBag, ArrowUpRight } from "l
 
 export function Footer() {
   return (
-    <footer className="w-full border-t border-white/10 mt-32 z-10 relative bg-[#050505]">
+    <footer className="w-full border-t border-white/10 mt-16 sm:mt-24 md:mt-32 z-10 relative bg-[#050505]">
       {/* Decorative top ambient glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[85%] h-[1px] bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
       
-      <div className="max-w-7xl mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 md:gap-12">
           
           {/* Col 1: Brand */}
           <div className="md:col-span-2 space-y-6">

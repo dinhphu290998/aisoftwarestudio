@@ -93,14 +93,14 @@ export default function ServicesPage() {
       </section>
 
       {/* Services Grid */}
-      <section className="flex-1 w-full max-w-7xl mx-auto px-6 pb-28 z-10 relative">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28 z-10 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <div 
                 key={index}
-                className="group relative p-8 rounded-3xl bg-[#0c0c0e]/80 border border-white/10 hover:border-blue-500/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/10 flex flex-col justify-between"
+                className="group relative p-5 sm:p-8 rounded-3xl bg-[#0c0c0e]/80 border border-white/10 hover:border-blue-500/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/10 flex flex-col justify-between"
               >
                 <div className="space-y-5">
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.color} p-0.5 shadow-lg flex items-center justify-center`}>

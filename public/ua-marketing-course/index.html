@@ -1382,7 +1382,7 @@
     <div class="flex-1 flex overflow-hidden">
 
         <!-- 1. Far-left Slim Dark Rail (Exact adsmanager.facebook.com) -->
-        <div class="w-12 bg-[#1c2b33] text-slate-300 flex flex-col items-center py-3 gap-4 flex-shrink-0">
+        <div class="w-10 sm:w-12 bg-[#1c2b33] text-slate-300 flex flex-col items-center py-3 gap-3 sm:gap-4 flex-shrink-0">
             <button onclick="metaCloseCreateModal()" title="Đóng trình chỉnh sửa" class="w-8 h-8 rounded hover:bg-white/10 text-white flex items-center justify-center cursor-pointer font-bold">✕</button>
             <div class="w-6 border-t border-slate-600"></div>
             <button onclick="metaSwitchEditorMode('edit')" title="Chỉnh sửa" class="w-8 h-8 rounded bg-white/15 text-white flex items-center justify-center cursor-pointer text-xs">✏️</button>
@@ -1390,8 +1390,8 @@
             <button onclick="metaCloseCreateModal(); metaOpenObjectiveModal();" title="Đổi mục tiêu chiến dịch" class="w-8 h-8 rounded hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer text-xs">🎯</button>
         </div>
 
-        <!-- 2. Left Campaign Hierarchy Tree Sidebar (Exact Meta Tree) -->
-        <div class="w-64 bg-white border-r border-slate-200 flex flex-col flex-shrink-0">
+        <!-- 2. Left Campaign Hierarchy Tree Sidebar (Hidden on < lg so mobile/tablet gets full editor width) -->
+        <div class="hidden lg:flex w-64 bg-white border-r border-slate-200 flex-col flex-shrink-0">
             <!-- Search bar -->
             <div class="p-2.5 border-b border-slate-200">
                 <div class="relative">
@@ -2238,6 +2238,15 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Firebase & Google Play Auto-Tracking: Đã liên kết
             </span>
         </div>
+    </div>
+
+    <!-- Mobile 5-Step Bar for Google Ads Wizard (< md) -->
+    <div class="flex md:hidden items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200 overflow-x-auto no-scrollbar touch-scroll-x text-[11px] font-semibold flex-shrink-0">
+        <button onclick="gadsWizardSetStep(1)" class="px-2.5 py-1 rounded-full bg-[#e8f0fe] text-[#1a73e8] whitespace-nowrap cursor-pointer">1. Mục tiêu &amp; Ứng dụng</button>
+        <button onclick="gadsWizardSetStep(2)" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">2. Cài đặt</button>
+        <button onclick="gadsWizardSetStep(3)" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">3. Ngân sách &amp; Bid</button>
+        <button onclick="gadsWizardSetStep(4)" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">4. Tài sản</button>
+        <button onclick="gadsWizardSetStep(5)" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">5. Xem lại</button>
     </div>
 
     <!-- Main Body: Left Vertical Stepper Sidebar + Right Scrollable Material Canvas -->
@@ -3242,6 +3251,13 @@
                 <span>Quảng cáo</span>
             </button>
         </div>
+    </div>
+
+    <!-- Mobile 3-Step Bar for TikTok Wizard (< md) -->
+    <div class="flex md:hidden items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200 overflow-x-auto no-scrollbar touch-scroll-x text-[11px] font-semibold flex-shrink-0">
+        <button onclick="ttWizardSetStep(1)" class="px-3 py-1 rounded-full bg-slate-900 text-white whitespace-nowrap cursor-pointer">1. Chiến dịch</button>
+        <button onclick="ttWizardSetStep(2)" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">2. Nhóm quảng cáo</button>
+        <button onclick="ttWizardSetStep(3)" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap cursor-pointer">3. Quảng cáo</button>
     </div>
 
     <!-- Main Body: Left Tree Sidebar + Scrollable Main Canvas -->

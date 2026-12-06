@@ -207,7 +207,7 @@ export function UaKbExplorer({ initialLocale }: UaKbExplorerProps) {
       {/* StackOverflow-Style Thread List */}
       <div className="space-y-4">
         {filteredArticles.length === 0 ? (
-          <div className="p-10 rounded-2xl border border-white/10 bg-white/[0.02] text-center text-slate-400 text-sm">
+          <div className="p-6 sm:p-10 rounded-2xl border border-white/10 bg-white/[0.02] text-center text-slate-400 text-sm">
             {isVi
               ? 'Không tìm thấy bài viết phù hợp với từ khóa bạn nhập.'
               : 'No knowledge base articles matched your search filter.'}

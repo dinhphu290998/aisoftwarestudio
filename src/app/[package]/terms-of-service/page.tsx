@@ -48,16 +48,16 @@ export default async function AppTermsOfServicePage({ params }: Props) {
 
       <Header />
 
-      <div className="flex-1 w-full max-w-4xl mx-auto px-6 pt-36 pb-28 relative z-10 flex flex-col items-center">
+      <div className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-20 sm:pb-28 relative z-10 flex flex-col items-center">
         
         {/* Verification Pill */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-8 backdrop-blur-md">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6 sm:mb-8 backdrop-blur-md">
           <Scale className="w-3.5 h-3.5" />
           <span>Application Terms of Service</span>
         </div>
 
         {/* Main Document Container */}
-        <div className="w-full bg-[#0a0a0a]/90 p-8 sm:p-12 md:p-16 rounded-[2rem] border border-white/10 backdrop-blur-2xl shadow-2xl">
+        <div className="w-full bg-[#0a0a0a]/90 p-5 sm:p-10 md:p-16 rounded-[1.5rem] sm:rounded-[2rem] border border-white/10 backdrop-blur-2xl shadow-2xl">
           
           <div className="border-b border-white/10 pb-8 mb-10">
             <div className="text-xs font-mono text-blue-400 uppercase tracking-wider mb-2">

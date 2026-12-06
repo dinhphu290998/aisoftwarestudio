@@ -255,7 +255,7 @@ export default async function ProductReviewPage({ params }: Props) {
         {/* Hero Section: Product Presentation & Buy Card */}
         <section id="overview" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Product Image Box */}
-          <div className="lg:col-span-5 bg-[#0e0e11] rounded-3xl border border-white/10 p-8 flex flex-col items-center justify-center relative overflow-hidden group shadow-2xl">
+          <div className="lg:col-span-5 bg-[#0e0e11] rounded-3xl border border-white/10 p-5 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden group shadow-2xl">
             <div className="absolute top-4 left-4 z-10 flex flex-col gap-1.5 items-start">
               <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-500 text-slate-950 tracking-wider">
                 {product.badge}
@@ -366,7 +366,7 @@ export default async function ProductReviewPage({ params }: Props) {
         </section>
 
         {/* Topic Cluster: Dedicated In-Depth SEO Guides */}
-        <section className="p-8 rounded-3xl bg-[#0c0c10] border border-blue-500/20 space-y-6">
+        <section className="p-5 sm:p-8 rounded-3xl bg-[#0c0c10] border border-blue-500/20 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div>
               <div className="inline-flex items-center gap-2 text-blue-400 text-xs font-bold uppercase tracking-wider mb-1">
@@ -415,7 +415,7 @@ export default async function ProductReviewPage({ params }: Props) {
         </section>
 
         {/* Section: Selection Criteria for this Category */}
-        <section id="key-features" className="p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 space-y-6 scroll-mt-24">
+        <section id="key-features" className="p-5 sm:p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 space-y-6 scroll-mt-24">
           <div className="space-y-1">
             <span className="text-xs uppercase font-bold text-blue-400 tracking-wider">Evaluation Framework</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
@@ -440,7 +440,7 @@ export default async function ProductReviewPage({ params }: Props) {
         </section>
 
         {/* Section: In-Depth Product Evaluation & Comparison */}
-        <section id="comparison" className="p-8 rounded-3xl bg-[#0d0d10] border border-white/10 space-y-8 scroll-mt-24">
+        <section id="comparison" className="p-5 sm:p-8 rounded-3xl bg-[#0d0d10] border border-white/10 space-y-8 scroll-mt-24">
           <div className="space-y-1">
             <span className="text-xs uppercase font-bold text-purple-400 tracking-wider">Benchmark Evaluation</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
@@ -547,7 +547,7 @@ export default async function ProductReviewPage({ params }: Props) {
         </section>
 
         {/* Section: Buying Advice & Mistakes to Avoid */}
-        <section id="who-should-buy" className="p-8 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-6 scroll-mt-24">
+        <section id="who-should-buy" className="p-5 sm:p-8 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-6 scroll-mt-24">
           <div className="space-y-1">
             <span className="text-xs uppercase font-bold text-emerald-400 tracking-wider">Buyer Insights</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
@@ -606,7 +606,7 @@ export default async function ProductReviewPage({ params }: Props) {
         </section>
 
         {/* Section: FAQs */}
-        <section id="faqs" className="p-8 rounded-3xl bg-[#0e0e12] border border-white/10 space-y-6 scroll-mt-24">
+        <section id="faqs" className="p-5 sm:p-8 rounded-3xl bg-[#0e0e12] border border-white/10 space-y-6 scroll-mt-24">
           <div className="flex items-center gap-2 text-blue-400 text-xs font-bold uppercase tracking-wider">
             <HelpCircle className="w-4 h-4" />
             <span>Frequently Asked Questions (FAQ)</span>
@@ -622,7 +622,7 @@ export default async function ProductReviewPage({ params }: Props) {
         </section>
 
         {/* Final Verdict Call To Action */}
-        <section id="verdict" className="p-10 rounded-3xl bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-amber-600/20 border border-amber-500/30 text-center space-y-6 scroll-mt-24">
+        <section id="verdict" className="p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-amber-600/20 border border-amber-500/30 text-center space-y-5 sm:space-y-6 scroll-mt-24">
           <h2 className="text-2xl sm:text-4xl font-black text-white">Final Buying Recommendation</h2>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             {verdict}
@@ -632,7 +632,7 @@ export default async function ProductReviewPage({ params }: Props) {
               href={product.amazonUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="px-10 py-4 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-base flex items-center gap-2 hover:scale-105 transition-all shadow-xl shadow-amber-500/30"
+              className="w-full sm:w-auto justify-center px-6 sm:px-10 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-sm sm:text-base flex items-center gap-2 hover:scale-105 transition-all shadow-xl shadow-amber-500/30"
             >
               <span>LOCK IN AMAZON DEAL (${product.dealPrice})</span>
               <ExternalLink className="w-5 h-5" />

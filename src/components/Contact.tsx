@@ -114,13 +114,13 @@ export function Contact() {
             action="https://formsubmit.co/aisoftwaresupport@gmail.com" 
             method="POST" 
             onSubmit={() => setIsSubmitting(true)}
-            className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-2xl flex flex-col gap-6 relative overflow-hidden"
+            className="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-8 backdrop-blur-xl shadow-2xl flex flex-col gap-5 sm:gap-6 relative overflow-hidden"
           >
             {status === "success" && (
               <motion.div 
                 initial={{ opacity: 0 }} 
                 animate={{ opacity: 1 }} 
-                className="absolute inset-0 bg-[#0a0a0a]/90 backdrop-blur-sm z-20 flex flex-col items-center justify-center text-center p-8"
+                className="absolute inset-0 bg-[#0a0a0a]/90 backdrop-blur-sm z-20 flex flex-col items-center justify-center text-center p-5 sm:p-8"
               >
                 <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-4">
                   <CheckCircle2 className="w-8 h-8" />

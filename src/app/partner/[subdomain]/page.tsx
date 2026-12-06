@@ -30,14 +30,14 @@ export default async function PartnerPage({ params }: PageProps) {
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-            <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/5">
+            <div className="p-5 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/5">
               <h3 className="text-xl font-bold text-white mb-4">Dedicated Applications</h3>
               <p className="text-slate-400 text-sm">
                 View all custom applications and analytics associated with your partner account. (Features coming soon)
               </p>
             </div>
             
-            <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/5">
+            <div className="p-5 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/5">
               <h3 className="text-xl font-bold text-white mb-4">Premium Support</h3>
               <p className="text-slate-400 text-sm mb-4">
                 As a verified partner, you receive priority support from our engineering team.

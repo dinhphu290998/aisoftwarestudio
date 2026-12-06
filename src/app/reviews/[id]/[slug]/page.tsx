@@ -419,7 +419,7 @@ export default async function ClusterArticlePage({ params }: Props) {
 
         {/* FAQ Section */}
         {article.faqs.length > 0 && (
-          <section className="p-8 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-6">
+          <section className="p-5 sm:p-8 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-6">
             <div className="flex items-center gap-2 text-blue-400 text-xs font-bold uppercase tracking-wider">
               <HelpCircle className="w-4 h-4" />
               <span>Frequently Asked Questions (FAQ)</span>
@@ -429,7 +429,7 @@ export default async function ClusterArticlePage({ params }: Props) {
             </h2>
             <div className="space-y-4">
               {article.faqs.map((faq, i) => (
-                <div key={i} className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+                <div key={i} className="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
                   <h4 className="font-bold text-white text-sm sm:text-base">{faq.question}</h4>
                   <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{faq.answer}</p>
                 </div>
@@ -439,7 +439,7 @@ export default async function ClusterArticlePage({ params }: Props) {
         )}
 
         {/* Conclusion + High-Converting Call to Action Box */}
-        <section className="p-10 rounded-3xl bg-gradient-to-r from-blue-700/20 via-indigo-700/20 to-purple-700/20 border border-blue-500/30 text-center space-y-6">
+        <section className="p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-700/20 via-indigo-700/20 to-purple-700/20 border border-blue-500/30 text-center space-y-5 sm:space-y-6">
           <h2 className="text-2xl sm:text-4xl font-black text-white">
             {article.conclusion.heading}
           </h2>
@@ -451,7 +451,7 @@ export default async function ClusterArticlePage({ params }: Props) {
               href={product.amazonUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="px-10 py-4 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-base flex items-center gap-2 hover:scale-105 transition-all shadow-xl shadow-amber-500/30"
+              className="w-full sm:w-auto justify-center px-6 sm:px-10 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-sm sm:text-base flex items-center gap-2 hover:scale-105 transition-all shadow-xl shadow-amber-500/30"
             >
               <span>{article.conclusion.actionText} (${product.dealPrice})</span>
               <ExternalLink className="w-5 h-5" />

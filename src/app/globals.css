@@ -19,6 +19,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -28,7 +30,20 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img, video, canvas, iframe {
+  max-width: 100%;
+}
+
+pre, code {
+  overflow-wrap: break-word;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Custom sleek scrollbar */

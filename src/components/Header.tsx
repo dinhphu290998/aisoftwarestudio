@@ -25,15 +25,24 @@ export function Header() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  // Prevent background scroll when mobile menu drawer is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-[#050505]/85 backdrop-blur-xl border-b border-white/10 py-3.5 shadow-2xl shadow-black/80" 
-          : "bg-transparent py-5"
+        isScrolled || mobileMenuOpen
+          ? "bg-[#050505]/92 backdrop-blur-xl border-b border-white/10 py-3 sm:py-3.5 shadow-2xl shadow-black/80" 
+          : "bg-transparent py-4 sm:py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center gap-3">
         {/* Brand Logo */}
         <Link href="/" className="hover:opacity-90 transition-opacity">
           <Logo />
@@ -143,7 +152,7 @@ export function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden w-full bg-[#0a0a0c]/95 border-b border-white/10 backdrop-blur-2xl px-6 py-6 space-y-4 animate-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden w-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto bg-[#0a0a0c]/98 border-b border-white/10 backdrop-blur-2xl px-4 sm:px-6 py-5 space-y-4 animate-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col space-y-2">
             <Link 
               href="/#portfolio" 

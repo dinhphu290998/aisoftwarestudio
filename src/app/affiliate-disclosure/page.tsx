@@ -32,7 +32,7 @@ export default function AffiliateDisclosurePage() {
         </p>
 
         {/* Amazon Associates Official Required Notice Box */}
-        <div className="p-8 rounded-3xl bg-amber-500/10 border border-amber-500/30 text-slate-200 mb-12 shadow-2xl backdrop-blur-xl">
+        <div className="p-5 sm:p-8 rounded-3xl bg-amber-500/10 border border-amber-500/30 text-slate-200 mb-10 sm:mb-12 shadow-2xl backdrop-blur-xl">
           <h2 className="text-2xl font-bold text-white mb-3 flex items-center gap-2">
             <span>Amazon Associates Program Statement</span>
           </h2>
