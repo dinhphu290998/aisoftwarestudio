@@ -45,7 +45,8 @@ export const MONITORED_APP_IDS = [
   'com.aisoftwarestudio.fastchargechecker',
   'com.aisoftwarestudio.screentime',
   'com.aisoftwarestudio.sidescreenshare',
-  'com.aisoftwarestudio.qurandaily'
+  'com.aisoftwarestudio.qurandaily',
+  'com.aisoftwarestudio.emojibattery'
 ];
 
 // Complete real snapshot of all 24 apps from Google Play in Global English
@@ -397,6 +398,18 @@ export const FALLBACK_REAL_APPS: AppData[] = [
     "developer": "AI Software Studio",
     "updated": "Nov 29, 2026",
     "updatedTimestamp": 1795900000000
+  },
+  {
+    "title": "Emoji Battery: Status Bar Icon",
+    "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.emojibattery",
+    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "developerId": "AI Software Studio",
+    "installs": 100,
+    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "scoreText": "",
+    "developer": "AI Software Studio",
+    "updated": "Dec 6, 2026",
+    "updatedTimestamp": 1796550000000
   }
 ];
 
