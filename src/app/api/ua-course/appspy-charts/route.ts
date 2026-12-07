@@ -5,6 +5,8 @@ const gplayModule = require('google-play-scraper');
 const gplay = gplayModule.default || gplayModule;
 
 export const maxDuration = 60;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export interface AppSpyItem {
   store: 'android' | 'ios';
@@ -155,8 +157,11 @@ const IOS_GENRE_MAP: Record<string, string> = {
   GAME_ADVENTURE: '7002',
 };
 
-const CACHE_TTL_MS = 10 * 60 * 1000;
-const chartCache = new Map<string, { ts: number; data: AppSpyItem[] }>();
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+  Pragma: 'no-cache',
+  Expires: '0',
+};
 
 function parseReleasedTimestamp(released: unknown): number | null {
   if (!released || typeof released !== 'string') return null;
@@ -412,28 +417,30 @@ async function fetchAndroidPool(params: {
   collectionKey: string;
   categoryKey: string;
   query: string;
+  pricing: 'all' | 'free' | 'paid';
   country: string;
-  lang: string;
   num: number;
   arpuMult: number;
   nowMs: number;
 }): Promise<AppSpyItem[]> {
-  const { collectionKey, categoryKey, query, country, lang, num, arpuMult, nowMs } = params;
+  const { collectionKey, categoryKey, query, pricing, country, num, arpuMult, nowMs } = params;
+  // Always request English metadata from Google Play for the selected country so release dates & installs parse reliably across all 25 countries
+  const metaLang = 'en';
   const isGrossing = collectionKey === 'GROSSING';
   const direct = query ? extractDirectAppId(query) : null;
 
   let basicList: Record<string, unknown>[] = [];
   if (direct && direct.store === 'android') {
     const [exactApp, simList] = await Promise.all([
-      gplay.app({ appId: direct.id, country, lang }).catch(() => null),
-      gplay.similar({ appId: direct.id, country, lang }).catch(() => []),
+      gplay.app({ appId: direct.id, country, lang: metaLang }).catch(() => null),
+      gplay.similar({ appId: direct.id, country, lang: metaLang }).catch(() => []),
     ]);
     const merged: AppSpyItem[] = [];
     if (exactApp) merged.push(normalizeAndroidApp(exactApp, 1, nowMs, arpuMult, isGrossing));
     const simIds = (Array.isArray(simList) ? simList : []).slice(0, 24).map((s: Record<string, unknown>) => String(s.appId || '')).filter(Boolean);
     for (let i = 0; i < simIds.length; i += 12) {
       const batch = simIds.slice(i, i + 12);
-      const res = await Promise.all(batch.map((id) => gplay.app({ appId: id, country, lang }).catch(() => null)));
+      const res = await Promise.all(batch.map((id) => gplay.app({ appId: id, country, lang: metaLang }).catch(() => null)));
       for (const item of res) {
         if (item && !merged.some((m) => m.appId === item.appId)) {
           merged.push(normalizeAndroidApp(item, merged.length + 1, nowMs, arpuMult, isGrossing));
@@ -444,12 +451,47 @@ async function fetchAndroidPool(params: {
   }
 
   if (query) {
-    basicList = await gplay.search({ term: query, num, country, lang, fullDetail: false }).catch(() => []);
+    const searchOpts: Record<string, unknown> = {
+      term: query,
+      num,
+      country,
+      lang: metaLang,
+      fullDetail: false,
+    };
+    if (pricing === 'free' || pricing === 'paid') {
+      searchOpts.price = pricing;
+    }
+    basicList = await gplay.search(searchOpts).catch(() => []);
+  } else if (collectionKey === 'TOP_RISING') {
+    // Pull BOTH Top Free and Top Grossing in parallel for a deeper real-time Rising & Breakout pool
+    const freeOpts: Record<string, unknown> = {
+      collection: VALID_COLLECTIONS.TOP_FREE,
+      country,
+      lang: metaLang,
+      num: Math.min(60, num),
+      fullDetail: false,
+    };
+    const grossOpts: Record<string, unknown> = {
+      collection: VALID_COLLECTIONS.GROSSING,
+      country,
+      lang: metaLang,
+      num: Math.min(30, Math.ceil(num / 2)),
+      fullDetail: false,
+    };
+    if (categoryKey !== 'APPLICATION' && gplay.category && gplay.category[categoryKey]) {
+      freeOpts.category = gplay.category[categoryKey];
+      grossOpts.category = gplay.category[categoryKey];
+    }
+    const [freeList, grossList] = await Promise.all([
+      gplay.list(freeOpts).catch(() => []),
+      gplay.list(grossOpts).catch(() => []),
+    ]);
+    basicList = [...(Array.isArray(freeList) ? freeList : []), ...(Array.isArray(grossList) ? grossList : [])];
   } else {
     const listOpts: Record<string, unknown> = {
       collection: VALID_COLLECTIONS[collectionKey],
       country,
-      lang,
+      lang: metaLang,
       num,
       fullDetail: false,
     };
@@ -459,7 +501,7 @@ async function fetchAndroidPool(params: {
     basicList = await gplay.list(listOpts).catch(() => []);
   }
 
-  // Deduplicate basic IDs and batch-fetch full details at high concurrency (15 parallel) for real installs, release dates, IAP, Ads & histograms
+  // Deduplicate basic IDs and batch-fetch full live details at high concurrency (15 parallel)
   const uniqueIds: string[] = [];
   const seen = new Set<string>();
   for (const item of basicList || []) {
@@ -476,7 +518,7 @@ async function fetchAndroidPool(params: {
   for (let i = 0; i < targetIds.length; i += batchSize) {
     const chunk = targetIds.slice(i, i + batchSize);
     const details = await Promise.all(
-      chunk.map((appId) => gplay.app({ appId, country, lang }).catch(() => null))
+      chunk.map((appId) => gplay.app({ appId, country, lang: metaLang }).catch(() => null))
     );
     for (const d of details) {
       if (d) {
@@ -502,7 +544,7 @@ async function fetchIosPool(params: {
   const direct = query ? extractDirectAppId(query) : null;
 
   if (direct && direct.store === 'ios') {
-    const r = await fetch(`https://itunes.apple.com/lookup?id=${encodeURIComponent(direct.id)}&country=${country}`);
+    const r = await fetch(`https://itunes.apple.com/lookup?id=${encodeURIComponent(direct.id)}&country=${country}`, { cache: 'no-store' });
     const j = await r.json().catch(() => ({ results: [] }));
     const results = Array.isArray(j.results) ? j.results : [];
     return results.map((raw: Record<string, unknown>, idx: number) =>
@@ -512,7 +554,8 @@ async function fetchIosPool(params: {
 
   if (query) {
     const r = await fetch(
-      `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=software&country=${country}&limit=${Math.min(60, num)}`
+      `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=software&country=${country}&limit=${Math.min(60, num)}`,
+      { cache: 'no-store' }
     );
     const j = await r.json().catch(() => ({ results: [] }));
     const results = Array.isArray(j.results) ? j.results : [];
@@ -532,7 +575,7 @@ async function fetchIosPool(params: {
   const genreSegment = genreId ? `/genre=${genreId}` : '';
   const rssUrl = `https://itunes.apple.com/${country}/rss/${rssFeedType}/limit=${Math.min(60, num)}${genreSegment}/json`;
 
-  const rssRes = await fetch(rssUrl);
+  const rssRes = await fetch(rssUrl, { cache: 'no-store' });
   const rssJson = await rssRes.json().catch(() => ({}));
   const rawEntries = rssJson?.feed?.entry || [];
   const entries = Array.isArray(rawEntries) ? rawEntries : [rawEntries];
@@ -545,11 +588,10 @@ async function fetchIosPool(params: {
 
   if (ids.length === 0) return [];
 
-  // Batch lookup in groups of 30 (iTunes API allows bulk ID lookup!)
   const lookupMap = new Map<string, Record<string, unknown>>();
   for (let i = 0; i < ids.length; i += 30) {
     const chunk = ids.slice(i, i + 30);
-    const lkRes = await fetch(`https://itunes.apple.com/lookup?id=${chunk.join(',')}&country=${country}`);
+    const lkRes = await fetch(`https://itunes.apple.com/lookup?id=${chunk.join(',')}&country=${country}`, { cache: 'no-store' });
     const lkJson = await lkRes.json().catch(() => ({ results: [] }));
     for (const item of lkJson?.results || []) {
       if (item && item.trackId) lookupMap.set(String(item.trackId), item);
@@ -567,6 +609,7 @@ async function fetchIosPool(params: {
 }
 
 export async function POST(req: NextRequest) {
+  const startedAt = Date.now();
   try {
     const body = await req.json().catch(() => ({}));
     const store: 'android' | 'ios' = body.store === 'ios' ? 'ios' : 'android';
@@ -575,6 +618,8 @@ export async function POST(req: NextRequest) {
     const rawCategory = typeof body.category === 'string' ? body.category.toUpperCase() : 'APPLICATION';
     const categoryKey = VALID_ANDROID_CATEGORIES.has(rawCategory) ? rawCategory : 'APPLICATION';
     const query = typeof body.query === 'string' ? body.query.trim() : '';
+    const pricing: 'all' | 'free' | 'paid' =
+      body.pricing === 'free' || body.pricing === 'paid' ? body.pricing : 'all';
     const country =
       typeof body.country === 'string' && COUNTRY_CONFIG[body.country.toLowerCase()]
         ? body.country.toLowerCase()
@@ -583,73 +628,58 @@ export async function POST(req: NextRequest) {
     const requestedNum = typeof body.num === 'number' ? body.num : 55;
     const num = Math.max(20, Math.min(80, requestedNum));
 
-    const cacheKey = `${store}|${collectionKey}|${categoryKey}|${query.toLowerCase()}|${country}|${num}`;
+    // ZERO SERVER CACHE — ALWAYS FETCH FRESHEST LIVE DATA DIRECTLY FROM GOOGLE PLAY / APP STORE
     const nowMs = Date.now();
-    const cached = chartCache.get(cacheKey);
+    let items: AppSpyItem[] =
+      store === 'ios'
+        ? await fetchIosPool({
+            collectionKey,
+            categoryKey,
+            query,
+            country,
+            num,
+            arpuMult: countryCfg.arpuMult,
+            nowMs,
+          })
+        : await fetchAndroidPool({
+            collectionKey,
+            categoryKey,
+            query,
+            pricing,
+            country,
+            num,
+            arpuMult: countryCfg.arpuMult,
+            nowMs,
+          });
 
-    let items: AppSpyItem[];
-    let fromCache = false;
-    let fetchedAtIso: string;
-
-    if (cached && nowMs - cached.ts < CACHE_TTL_MS && !body.forceRefresh) {
-      items = cached.data;
-      fromCache = true;
-      fetchedAtIso = new Date(cached.ts).toISOString();
-    } else {
-      items =
-        store === 'ios'
-          ? await fetchIosPool({
-              collectionKey,
-              categoryKey,
-              query,
-              country,
-              num,
-              arpuMult: countryCfg.arpuMult,
-              nowMs,
-            })
-          : await fetchAndroidPool({
-              collectionKey,
-              categoryKey,
-              query,
-              country,
-              lang: countryCfg.lang,
-              num,
-              arpuMult: countryCfg.arpuMult,
-              nowMs,
-            });
-
-      if (collectionKey === 'TOP_RISING' && !query) {
-        items = items.slice().sort((a, b) => {
-          const aNew = a.ageDays !== null && a.ageDays <= 365 ? 1 : 0;
-          const bNew = b.ageDays !== null && b.ageDays <= 365 ? 1 : 0;
-          if (bNew !== aNew) return bNew - aNew;
-          return b.estMonthlyDownloads - a.estMonthlyDownloads;
-        });
-        items.forEach((it, idx) => {
-          it.rank = idx + 1;
-        });
-      }
-
-      chartCache.set(cacheKey, { ts: nowMs, data: items });
-      if (chartCache.size > 100) {
-        const oldest = chartCache.keys().next().value;
-        if (oldest) chartCache.delete(oldest);
-      }
-      fetchedAtIso = new Date(nowMs).toISOString();
+    if (collectionKey === 'TOP_RISING' && !query) {
+      items = items.slice().sort((a, b) => {
+        const aNew = a.ageDays !== null && a.ageDays <= 365 ? 1 : 0;
+        const bNew = b.ageDays !== null && b.ageDays <= 365 ? 1 : 0;
+        if (bNew !== aNew) return bNew - aNew;
+        return b.estMonthlyDownloads - a.estMonthlyDownloads;
+      });
+      items.forEach((it, idx) => {
+        it.rank = idx + 1;
+      });
     }
 
-    return NextResponse.json({
-      status: 'success',
-      store,
-      cached: fromCache,
-      fetchedAt: fetchedAtIso,
-      country,
-      collection: collectionKey,
-      category: categoryKey,
-      query: query || null,
-      total: items.length,
-      data: items,
-    });
+    return NextResponse.json(
+      {
+        status: 'success',
+        store,
+        cached: false,
+        durationMs: Date.now() - startedAt,
+        fetchedAt: new Date().toISOString(),
+        country,
+        collection: collectionKey,
+        category: categoryKey,
+        query: query || null,
+        total: items.length,
+        data: items,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (error) {
     console.error('[API/appspy-charts] error:', error);
     return NextResponse.json(
@@ -658,7 +688,7 @@ export async function POST(req: NextRequest) {
         message: 'Failed to fetch live store data. Please try another filter or retry.',
         data: [],
       },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }

@@ -66,6 +66,7 @@
     rawItems: [],
     filteredItems: [],
     fetchedAt: null,
+    durationMs: null,
     cached: false,
     error: null,
 
@@ -691,44 +692,44 @@
             (activeFilterCnt > 0 ? '<button type="button" onclick="window.appSpyResetFilters()" class="ml-auto px-2.5 py-1 rounded-full bg-slate-900 text-white font-bold cursor-pointer">✕ ' + esc(tr('btnResetFilters')) + ' (' + activeFilterCnt + ')</button>' : '') +
           '</div>' +
 
-          // Real numeric & date filter grid
+          // Real numeric & date filter grid (live oninput — updates results instantly without losing focus!)
           '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fMinInstalls')) + '</label>' +
-              '<input type="number" min="0" step="10000" value="' + esc(f.minInstalls) + '" placeholder="0" onchange="window.appSpySetFilter(\'minInstalls\', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
+              '<input type="number" min="0" step="10000" value="' + esc(f.minInstalls) + '" placeholder="0" oninput="window.appSpySetFilter(\'minInstalls\', this.value, true)" onchange="window.appSpySetFilter(\'minInstalls\', this.value, false)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fMaxInstalls')) + '</label>' +
-              '<input type="number" min="0" step="10000" value="' + esc(f.maxInstalls) + '" placeholder="∞" onchange="window.appSpySetFilter(\'maxInstalls\', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
+              '<input type="number" min="0" step="10000" value="' + esc(f.maxInstalls) + '" placeholder="∞" oninput="window.appSpySetFilter(\'maxInstalls\', this.value, true)" onchange="window.appSpySetFilter(\'maxInstalls\', this.value, false)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fMinMonthlyDl')) + '</label>' +
-              '<input type="number" min="0" step="5000" value="' + esc(f.minMonthlyDl) + '" placeholder="0" onchange="window.appSpySetFilter(\'minMonthlyDl\', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
+              '<input type="number" min="0" step="5000" value="' + esc(f.minMonthlyDl) + '" placeholder="0" oninput="window.appSpySetFilter(\'minMonthlyDl\', this.value, true)" onchange="window.appSpySetFilter(\'minMonthlyDl\', this.value, false)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fMinRevenue')) + '</label>' +
-              '<input type="number" min="0" step="1000" value="' + esc(f.minRevenue) + '" placeholder="$0" onchange="window.appSpySetFilter(\'minRevenue\', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
+              '<input type="number" min="0" step="1000" value="' + esc(f.minRevenue) + '" placeholder="$0" oninput="window.appSpySetFilter(\'minRevenue\', this.value, true)" onchange="window.appSpySetFilter(\'minRevenue\', this.value, false)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fMinRating')) + '</label>' +
-              '<input type="number" min="0" max="5" step="0.1" value="' + esc(f.minRating) + '" placeholder="0.0 – 5.0" onchange="window.appSpySetFilter(\'minRating\', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
+              '<input type="number" min="0" max="5" step="0.1" value="' + esc(f.minRating) + '" placeholder="0.0 – 5.0" oninput="window.appSpySetFilter(\'minRating\', this.value, true)" onchange="window.appSpySetFilter(\'minRating\', this.value, false)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fMinReviews')) + '</label>' +
-              '<input type="number" min="0" step="100" value="' + esc(f.minRatingsCount) + '" placeholder="0" onchange="window.appSpySetFilter(\'minRatingsCount\', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
+              '<input type="number" min="0" step="100" value="' + esc(f.minRatingsCount) + '" placeholder="0" oninput="window.appSpySetFilter(\'minRatingsCount\', this.value, true)" onchange="window.appSpySetFilter(\'minRatingsCount\', this.value, false)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none" /></div>' +
           '</div>' +
 
           // Date range, Updated days, Monetization & Sort
           '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 text-xs">' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fRelFrom')) + '</label>' +
-              '<input type="date" value="' + esc(f.releasedFrom) + '" onchange="window.appSpySetFilter(\'releasedFrom\', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:bg-white focus:border-indigo-500" /></div>' +
+              '<input type="date" value="' + esc(f.releasedFrom) + '" onchange="window.appSpySetFilter(\'releasedFrom\', this.value, false)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:bg-white focus:border-indigo-500" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fRelTo')) + '</label>' +
-              '<input type="date" value="' + esc(f.releasedTo) + '" onchange="window.appSpySetFilter(\'releasedTo\', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:bg-white focus:border-indigo-500" /></div>' +
+              '<input type="date" value="' + esc(f.releasedTo) + '" onchange="window.appSpySetFilter(\'releasedTo\', this.value, false)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:bg-white focus:border-indigo-500" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fUpdDays')) + '</label>' +
-              '<input type="number" min="1" step="1" value="' + esc(f.updatedWithinDays) + '" placeholder="e.g. 7, 30" onchange="window.appSpySetFilter(\'updatedWithinDays\', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500" /></div>' +
+              '<input type="number" min="1" step="1" value="' + esc(f.updatedWithinDays) + '" placeholder="e.g. 7, 30" oninput="window.appSpySetFilter(\'updatedWithinDays\', this.value, true)" onchange="window.appSpySetFilter(\'updatedWithinDays\', this.value, false)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs text-slate-900 focus:bg-white focus:border-indigo-500" /></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fPricing')) + '</label>' +
-              '<select onchange="window.appSpySetFilter(\'pricing\', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">' +
+              '<select onchange="window.appSpySetFilter(\'pricing\', this.value, false)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">' +
                 '<option value="all"' + (f.pricing === 'all' ? ' selected' : '') + '>' + esc(tr('optAll')) + '</option>' +
                 '<option value="free"' + (f.pricing === 'free' ? ' selected' : '') + '>' + esc(tr('optFree')) + '</option>' +
                 '<option value="paid"' + (f.pricing === 'paid' ? ' selected' : '') + '>' + esc(tr('optPaid')) + '</option>' +
               '</select></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fIap')) + '</label>' +
-              '<select onchange="window.appSpySetFilter(\'hasIap\', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">' +
+              '<select onchange="window.appSpySetFilter(\'hasIap\', this.value, false)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">' +
                 '<option value="any"' + (f.hasIap === 'any' ? ' selected' : '') + '>' + esc(tr('optAny')) + '</option>' +
                 '<option value="yes"' + (f.hasIap === 'yes' ? ' selected' : '') + '>' + esc(tr('optYes')) + '</option>' +
                 '<option value="no"' + (f.hasIap === 'no' ? ' selected' : '') + '>' + esc(tr('optNo')) + '</option>' +
               '</select></div>' +
             '<div><label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">' + esc(tr('fAds')) + '</label>' +
-              '<select onchange="window.appSpySetFilter(\'hasAds\', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">' +
+              '<select onchange="window.appSpySetFilter(\'hasAds\', this.value, false)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">' +
                 '<option value="any"' + (f.hasAds === 'any' ? ' selected' : '') + '>' + esc(tr('optAny')) + '</option>' +
                 '<option value="yes"' + (f.hasAds === 'yes' ? ' selected' : '') + '>' + esc(tr('optYes')) + '</option>' +
                 '<option value="no"' + (f.hasAds === 'no' ? ' selected' : '') + '>' + esc(tr('optNo')) + '</option>' +
@@ -880,10 +881,26 @@
         advHtml +
       '</div>' +
 
-      // KPI Strip
+      // KPI + Table Container (wrapped in #appspyExplorerResults so typing in filters updates ONLY results without losing input focus!)
+      '<div id="appspyExplorerResults" class="space-y-4">' +
+        renderExplorerResultsInner(items, totalInst, totalMoDl, totalRev, rowsHtml) +
+      '</div>'
+    );
+  }
+
+  function renderExplorerResultsInner(items, totalInst, totalMoDl, totalRev, rowsHtml) {
+    var liveStamp = state.fetchedAt
+      ? '<span class="inline-flex items-center gap-1.5 text-[10.5px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' +
+          'LIVE · ' + esc(new Date(state.fetchedAt).toLocaleTimeString()) +
+          (state.durationMs ? ' · ' + (state.durationMs / 1000).toFixed(1) + 's' : '') +
+        '</span>'
+      : '';
+
+    return (
       '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
         '<div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">' +
-          '<div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + esc(tr('kpiMatching')) + '</div>' +
+          '<div class="flex items-center justify-between gap-1"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + esc(tr('kpiMatching')) + '</span>' + liveStamp + '</div>' +
           '<div class="text-2xl font-extrabold font-mono text-slate-900 mt-1">' + items.length + ' <span class="text-xs font-semibold text-slate-400">/ ' + state.rawItems.length + '</span></div>' +
           '<div class="text-[10.5px] text-slate-500 mt-1">' + esc(tr('kpiPoolNote')) + ' (' + (state.store === 'ios' ? 'iOS' : 'Android') + ' · ' + state.country.toUpperCase() + ')</div>' +
         '</div>' +
@@ -904,7 +921,6 @@
         '</div>' +
       '</div>' +
 
-      // Main Table
       '<div class="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">' +
         '<div class="overflow-x-auto custom-scrollbar">' +
           '<table class="w-full text-left border-collapse">' +
@@ -927,6 +943,22 @@
         '</div>' +
       '</div>'
     );
+  }
+
+  function renderExplorerResultsOnly() {
+    var box = document.getElementById('appspyExplorerResults');
+    if (!box) {
+      renderChartsPanel();
+      return;
+    }
+    var full = renderExplorerView();
+    var marker = '<div id="appspyExplorerResults" class="space-y-4">';
+    var idx = full.indexOf(marker);
+    if (idx !== -1) {
+      box.innerHTML = full.slice(idx + marker.length, full.lastIndexOf('</div>'));
+    } else {
+      renderChartsPanel();
+    }
   }
 
   function renderPublisherView() {
@@ -1258,24 +1290,27 @@
     renderChartsPanel();
 
     try {
-      var res = await fetch('/api/ua-course/appspy-charts', {
+      var res = await fetch('/api/ua-course/appspy-charts?t=' + Date.now(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
         body: JSON.stringify({
           store: state.store,
           collection: state.collection,
           category: state.category,
           query: state.query,
+          pricing: state.filters.pricing,
           country: state.country,
           num: state.num,
-          forceRefresh: Boolean(forceRefresh),
+          forceRefresh: true,
         }),
       });
       var json = await res.json();
       if (!res.ok || json.status !== 'success') throw new Error(json.message || 'API error');
       state.rawItems = Array.isArray(json.data) ? json.data : [];
       state.fetchedAt = json.fetchedAt || new Date().toISOString();
-      state.cached = Boolean(json.cached);
+      state.durationMs = typeof json.durationMs === 'number' ? json.durationMs : null;
+      state.cached = false;
     } catch (err) {
       state.error = (err && err.message) ? err.message : 'Network error';
     } finally {
@@ -1289,9 +1324,10 @@
     state.modalDetail = null;
     renderModal();
     try {
-      var res = await fetch('/api/ua-course/appspy-detail', {
+      var res = await fetch('/api/ua-course/appspy-detail?t=' + Date.now(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
         body: JSON.stringify({
           action: 'app',
           store: app.store || state.store,
@@ -1319,9 +1355,10 @@
     state.pubData = null;
     renderChartsPanel();
     try {
-      var res = await fetch('/api/ua-course/appspy-detail', {
+      var res = await fetch('/api/ua-course/appspy-detail?t=' + Date.now(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
         body: JSON.stringify({
           action: 'publisher',
           store: state.store,
@@ -1382,9 +1419,32 @@
     renderChartsPanel();
   };
 
-  window.appSpySetFilter = function (key, val) {
+  window.appSpySetFilter = function (key, val, keepFocus) {
     state.filters[key] = val;
-    renderChartsPanel();
+
+    // Smart live refetch when switching Paid / Free so users NEVER get empty lists when switching from Top Free -> Paid Only!
+    if (key === 'pricing') {
+      if (state.query) {
+        fetchCharts(true);
+        return;
+      }
+      if (val === 'paid' && state.collection === 'TOP_FREE') {
+        state.collection = 'TOP_PAID';
+        fetchCharts(true);
+        return;
+      }
+      if (val === 'free' && state.collection === 'TOP_PAID') {
+        state.collection = 'TOP_FREE';
+        fetchCharts(true);
+        return;
+      }
+    }
+
+    if (keepFocus) {
+      renderExplorerResultsOnly();
+    } else {
+      renderChartsPanel();
+    }
   };
 
   window.appSpySetSort = function (val) {

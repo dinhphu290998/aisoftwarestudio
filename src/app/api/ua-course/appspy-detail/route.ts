@@ -5,6 +5,8 @@ const gplayModule = require('google-play-scraper');
 const gplay = gplayModule.default || gplayModule;
 
 export const maxDuration = 60;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 const COUNTRY_LANG: Record<string, string> = {
   us: 'en', gb: 'en', ca: 'en', au: 'en', sg: 'en', my: 'en', ph: 'en', in: 'en',
@@ -46,7 +48,7 @@ export async function POST(req: NextRequest) {
     const action = body.action === 'publisher' ? 'publisher' : 'app';
     const store: 'android' | 'ios' = body.store === 'ios' ? 'ios' : 'android';
     const country = typeof body.country === 'string' && COUNTRY_LANG[body.country.toLowerCase()] ? body.country.toLowerCase() : 'us';
-    const lang = COUNTRY_LANG[country] || 'en';
+    const lang = 'en';
 
     // === PUBLISHER SPY (ALL LIVE APPS BY DEVELOPER) ===
     if (action === 'publisher') {
