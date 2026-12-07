@@ -173,14 +173,22 @@ export async function POST(req: NextRequest) {
       const rawRevEntries = revRes?.feed?.entry || [];
       const revList = (Array.isArray(rawRevEntries) ? rawRevEntries : [rawRevEntries])
         .slice(0, 12)
-        .map((e: Record<string, Record<string, string>>) => ({
-          userName: e?.author?.name?.label || 'App Store User',
-          score: parseInt(e?.['im:rating']?.label || '5', 10) || 5,
-          title: e?.title?.label || '',
-          text: e?.content?.label || '',
-          date: e?.updated?.label || '',
-          version: e?.['im:version']?.label || '',
-        }))
+        .map((e: Record<string, unknown>) => {
+          const author = e?.author as { name?: { label?: string } } | undefined;
+          const rating = e?.['im:rating'] as { label?: string } | undefined;
+          const titleObj = e?.title as { label?: string } | undefined;
+          const contentObj = e?.content as { label?: string } | undefined;
+          const updatedObj = e?.updated as { label?: string } | undefined;
+          const versionObj = e?.['im:version'] as { label?: string } | undefined;
+          return {
+            userName: author?.name?.label || 'App Store User',
+            score: parseInt(rating?.label || '5', 10) || 5,
+            title: titleObj?.label || '',
+            text: contentObj?.label || '',
+            date: updatedObj?.label || '',
+            version: versionObj?.label || '',
+          };
+        })
         .filter((r) => r.text);
 
       return NextResponse.json({
