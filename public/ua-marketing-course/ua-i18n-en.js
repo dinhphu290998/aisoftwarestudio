@@ -1442,7 +1442,7 @@
     if (tabCourse) tabCourse.textContent = isEn ? 'UA Curriculum' : 'Khóa học UA';
 
     var tabAso = document.querySelector('#tabBtn-aso span');
-    if (tabAso) tabAso.textContent = 'AppSpy Radar';
+    if (tabAso) tabAso.textContent = 'AppStore Spy';
 
     var certSpan = document.querySelector('#btnViewCertificate span');
     if (certSpan) certSpan.textContent = isEn ? 'Certificate' : 'Chứng chỉ';

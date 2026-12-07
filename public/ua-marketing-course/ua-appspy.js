@@ -103,8 +103,8 @@
 
   var T = {
     en: {
-      badge: 'APPSPY PRO · REAL-TIME ANDROID & iOS MARKET INTELLIGENCE',
-      title: 'AppSpy: Live App Explorer, Top Charts & Publisher Intelligence',
+      badge: 'APPSTORE SPY · REAL-TIME ANDROID & iOS MARKET INTELLIGENCE',
+      title: 'AppStore Spy: Live App Explorer, Top Charts & Publisher Intelligence',
       subtitle: 'Query live Google Play & Apple App Store data across 25 countries and 32 categories — slice real apps by exact installs, monthly downloads, est. revenue, release dates, IAP/Ads flags, similar rivals, and live user reviews.',
       wsExplorer: 'App Explorer & Charts',
       wsPublisher: 'Publisher Spy',
@@ -262,8 +262,8 @@
       cat_GAME_ADVENTURE: 'Games · Adventure',
     },
     vi: {
-      badge: 'APPSPY PRO · PHÂN TÍCH DỮ LIỆU THỰC ANDROID & iOS',
-      title: 'AppSpy: Khám Phá Top App, Lọc Chuyên Sâu & Soi Publisher',
+      badge: 'APPSTORE SPY · PHÂN TÍCH DỮ LIỆU THỰC ANDROID & iOS',
+      title: 'AppStore Spy: Khám Phá Top App, Lọc Chuyên Sâu & Soi Publisher',
       subtitle: 'Truy vấn dữ liệu trực tiếp từ Google Play & Apple App Store tại 25 quốc gia và 32 danh mục — lọc thật theo khoảng Install Min–Max, lượt tải/tháng, doanh thu ước tính, ngày ra mắt, cờ Ads/IAP, đối thủ tương tự và đánh giá thực của người dùng.',
       wsExplorer: 'Khám Phá App & Top Chart',
       wsPublisher: 'Soi Publisher (Studio)',
