@@ -78,9 +78,9 @@ export function Portfolio({ apps }: PortfolioProps) {
     );
   }
 
-  // Ensure unique apps in case of overlap between developers
+  // Ensure unique published apps in case of overlap between developers
   const uniqueApps = appsList.filter((app, index, self) =>
-    index === self.findIndex((t) => t.link === app.link)
+    !app.inReview && index === self.findIndex((t) => t.link === app.link)
   );
 
   const filteredApps = uniqueApps.filter(app => 
@@ -175,14 +175,20 @@ export function Portfolio({ apps }: PortfolioProps) {
 
             {/* App Info row (Icon + Details) */}
             <div className="flex items-start gap-4 px-1">
-              <div className="relative shrink-0 w-16 h-16 rounded-[22.5%] overflow-hidden border border-white/10 shadow-md group-hover:shadow-blue-500/20 transition-all bg-white/5">
-                <img 
-                  src={app.icon} 
-                  alt={app.title + " icon"} 
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover" 
-                />
+              <div className="relative shrink-0 w-16 h-16 rounded-[22.5%] overflow-hidden border border-white/10 shadow-md group-hover:shadow-blue-500/20 transition-all bg-white/5 flex items-center justify-center">
+                {app.icon ? (
+                  <img 
+                    src={app.icon} 
+                    alt={app.title + " icon"} 
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover" 
+                  />
+                ) : (
+                  <span className="text-lg font-bold text-blue-400">
+                    {app.title.slice(0, 2).toUpperCase()}
+                  </span>
+                )}
               </div>
               <div className="flex flex-col min-w-0 flex-grow justify-center min-h-[64px]">
                 <h4 className="text-base font-semibold text-slate-100 truncate group-hover:text-blue-400 transition-colors" title={app.title}>

@@ -14,6 +14,7 @@ export interface AppData {
   developer?: string;
   updated?: string;
   updatedTimestamp?: number;
+  inReview?: boolean;
 }
 
 export const MONITORED_APP_IDS = [
@@ -152,14 +153,14 @@ export const FALLBACK_REAL_APPS: AppData[] = [
   {
     "title": "Smart IPTV Player: M3U & Cast",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.iptv",
-    "icon": "https://play-lh.googleusercontent.com/GzLzGfX3mOQz7yG_o8E_mH1eZ0k1pX9vC6B5A4n3m2l1k0j9h8g7f6e5d4c3b2a1",
-    "developerId": "AI Software Entertainment",
+    "icon": "https://play-lh.googleusercontent.com/kk3X3a_gjF_XcW2he687aLp1nezv2kGk6AA9Wt_lX9n3j5kYFAxhFLyUEET_9G4PNBOcdYotJNx63Imrkij5ioE",
+    "developerId": "AI Software Partner",
     "installs": 5000,
-    "headerImage": "https://play-lh.googleusercontent.com/8QpY5T1rU2sV3wX4yZ5aB6cDeFgHiJkLmNoPqRsTuVwXyZ0123456789abcdef",
+    "headerImage": "https://play-lh.googleusercontent.com/nHQ6cMV4ZFRNwTsSdgMTzLLyPyAkQypte4qZLT1CdhtgYKQroXrkgFoSFzzWNYrPIKtSZJoW1x79KtqDQfmmGw",
     "scoreText": "",
-    "developer": "AI Software Entertainment",
+    "developer": "AI Software Partner",
     "updated": "Oct 28, 2026",
-    "updatedTimestamp": 1793165243000
+    "updatedTimestamp": 1793186657000
   },
   {
     "title": "Video Download No Watermark",
@@ -188,14 +189,14 @@ export const FALLBACK_REAL_APPS: AppData[] = [
   {
     "title": "IPTV Max: M3U Player & Cast",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.iptvmax",
-    "icon": "https://play-lh.googleusercontent.com/1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOP",
-    "developerId": "Inception - AI Software",
-    "installs": 500,
-    "headerImage": "https://play-lh.googleusercontent.com/8QpY5T1rU2sV3wX4yZ5aB6cDeFgHiJkLmNoPqRsTuVwXyZ0123456789abcdef",
+    "icon": "https://play-lh.googleusercontent.com/LSw1N87rfsU2rOI_QQkjCouTsB3PQ-KC7KJMTSrhmRcsI1hEXoIZXDj-K4si63VGEK9u9zsHPGTUqa4QqPMnsA",
+    "developerId": "AI Software Partner",
+    "installs": 1000,
+    "headerImage": "https://play-lh.googleusercontent.com/shRHDnXvW9ljQj5J1IHkG1AER4c-Tlp9aO9xpRlAI8zMh9cRDuswRnoWF9ndwjfq5pomql9dshZRBM8FrCPyDA",
     "scoreText": "",
-    "developer": "Inception - AI Software",
+    "developer": "AI Software Partner",
     "updated": "Oct 30, 2026",
-    "updatedTimestamp": 1793345000000
+    "updatedTimestamp": 1793336024000
   },
   {
     "title": "AI Image Generator",
@@ -212,14 +213,14 @@ export const FALLBACK_REAL_APPS: AppData[] = [
   {
     "title": "PDF Scanner - Scan Documents",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.pdf_scanner",
-    "icon": "https://play-lh.googleusercontent.com/zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJ",
-    "developerId": "AI Software Entertainment",
-    "installs": 10,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "https://play-lh.googleusercontent.com/AIG2zJn0BAIwQ3zcqtAhDHBzXD_yv_ECxdEqaLnKnb0PhxJd6JCKBPNcON8Hf4XDPsApEbOy0mnXtzgl1pHQvQ",
+    "developerId": "AI Software Partner",
+    "installs": 5000,
+    "headerImage": "https://play-lh.googleusercontent.com/hAFwoG7tXurPCItOcWWH6RSHD-x7e81PNuzaZqpbPnIghNmywLyCGLdpPiK08J0zqAP8GpUi2WVmukPVceLzBw",
     "scoreText": "",
-    "developer": "AI Software Entertainment",
-    "updated": "Oct 22, 2026",
-    "updatedTimestamp": 1792655000000
+    "developer": "AI Software Partner",
+    "updated": "Dec 7, 2026",
+    "updatedTimestamp": 1796612098000
   },
   {
     "title": "Snap Video Downloader",
@@ -320,14 +321,14 @@ export const FALLBACK_REAL_APPS: AppData[] = [
   {
     "title": "Caller ID: Spam Call Blocker",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.callerid",
-    "icon": "https://play-lh.googleusercontent.com/FXyCUQ2Jd8fza1HZTUTDN8_Xkh6T-wgfgw_2VozqVih8V7t8D-eidUT5VcHvpbj686mguLIQ12dVuhdqD4NM",
+    "icon": "https://play-lh.googleusercontent.com/s0ERe9ZWy0RTXZb15jdBNIeOMTUsyNi3l1jq-f0WZoWW7aBNc065_aQo8IdDIOiHCSOlV_-3AMUBKwHvGjSXPA",
     "developerId": "AI SOFTWARE STUDIO",
-    "installs": 5,
-    "headerImage": "https://play-lh.googleusercontent.com/c6U-OGoLkBPd-z4yKvGSp9G8CXK2bUtKsMzz0hLFlguvYEPl0FYdU0QHY9jWLTGzK-IyfXMI8c-cwmYanvCNxPA",
+    "installs": 10000,
+    "headerImage": "https://play-lh.googleusercontent.com/zbkZWsJu6JBgGQm_c36XMsfwsKot4gaBiVCHJopLF4a2lw53zSaxpoQxIYRWOBxkTwXQ1czBxokKGiV7J1ev",
     "scoreText": "",
     "developer": "AI SOFTWARE STUDIO",
-    "updated": "Nov 4, 2026",
-    "updatedTimestamp": 1793762139000
+    "updated": "Dec 6, 2026",
+    "updatedTimestamp": 1796572474000
   },
   {
     "title": "Soha Express",
@@ -344,100 +345,104 @@ export const FALLBACK_REAL_APPS: AppData[] = [
   {
     "title": "DocuScan: PDF Reader & Editor",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.docuscan.pdfscanner",
-    "icon": "https://play-lh.googleusercontent.com/zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJ",
-    "developerId": "Inception - AI Software",
-    "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "https://play-lh.googleusercontent.com/oLgpng-IJTeL7H1jnqQzHybUSGs88xjn55ktsuRzANns6b9S6YRwzCrz8wGAEQpk_rBnmhz6ucz_3t9F9KgK",
+    "developerId": "AI SOFTWARE STUDIO",
+    "installs": 1,
+    "headerImage": "https://play-lh.googleusercontent.com/_NirL7tsNWdkaSWyROlLuiyP-IE3P1cmfQUlRnlxOiZqYCJ0lfH9eOjm11jjtL0LFxvSTQK7A0VxWNxd4WS74g",
     "scoreText": "",
-    "developer": "Inception - AI Software",
+    "developer": "AI SOFTWARE STUDIO",
     "updated": "Nov 13, 2026",
-    "updatedTimestamp": 1794500000000
+    "updatedTimestamp": 1794561984000
   },
   {
     "title": "Fast Charge Checker",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.fastchargechecker",
-    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
-    "developerId": "AI Software Studio",
+    "icon": "https://play-lh.googleusercontent.com/BrC3Ip15R2DSwDnPUXH9AjCnOh_oJgrua7XmSJ7HN6MVb8L0HVhlgMWgm5eMKrEnH8GDzFizjJT8IS-94tbHyg",
+    "developerId": "AI SOFTWARE STUDIO",
     "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "headerImage": "https://play-lh.googleusercontent.com/Lu7T59SckZhblG9tbPYUXHWhXtznS10VbcHT8y6ooUNZH-7qQSuZeQ4IPxFuHZCm08W7XywUjKrkhM9e-0V6hw",
     "scoreText": "",
-    "developer": "AI Software Studio",
+    "developer": "AI SOFTWARE STUDIO",
     "updated": "Nov 22, 2026",
-    "updatedTimestamp": 1795300000000
+    "updatedTimestamp": 1795328923000
   },
   {
-    "title": "Screen Time: App Usage",
+    "title": "App Usage - Screen Time App",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.screentime",
-    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
-    "developerId": "AI Software Studio",
-    "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "https://play-lh.googleusercontent.com/-HZXLggmvVr_it6UJlIjzhnMHp1auF-STRiLkN8vuFqmz1eg2k2LwtlcM8_xTwrXLDNK0VM6sBCZMMj1KvTclyM",
+    "developerId": "AI SOFTWARE STUDIO",
+    "installs": 10,
+    "headerImage": "https://play-lh.googleusercontent.com/M9nbsXTjKQTOejX_x-quCdcKUAgPohoFIJPLQlRyc1mtArSNwTh5SL6_6fkXIdeXLx5cqHdtLTY12oVD5rQ",
     "scoreText": "",
-    "developer": "AI Software Studio",
+    "developer": "AI SOFTWARE STUDIO",
     "updated": "Nov 23, 2026",
-    "updatedTimestamp": 1795400000000
+    "updatedTimestamp": 1795407842000
   },
   {
-    "title": "Side Screen Share",
+    "title": "Side Screen: Screen Mirroring",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.sidescreenshare",
-    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
-    "developerId": "AI Software Studio",
-    "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb-zs-1gsA5CSNd7OkaaGNsc0Ekr5WIF8QzZqltZddIu_AYW6MMY3MDgSfTG5gFFO0KrXTKxmcmjC58H9hofHtI2H6ARlrv",
+    "developerId": "AI SOFTWARE STUDIO",
+    "installs": 0,
+    "headerImage": "https://play-lh.googleusercontent.com/pcsb/AEecphanFQugANIXWsaDaEZ-RilkUWfOWNEKgjgdWj7SBkhguXbdmHaI9c05CzCNC8Vjt9gFBPAWWJJ4IxKvu9pV2xyTRn9h4A",
     "scoreText": "",
-    "developer": "AI Software Studio",
+    "developer": "AI SOFTWARE STUDIO",
     "updated": "Nov 29, 2026",
-    "updatedTimestamp": 1795900000000
+    "updatedTimestamp": 1795971301000
   },
   {
-    "title": "Quran Daily: Prayer Times",
+    "title": "Al Quran: Prayer Times & Qibla",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.qurandaily",
-    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
-    "developerId": "AI Software Studio",
-    "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYd3ef3zZeagvdekz8Vpb2f6WEeV-0bCnYVfrrKcYNrMfP-zyKElmx57Vu51v_LtqfwuSoBr1jr252NdsP2CV4UH-flMQSl",
+    "developerId": "AI SOFTWARE STUDIO",
+    "installs": 1,
+    "headerImage": "https://play-lh.googleusercontent.com/pcsb/AEecphYnHH5TT_whzMX_B3uXQ2mwiVbuvb7ns4H5aNHqKccyKNLRzAggyAutQPyCDoXTRWTXTjoNXfLiwAbP2kuQUfMBL_LSBA",
     "scoreText": "",
-    "developer": "AI Software Studio",
+    "developer": "AI SOFTWARE STUDIO",
     "updated": "Nov 29, 2026",
-    "updatedTimestamp": 1795900000000
+    "updatedTimestamp": 1795970332000
   },
   {
     "title": "Emoji Battery: Status Bar Icon",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.emojibattery",
-    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
-    "developerId": "AI Software Studio",
-    "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZJxdRfU4DZzVeLjkhreWL1MpqVKWIFIOzGgGw3zkXMr4e-n0qjEs4YroOjN7gEz05aP5T3jx1IT6XXCC5MTOGM2IR0cnc",
+    "developerId": "AI SOFTWARE STUDIO",
+    "installs": 0,
+    "headerImage": "https://play-lh.googleusercontent.com/pcsb/AEecphaP5qW3azw8ySihRzSOgiEItxe-tV1v-AgGF3mVlDWV1i-CmvciwnaaaH1st3q09BK-X_penxmZ7yRV7HlXfx2_mGGR3ac",
     "scoreText": "",
-    "developer": "AI Software Studio",
+    "developer": "AI SOFTWARE STUDIO",
     "updated": "Dec 6, 2026",
-    "updatedTimestamp": 1796550000000
+    "updatedTimestamp": 1796558924000
   },
   {
     "title": "Brightest Flashlight Launcher",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.brightestflashlightlauncher",
-    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "",
     "developerId": "AI Software Studio",
-    "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "installs": 0,
+    "headerImage": "",
     "scoreText": "",
     "developer": "AI Software Studio",
     "updated": "Dec 7, 2026",
-    "updatedTimestamp": 1796630000000
+    "updatedTimestamp": 1796630000000,
+    "inReview": true
   },
   {
     "title": "Charging Power",
     "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.chargingpower",
-    "icon": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "icon": "",
     "developerId": "AI Software Studio",
-    "installs": 100,
-    "headerImage": "https://play-lh.googleusercontent.com/Hv7nPSilW77XLxn7R1xRhB27r01en73b2cW3iU2aMzXARMhopLNzGLEuT2xz3mHoxhS-tdHgjgAYW6WqYjgQ9Q",
+    "installs": 0,
+    "headerImage": "",
     "scoreText": "",
     "developer": "AI Software Studio",
     "updated": "Dec 7, 2026",
-    "updatedTimestamp": 1796650000000
+    "updatedTimestamp": 1796650000000,
+    "inReview": true
   }
 ];
+
+const PUBLISHED_FALLBACK_APPS = FALLBACK_REAL_APPS.filter((a) => !a.inReview && Boolean(a.icon));
 
 export const DEVELOPERS = [
   'Snap Video - Video Downloader',
@@ -485,7 +490,9 @@ export async function fetchLiveAppDetails(appId: string): Promise<AppData | null
 }
 
 /**
- * Fetches all 24 apps live in parallel with fallback to local snapshot
+ * Fetches all monitored studio apps live in parallel with fallback to published local snapshots.
+ * Apps still in Google Play review (`inReview: true`) are automatically omitted until Google Play
+ * returns live store metadata (real logo, cover banner, and working Play Store listing).
  */
 export async function refreshAllStudioApps(): Promise<AppData[]> {
   try {
@@ -493,7 +500,10 @@ export async function refreshAllStudioApps(): Promise<AppData[]> {
       const live = await fetchLiveAppDetails(id);
       if (live) return live;
       const fallback = FALLBACK_REAL_APPS.find(f => f.link.includes(id));
-      return fallback || null;
+      if (!fallback || fallback.inReview || !fallback.icon) {
+        return null;
+      }
+      return fallback;
     });
 
     const results = await Promise.all(fetchPromises);
@@ -514,7 +524,7 @@ export async function refreshAllStudioApps(): Promise<AppData[]> {
     console.error('[PlayStore] Error in refreshAllStudioApps:', e);
   }
 
-  return FALLBACK_REAL_APPS;
+  return PUBLISHED_FALLBACK_APPS;
 }
 
 /**
@@ -529,7 +539,7 @@ export async function getAllStudioApps(forceRefresh = false): Promise<AppData[]>
 
   // Trigger live refresh
   const fresh = await refreshAllStudioApps();
-  return fresh.length > 0 ? fresh : FALLBACK_REAL_APPS;
+  return fresh.length > 0 ? fresh : PUBLISHED_FALLBACK_APPS;
 }
 
 /**
