@@ -1408,11 +1408,11 @@
     var btnVi = document.getElementById('uaLangBtn-vi');
     if (btnEn && btnVi) {
       btnEn.className = isEn
-        ? 'px-2.5 py-1 rounded-md bg-indigo-600 text-white font-bold text-[11px] cursor-pointer transition'
-        : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 font-semibold text-[11px] cursor-pointer transition';
+        ? 'px-2 py-0.5 rounded bg-white text-slate-900 font-semibold text-[11px] shadow-sm cursor-pointer transition'
+        : 'px-2 py-0.5 rounded text-slate-500 hover:text-slate-900 font-medium text-[11px] cursor-pointer transition';
       btnVi.className = !isEn
-        ? 'px-2.5 py-1 rounded-md bg-indigo-600 text-white font-bold text-[11px] cursor-pointer transition'
-        : 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 font-semibold text-[11px] cursor-pointer transition';
+        ? 'px-2 py-0.5 rounded bg-white text-slate-900 font-semibold text-[11px] shadow-sm cursor-pointer transition'
+        : 'px-2 py-0.5 rounded text-slate-500 hover:text-slate-900 font-medium text-[11px] cursor-pointer transition';
     }
 
     // Update cross-links so EN stays on /kb /guides /donate and VI stays on /vi/...
@@ -1426,7 +1426,7 @@
     });
     document.querySelectorAll('a[data-ua-link="donate"]').forEach(function (a) {
       a.setAttribute('href', isEn ? '/ua-marketing-course/donate' : '/ua-marketing-course/vi/donate');
-      a.textContent = isEn ? '☕ Donate' : '☕ Ủng hộ';
+      a.textContent = isEn ? 'Donate' : 'Ủng hộ';
       if (!a.__uaDonatePopupBound) {
         a.addEventListener('click', function (ev) {
           ev.preventDefault();
