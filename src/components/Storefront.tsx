@@ -97,17 +97,8 @@ export function Storefront() {
 
   return (
     <div className="w-full flex flex-col">
-      
-      {/* Top Amazon Deals Hub Banner */}
-      <div className="w-full bg-gradient-to-r from-amber-600 via-orange-600 to-amber-600 text-white py-2.5 px-4 text-xs md:text-sm font-medium text-center shadow-lg relative z-20 flex items-center justify-center gap-2">
-        <Flame className="w-4 h-4 text-yellow-200 animate-pulse shrink-0" />
-        <span>
-          <strong>Amazon Tech Hub:</strong> Over 100+ Verified Deals on Streaming Boxes, Fast GaN Chargers, NVMe SSDs & Noise-Cancelling Audio • Prime 1-Day Delivery
-        </span>
-      </div>
-
       {/* Main Store Header & Hero Section */}
-      <section className="w-full max-w-7xl mx-auto px-6 pt-32 pb-8 z-10 relative">
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-8 z-10 relative">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold mb-3">
