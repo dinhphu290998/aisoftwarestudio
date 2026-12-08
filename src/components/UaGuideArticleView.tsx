@@ -214,7 +214,7 @@ export function UaGuideArticleView({ guide, locale }: UaGuideArticleViewProps) {
                 className="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs inline-flex items-center gap-2 transition"
               >
                 <Terminal className="w-3.5 h-3.5 text-slate-500" />
-                <span>{isVi ? 'Xem 28 bài Hỏi đáp & Xử lý lỗi' : 'Browse 28 UA Q&A Fixes'}</span>
+                <span>{isVi ? `Xem ${UA_KB_ARTICLES.length} bài Hỏi đáp & Xử lý lỗi` : `Browse ${UA_KB_ARTICLES.length} UA Q&A Fixes`}</span>
               </Link>
             </div>
           </section>

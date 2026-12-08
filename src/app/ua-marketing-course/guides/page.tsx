@@ -8,7 +8,7 @@ import { UA_SITE_URLS } from '@/data/uaCourseConfig';
 export const metadata: Metadata = {
   title: 'Mobile App UA Marketing Playbooks & SEO Guides 2026 | AI Software Studio',
   description:
-    '10 deep-dive Mobile App User Acquisition playbooks: Google App Campaigns tCPI/tROAS, Meta AAA, TikTok Spark Ads, Adjust vs AppsFlyer, SKAN 4.0, ASO & Studio P&L.',
+    '25 deep-dive Mobile App User Acquisition playbooks: Google App Campaigns tCPI/tROAS, Meta AAA, TikTok Spark Ads, SDK Networks, Web2App, ATT & SKAN 4.0, BigQuery LTV, ASO & Studio P&L.',
   alternates: {
     canonical: UA_SITE_URLS.guides,
     languages: {

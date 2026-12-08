@@ -1,42 +1,7 @@
-import type { UaLocale } from './uaCourseConfig';
-
-export type KbCategory =
-  | 'google-ads'
-  | 'meta-tiktok'
-  | 'mmp-skan'
-  | 'creative-aso'
-  | 'monetization-pnl';
-
-export type KbLevel = 'fresher' | 'junior' | 'advanced';
-
-export interface LocalizedKbContent {
-  title: string;
-  summary: string;
-  questionDetail: string;
-  rootCauseTitle: string;
-  rootCausePoints: string[];
-  acceptedAnswerIntro: string;
-  steps: Array<{
-    title: string;
-    detail: string;
-    formulaOrCode?: string;
-  }>;
-  avoidMistakes: string[];
-}
-
-export interface UaKbArticle {
-  slug: string;
-  category: KbCategory;
-  level: KbLevel;
-  votes: number;
-  viewsLabel: string;
-  updatedAt: string;
-  tags: string[];
-  relatedLessonId?: string;
-  relatedTab?: 'ua-academy' | 'meta-sim' | 'gads-sim' | 'tiktok-sim' | 'mmp-sim' | 'aso';
-  en: LocalizedKbContent;
-  vi: LocalizedKbContent;
-}
+export * from './uaKnowledgeBaseTypes';
+import type { KbCategory, UaKbArticle } from './uaKnowledgeBaseTypes';
+import { UA_KB_ARTICLES_PART2 } from './uaKnowledgeBasePart2';
+import { UA_KB_ARTICLES_PART3 } from './uaKnowledgeBasePart3';
 
 export const KB_CATEGORIES: Record<KbCategory, { en: string; vi: string }> = {
   'google-ads': { en: 'Google App Campaigns', vi: 'Google App Campaigns' },
@@ -46,7 +11,7 @@ export const KB_CATEGORIES: Record<KbCategory, { en: string; vi: string }> = {
   'monetization-pnl': { en: 'Mediation, SDK & P&L', vi: 'Mediation, SDK & P&L' },
 };
 
-export const UA_KB_ARTICLES: UaKbArticle[] = [
+const UA_KB_ARTICLES_PART1: UaKbArticle[] = [
   {
     slug: 'google-ads-app-campaign-0-spend-after-24h',
     category: 'google-ads',
@@ -2006,6 +1971,12 @@ export const UA_KB_ARTICLES: UaKbArticle[] = [
       ],
     },
   },
+];
+
+export const UA_KB_ARTICLES: UaKbArticle[] = [
+  ...UA_KB_ARTICLES_PART1,
+  ...UA_KB_ARTICLES_PART2,
+  ...UA_KB_ARTICLES_PART3,
 ];
 
 export function getKbArticleBySlug(slug: string): UaKbArticle | undefined {

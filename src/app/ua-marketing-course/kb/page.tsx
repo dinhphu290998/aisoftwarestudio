@@ -8,7 +8,7 @@ import { UA_SITE_URLS } from '@/data/uaCourseConfig';
 export const metadata: Metadata = {
   title: 'Mobile UA Troubleshooting & Q&A Knowledge Base | AI Software Studio',
   description:
-    '28 verified Mobile App User Acquisition Q&A guides: Google App Campaign 0-spend fixes, Adjust vs AppsFlyer discrepancy, SKAN 4.0 Null values, Meta AAA fatigue & Studio P&L.',
+    '67 verified Mobile App User Acquisition Q&A guides: Google App Campaign 0-spend fixes, Meta AEM, TikTok VBO, Adjust/AppsFlyer ILRD, SKAN 4.0, AdMob limits, Playables, ASO & Studio P&L.',
   alternates: {
     canonical: UA_SITE_URLS.kb,
     languages: {

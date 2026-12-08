@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Clock, Search, ArrowRight, Play, Terminal } from 'lucide-react';
 import { UA_SEO_GUIDES, UA_GUIDE_CATEGORIES, type UaGuideCategory } from '@/data/uaSeoGuides';
+import { UA_KB_ARTICLES } from '@/data/uaKnowledgeBase';
 import type { UaLocale } from '@/data/uaCourseConfig';
 import { UaGlobalDonate } from './UaGlobalDonate';
 
@@ -46,7 +47,7 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-xs font-medium transition"
             >
               <Terminal className="w-3 h-3" />
-              <span>{isVi ? '28 bài Hỏi đáp & Xử lý lỗi →' : '28 Troubleshooting Q&A →'}</span>
+              <span>{isVi ? `${UA_KB_ARTICLES.length} bài Hỏi đáp & Xử lý lỗi →` : `${UA_KB_ARTICLES.length} Troubleshooting Q&A →`}</span>
             </Link>
           </div>
         </div>
@@ -59,8 +60,8 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
           </h1>
           <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
             {isVi
-              ? '10 bài hướng dẫn chuyên sâu chuẩn Studio về Google App Campaigns, Meta AAA, TikTok Ads, Adjust vs AppsFlyer, SKAN 4.0, ASO, Ad Mediation và Unit Economics P&L — kèm bảng so sánh, công thức và FAQ thực chiến.'
-              : '10 comprehensive studio-grade playbooks covering Google App Campaigns, Meta AAA, TikTok Spark Ads, Adjust vs AppsFlyer, iOS SKAN 4.0, Creative Testing, ASO, Ad Mediation, and Unit Economics P&L.'}
+              ? `${UA_SEO_GUIDES.length} bài hướng dẫn chuyên sâu chuẩn Studio về Google App Campaigns, Meta AAA, TikTok Ads, SDK Networks, Web2App, ATT/SKAN 4.0, ASO, Paywall, BigQuery Cohort LTV và P&L — kèm bảng so sánh, công thức và FAQ thực chiến.`
+              : `${UA_SEO_GUIDES.length} comprehensive studio-grade playbooks covering Google App Campaigns, Meta AAA, TikTok Spark Ads, SDK Networks, Web2App, ATT/SKAN 4.0, Creative & ASO, Paywalls, BigQuery LTV, and Studio P&L.`}
           </p>
         </div>
 

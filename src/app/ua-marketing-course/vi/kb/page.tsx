@@ -8,7 +8,7 @@ import { UA_SITE_URLS } from '@/data/uaCourseConfig';
 export const metadata: Metadata = {
   title: 'Giải Đáp Lỗi UA Marketing, Google AC & SKAN 4.0 | AI Software Studio',
   description:
-    '28 bài viết giải đáp lỗi thực chiến khi chạy Mobile App User Acquisition: Google App Campaign không cắn tiền, lệch MMP, SKAN 4.0 Null, Ad Fatigue và tối ưu P&L.',
+    '67 bài viết giải đáp lỗi thực chiến khi chạy Mobile App User Acquisition: Google AC không cắn tiền, Meta AEM, TikTok VBO, lệch ILRD MMP, SKAN 4.0, giới hạn AdMob, ASO và tối ưu P&L.',
   alternates: {
     canonical: UA_SITE_URLS.kbVi,
     languages: {

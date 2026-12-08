@@ -19,6 +19,7 @@ import {
   type KbCategory,
   type KbLevel,
 } from '@/data/uaKnowledgeBase';
+import { UA_SEO_GUIDES } from '@/data/uaSeoGuides';
 import type { UaLocale } from '@/data/uaCourseConfig';
 import { UaGlobalDonate } from './UaGlobalDonate';
 
@@ -72,7 +73,7 @@ export function UaKbExplorer({ initialLocale }: UaKbExplorerProps) {
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-xs font-medium transition"
           >
             <BookOpen className="w-3 h-3" />
-            <span>{isVi ? 'Xem 10 Tài liệu UA chuyên sâu →' : 'Read 10 UA Playbooks →'}</span>
+            <span>{isVi ? `Xem ${UA_SEO_GUIDES.length} Tài liệu UA chuyên sâu →` : `Read ${UA_SEO_GUIDES.length} UA Playbooks →`}</span>
           </Link>
         </div>
 

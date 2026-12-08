@@ -8,7 +8,7 @@ import { UA_SITE_URLS } from '@/data/uaCourseConfig';
 export const metadata: Metadata = {
   title: 'Cẩm Nang UA Marketing & Tăng Trưởng Mobile App 2026 | AI Software Studio',
   description:
-    '10 bài viết chuyên sâu chuẩn Studio về User Acquisition Mobile App: Google App Campaigns, Meta AAA, TikTok Spark Ads, Adjust vs AppsFlyer, SKAN 4.0, ASO & P&L.',
+    '25 bài viết chuyên sâu chuẩn Studio về User Acquisition Mobile App: Google App Campaigns, Meta AAA, TikTok Spark Ads, SDK Networks, Web2App, ATT & SKAN 4.0, BigQuery LTV, ASO & P&L.',
   alternates: {
     canonical: UA_SITE_URLS.guidesVi,
     languages: {
