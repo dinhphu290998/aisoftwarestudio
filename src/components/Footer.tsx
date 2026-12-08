@@ -47,11 +47,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/guides" className="hover:text-blue-400 transition-colors text-slate-300">
-                  <span>Buying Guides & Sales Articles</span>
-                </Link>
-              </li>
-              <li>
                 <a href="/ua-marketing-course" className="hover:text-emerald-400 transition-colors text-emerald-300 font-semibold">
                   UA Growth Academy &amp; Ads Simulators
                 </a>

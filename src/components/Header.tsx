@@ -4,12 +4,14 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
-import { Menu, X, ArrowRight, Sparkles, BookOpen, GraduationCap, Terminal } from "lucide-react";
+import { Menu, X, ArrowRight, Sparkles, BookOpen, GraduationCap, Terminal, ChevronDown } from "lucide-react";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [uaMenuOpen, setUaMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isUaActive = Boolean(pathname?.startsWith("/ua-marketing-course"));
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,9 +22,10 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu when pathname changes
+  // Close menus when pathname changes
   useEffect(() => {
     setMobileMenuOpen(false);
+    setUaMenuOpen(false);
   }, [pathname]);
 
   // Prevent background scroll when mobile menu drawer is open
@@ -76,47 +79,92 @@ export function Header() {
             <span>Tech Reviews</span>
           </Link>
 
-          <Link 
-            href="/guides" 
-            className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              pathname === "/guides" ? "bg-blue-600/20 text-blue-300 font-bold" : "text-slate-300 hover:text-white hover:bg-white/10"
-            }`}
+          <div
+            className="relative group"
+            onMouseEnter={() => setUaMenuOpen(true)}
+            onMouseLeave={() => setUaMenuOpen(false)}
           >
-            <BookOpen className="w-3.5 h-3.5 text-blue-400" />
-            <span>Guides</span>
-          </Link>
+            <a
+              href="/ua-marketing-course"
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+                isUaActive
+                  ? "bg-emerald-500/20 text-emerald-300 font-bold"
+                  : "text-emerald-300 hover:text-white hover:bg-emerald-500/20"
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
+              <span>UA Academy</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-emerald-400/80 transition-transform duration-200 ${
+                  uaMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </a>
 
-          <a 
-            href="/ua-marketing-course" 
-            className="px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 text-emerald-300 hover:text-white hover:bg-emerald-500/20"
-          >
-            <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
-            <span>UA Academy</span>
-          </a>
+            {/* Hover Dropdown Submenu */}
+            <div
+              className={`absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-64 transition-all duration-200 ${
+                uaMenuOpen
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 -translate-y-1 pointer-events-none"
+              }`}
+            >
+              <div className="p-2 rounded-2xl bg-[#0b0b0f]/95 border border-white/10 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
+                <a
+                  href="/ua-marketing-course"
+                  className="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-emerald-500/15 transition-colors group/item"
+                >
+                  <GraduationCap className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-white group-hover/item:text-emerald-300 transition-colors">
+                      UA Growth Academy
+                    </div>
+                    <div className="text-[11px] text-slate-400 leading-snug">
+                      Courses, AppStore Spy &amp; 1:1 Ads Simulators
+                    </div>
+                  </div>
+                </a>
 
-          <Link 
-            href="/ua-marketing-course/guides" 
-            className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              pathname?.includes("/ua-marketing-course") && pathname?.includes("/guides")
-                ? "bg-emerald-600/25 text-emerald-300 font-bold"
-                : "text-slate-300 hover:text-white hover:bg-white/10"
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
-            <span>UA Guides</span>
-          </Link>
+                <Link
+                  href="/ua-marketing-course/guides"
+                  className={`flex items-start gap-3 px-3 py-2.5 rounded-xl transition-colors group/item ${
+                    pathname?.includes("/ua-marketing-course") && pathname?.includes("/guides")
+                      ? "bg-emerald-500/20 text-emerald-300"
+                      : "hover:bg-white/10"
+                  }`}
+                >
+                  <BookOpen className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-100 group-hover/item:text-emerald-300 transition-colors">
+                      UA Guides
+                    </div>
+                    <div className="text-[11px] text-slate-400 leading-snug">
+                      Deep-dive UA Playbooks (EN / VI)
+                    </div>
+                  </div>
+                </Link>
 
-          <Link 
-            href="/ua-marketing-course/kb" 
-            className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              pathname?.includes("/ua-marketing-course") && pathname?.includes("/kb")
-                ? "bg-indigo-600/25 text-indigo-300 font-bold"
-                : "text-slate-300 hover:text-white hover:bg-white/10"
-            }`}
-          >
-            <Terminal className="w-3.5 h-3.5 text-indigo-400" />
-            <span>UA Q&amp;A</span>
-          </Link>
+                <Link
+                  href="/ua-marketing-course/kb"
+                  className={`flex items-start gap-3 px-3 py-2.5 rounded-xl transition-colors group/item ${
+                    pathname?.includes("/ua-marketing-course") && pathname?.includes("/kb")
+                      ? "bg-indigo-500/20 text-indigo-300"
+                      : "hover:bg-white/10"
+                  }`}
+                >
+                  <Terminal className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-100 group-hover/item:text-indigo-300 transition-colors">
+                      UA Q&amp;A
+                    </div>
+                    <div className="text-[11px] text-slate-400 leading-snug">
+                      Knowledge Base &amp; Troubleshooting
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
 
           <Link 
             href="/about" 
@@ -169,38 +217,34 @@ export function Header() {
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span>Tech Hardware Reviews</span>
             </Link>
-            <Link 
-              href="/guides" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-blue-500/10 text-blue-300 text-sm font-semibold flex items-center gap-2 hover:bg-blue-500/20 transition-colors"
-            >
-              <BookOpen className="w-4 h-4 text-blue-400" />
-              <span>Buying Guides & Sales Articles</span>
-            </Link>
-            <a 
-              href="/ua-marketing-course" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-emerald-500/10 text-emerald-300 text-sm font-semibold flex items-center gap-2 hover:bg-emerald-500/20 transition-colors"
-            >
-              <GraduationCap className="w-4 h-4 text-emerald-400" />
-              <span>UA Growth Academy (1:1 Simulators)</span>
-            </a>
-            <Link 
-              href="/ua-marketing-course/guides" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-emerald-500/10 text-emerald-200 text-sm font-semibold flex items-center gap-2 hover:bg-emerald-500/20 transition-colors"
-            >
-              <BookOpen className="w-4 h-4 text-emerald-400" />
-              <span>UA Deep-Dive Guides (EN / VI)</span>
-            </Link>
-            <Link 
-              href="/ua-marketing-course/kb" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-indigo-500/10 text-indigo-300 text-sm font-semibold flex items-center gap-2 hover:bg-indigo-500/20 transition-colors"
-            >
-              <Terminal className="w-4 h-4 text-indigo-400" />
-              <span>UA Knowledge Base &amp; Troubleshooting Q&amp;A</span>
-            </Link>
+            <div className="rounded-xl bg-emerald-500/[0.07] border border-emerald-500/15 p-2 space-y-1.5">
+              <a 
+                href="/ua-marketing-course" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-sm font-semibold flex items-center gap-2 hover:bg-emerald-500/25 transition-colors"
+              >
+                <GraduationCap className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>UA Academy (Course &amp; Simulators)</span>
+              </a>
+              <div className="pl-3 space-y-1 border-l border-emerald-500/20 ml-3">
+                <Link 
+                  href="/ua-marketing-course/guides" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-lg text-emerald-200/90 text-xs font-semibold flex items-center gap-2 hover:bg-emerald-500/15 transition-colors"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>UA Guides (EN / VI)</span>
+                </Link>
+                <Link 
+                  href="/ua-marketing-course/kb" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-lg text-indigo-300 text-xs font-semibold flex items-center gap-2 hover:bg-indigo-500/15 transition-colors"
+                >
+                  <Terminal className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                  <span>UA Q&amp;A &amp; Troubleshooting</span>
+                </Link>
+              </div>
+            </div>
             <Link 
               href="/services" 
               onClick={() => setMobileMenuOpen(false)}
