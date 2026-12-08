@@ -1,8 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { UaAcademyLayout } from '@/components/UaAcademyLayout';
 import { UaKbArticleView } from '@/components/UaKbArticleView';
 import { getKbArticleBySlug, UA_KB_ARTICLES } from '@/data/uaKnowledgeBase';
 import { UA_SITE_URLS } from '@/data/uaCourseConfig';
@@ -107,17 +106,17 @@ export default async function UaKbDetailPageEn({ params }: KbArticlePageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-slate-50 flex flex-col font-sans relative overflow-x-hidden">
+    <UaAcademyLayout
+      locale="en"
+      activeSection="kb"
+      enHref={`/ua-marketing-course/kb/${article.slug}`}
+      viHref={`/ua-marketing-course/vi/kb/${article.slug}`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#8080800e_1px,transparent_1px),linear-gradient(to_bottom,#8080800e_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none" />
-      <div className="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-[180px] pointer-events-none" />
-
-      <Header />
       <UaKbArticleView article={article} initialLocale="en" />
-      <Footer />
-    </main>
+    </UaAcademyLayout>
   );
 }

@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { UaAcademyLayout } from '@/components/UaAcademyLayout';
 import { UaKbExplorer } from '@/components/UaKbExplorer';
 import { UA_KB_ARTICLES } from '@/data/uaKnowledgeBase';
 import { UA_SITE_URLS } from '@/data/uaCourseConfig';
@@ -58,17 +57,17 @@ export default function UaKnowledgeBasePageVi() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-slate-50 flex flex-col font-sans relative overflow-x-hidden">
+    <UaAcademyLayout
+      locale="vi"
+      activeSection="kb"
+      enHref="/ua-marketing-course/kb"
+      viHref="/ua-marketing-course/vi/kb"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#8080800e_1px,transparent_1px),linear-gradient(to_bottom,#8080800e_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none" />
-      <div className="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[180px] pointer-events-none" />
-
-      <Header />
       <UaKbExplorer initialLocale="vi" detectedRegion="VN" />
-      <Footer />
-    </main>
+    </UaAcademyLayout>
   );
 }

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Clock, Search, ArrowRight, Play, Terminal, Sparkles } from 'lucide-react';
+import { BookOpen, Clock, Search, ArrowRight, Play, Terminal } from 'lucide-react';
 import { UA_SEO_GUIDES, UA_GUIDE_CATEGORIES, type UaGuideCategory } from '@/data/uaSeoGuides';
 import type { UaLocale } from '@/data/uaCourseConfig';
 import { UaGlobalDonate } from './UaGlobalDonate';
@@ -20,14 +20,6 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
   const kbBase = isVi ? '/ua-marketing-course/vi/kb' : '/ua-marketing-course/kb';
   const courseBase = isVi ? '/ua-marketing-course/vi' : '/ua-marketing-course';
 
-  const setLocaleCookie = (nextLocale: UaLocale) => {
-    try {
-      document.cookie = `ua_locale=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
-    } catch {
-      // ignore
-    }
-  };
-
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return UA_SEO_GUIDES.filter((g) => {
@@ -40,53 +32,32 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
   }, [activeCategory, locale, query]);
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 space-y-10 relative z-10">
-      {/* Hero Box */}
-      <div className="rounded-3xl border border-white/10 bg-[#0b0c10]/90 backdrop-blur-xl p-6 sm:p-9 space-y-6 shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+      {/* Clean White Hero Card */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{isVi ? 'CẨM NANG UA MARKETING CHUYÊN SÂU' : 'MOBILE UA DEEP-DIVE PLAYBOOKS'}</span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-semibold uppercase tracking-wider">
+              <BookOpen className="w-3.5 h-3.5 text-slate-600" />
+              <span>{isVi ? 'Tài liệu UA chuyên sâu' : 'Mobile UA Playbooks'}</span>
             </span>
             <Link
               href={kbBase}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 hover:bg-indigo-500/25 text-xs font-semibold transition"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-xs font-medium transition"
             >
               <Terminal className="w-3 h-3" />
-              <span>{isVi ? '28 bài Q&A xử lý lỗi UA →' : '28 Troubleshooting Q&A →'}</span>
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-semibold">
-            <Link
-              href="/ua-marketing-course/guides"
-              onClick={() => setLocaleCookie('en')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                locale === 'en' ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              English (Global)
-            </Link>
-            <Link
-              href="/ua-marketing-course/vi/guides"
-              onClick={() => setLocaleCookie('vi')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                locale === 'vi' ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              Tiếng Việt (VN)
+              <span>{isVi ? '28 bài Hỏi đáp & Xử lý lỗi →' : '28 Troubleshooting Q&A →'}</span>
             </Link>
           </div>
         </div>
 
-        <div className="space-y-3 max-w-3xl">
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+        <div className="space-y-2.5 max-w-3xl">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
             {isVi
-              ? 'Thư Viện Cẩm Nang UA Marketing & Tăng Trưởng Mobile App 2026'
+              ? 'Thư Viện Tài Liệu UA Marketing & Tăng Trưởng Mobile App 2026'
               : 'Mobile App User Acquisition Playbooks & Studio Growth Guides 2026'}
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
             {isVi
               ? '10 bài hướng dẫn chuyên sâu chuẩn Studio về Google App Campaigns, Meta AAA, TikTok Ads, Adjust vs AppsFlyer, SKAN 4.0, ASO, Ad Mediation và Unit Economics P&L — kèm bảng so sánh, công thức và FAQ thực chiến.'
               : '10 comprehensive studio-grade playbooks covering Google App Campaigns, Meta AAA, TikTok Spark Ads, Adjust vs AppsFlyer, iOS SKAN 4.0, Creative Testing, ASO, Ad Mediation, and Unit Economics P&L.'}
@@ -106,7 +77,7 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
                   ? 'Tìm theo chủ đề: SKAN 4.0, tROAS, Adjust, AppsFlyer, ASO, AdMob, P&L...'
                   : 'Search playbooks: SKAN 4.0, tROAS, Adjust, AppsFlyer, ASO, AdMob, P&L...'
               }
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-slate-900 transition"
             />
           </div>
 
@@ -116,8 +87,8 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
               onClick={() => setActiveCategory('all')}
               className={`px-3 py-1.5 rounded-lg font-semibold border transition cursor-pointer ${
                 activeCategory === 'all'
-                  ? 'bg-blue-600 text-white border-blue-500'
-                  : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white'
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
               {isVi ? `Tất cả (${UA_SEO_GUIDES.length})` : `All Guides (${UA_SEO_GUIDES.length})`}
@@ -127,10 +98,10 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg font-semibold border transition cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg font-medium border transition cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-blue-600 text-white border-blue-500'
-                    : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white'
+                    ? 'bg-slate-900 text-white border-slate-900 font-semibold'
+                    : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >
                 {UA_GUIDE_CATEGORIES[cat][locale]}
@@ -141,20 +112,20 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
       </div>
 
       {/* Guides Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filtered.map((guide) => {
           const loc = guide[locale];
           return (
             <article
               key={guide.slug}
-              className="rounded-3xl border border-white/10 bg-[#0b0c10]/95 hover:border-emerald-500/40 transition p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl"
+              className="rounded-2xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-md transition p-6 flex flex-col justify-between gap-5"
             >
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-semibold">
                     {UA_GUIDE_CATEGORIES[guide.category][locale]}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-slate-400 font-mono">
+                  <span className="inline-flex items-center gap-1 text-slate-500 font-mono text-[11px]">
                     <Clock className="w-3.5 h-3.5" />
                     <span>
                       {guide.readingMinutes} {isVi ? 'phút đọc' : 'min read'}
@@ -162,13 +133,13 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
                   </span>
                 </div>
 
-                <h2 className="text-lg sm:text-xl font-extrabold text-white leading-snug">
-                  <Link href={`${guidesBase}/${guide.slug}`} className="hover:text-emerald-400 transition-colors">
+                <h2 className="text-lg font-bold text-slate-900 leading-snug">
+                  <Link href={`${guidesBase}/${guide.slug}`} className="hover:text-blue-600 transition-colors">
                     {loc.h1}
                   </Link>
                 </h2>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
                   {loc.metaDescription}
                 </p>
 
@@ -176,7 +147,7 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
                   {guide.keywords[locale].slice(0, 3).map((kw) => (
                     <span
                       key={kw}
-                      className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-400"
+                      className="px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-500"
                     >
                       #{kw}
                     </span>
@@ -184,17 +155,17 @@ export function UaGuidesExplorer({ locale }: UaGuidesExplorerProps) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-xs font-semibold">
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-semibold">
                 <a
                   href={`${courseBase}?lesson=${guide.relatedLessonId}`}
-                  className="text-indigo-300 hover:text-indigo-200 inline-flex items-center gap-1.5"
+                  className="text-slate-600 hover:text-slate-900 inline-flex items-center gap-1.5 transition"
                 >
                   <Play className="w-3.5 h-3.5" />
                   <span>{isVi ? `Mở Bài ${guide.relatedLessonId}` : `Open Lesson ${guide.relatedLessonId}`}</span>
                 </a>
                 <Link
                   href={`${guidesBase}/${guide.slug}`}
-                  className="text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1"
+                  className="text-slate-900 hover:text-blue-600 inline-flex items-center gap-1 transition"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>{isVi ? 'Đọc bài đầy đủ' : 'Read Full Playbook'}</span>

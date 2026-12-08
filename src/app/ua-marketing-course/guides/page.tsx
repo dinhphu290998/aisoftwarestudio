@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { UaAcademyLayout } from '@/components/UaAcademyLayout';
 import { UaGuidesExplorer } from '@/components/UaGuidesExplorer';
 import { UA_SEO_GUIDES } from '@/data/uaSeoGuides';
 import { UA_SITE_URLS } from '@/data/uaCourseConfig';
@@ -56,13 +55,14 @@ export default function UaGuidesIndexEn() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-slate-50 flex flex-col font-sans relative overflow-x-hidden">
+    <UaAcademyLayout
+      locale="en"
+      activeSection="guides"
+      enHref="/ua-marketing-course/guides"
+      viHref="/ua-marketing-course/vi/guides"
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#8080800e_1px,transparent_1px),linear-gradient(to_bottom,#8080800e_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none" />
-      <div className="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-emerald-600/10 blur-[180px] pointer-events-none" />
-      <Header />
       <UaGuidesExplorer locale="en" />
-      <Footer />
-    </main>
+    </UaAcademyLayout>
   );
 }
