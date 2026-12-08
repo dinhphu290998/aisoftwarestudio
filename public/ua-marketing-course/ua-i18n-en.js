@@ -1418,15 +1418,15 @@
     // Update cross-links so EN stays on /kb /guides /donate and VI stays on /vi/...
     document.querySelectorAll('a[data-ua-link="kb"]').forEach(function (a) {
       a.setAttribute('href', isEn ? '/ua-marketing-course/kb' : '/ua-marketing-course/vi/kb');
-      a.textContent = isEn ? 'UA Q&A Knowledge' : 'Kho Q&A Lỗi UA';
+      a.textContent = isEn ? 'Help & Q&A' : 'Hỏi đáp & Xử lý lỗi';
     });
     document.querySelectorAll('a[data-ua-link="guides"]').forEach(function (a) {
       a.setAttribute('href', isEn ? '/ua-marketing-course/guides' : '/ua-marketing-course/vi/guides');
-      a.textContent = isEn ? 'UA Deep Guides' : 'Cẩm Nang SEO UA';
+      a.textContent = isEn ? 'UA Playbooks' : 'Tài liệu UA';
     });
     document.querySelectorAll('a[data-ua-link="donate"]').forEach(function (a) {
       a.setAttribute('href', isEn ? '/ua-marketing-course/donate' : '/ua-marketing-course/vi/donate');
-      a.textContent = isEn ? 'Donate' : 'Ủng hộ';
+      a.textContent = isEn ? 'Sponsor' : 'Tài trợ';
       if (!a.__uaDonatePopupBound) {
         a.addEventListener('click', function (ev) {
           ev.preventDefault();
@@ -1439,10 +1439,13 @@
 
     // Translate key chrome buttons
     var tabCourse = document.querySelector('#tabBtn-ua-academy span');
-    if (tabCourse) tabCourse.textContent = isEn ? 'UA Curriculum' : 'Khóa học UA';
+    if (tabCourse) tabCourse.textContent = isEn ? 'Curriculum' : 'Khóa học UA';
 
     var tabAso = document.querySelector('#tabBtn-aso span');
     if (tabAso) tabAso.textContent = 'AppStore Spy';
+
+    var simLabel = document.getElementById('uaSimGroupLabel');
+    if (simLabel) simLabel.textContent = isEn ? 'Simulators' : 'Giả lập 1:1';
 
     var certSpan = document.querySelector('#btnViewCertificate span');
     if (certSpan) certSpan.textContent = isEn ? 'Certificate' : 'Chứng chỉ';
