@@ -23,6 +23,10 @@ async function forwardRequest(
     if (forwardedFor) {
       headers['x-forwarded-for'] = forwardedFor;
     }
+    const authHeader = req.headers.get('authorization');
+    if (authHeader) {
+      headers['authorization'] = authHeader;
+    }
 
     const init: RequestInit = {
       method: req.method,
@@ -32,8 +36,10 @@ async function forwardRequest(
 
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       const bodyText = await req.text();
-      headers['Content-Type'] = 'application/json';
-      init.body = bodyText;
+      if (bodyText) {
+        headers['Content-Type'] = 'application/json';
+        init.body = bodyText;
+      }
     }
 
     const upstreamRes = await fetch(upstreamUrl, init);
@@ -61,16 +67,18 @@ async function forwardRequest(
   }
 }
 
-export async function GET(
-  req: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
-) {
-  return forwardRequest(req, context);
+export async function GET(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
+  return forwardRequest(req, ctx);
 }
-
-export async function POST(
-  req: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
-) {
-  return forwardRequest(req, context);
+export async function POST(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
+  return forwardRequest(req, ctx);
+}
+export async function PUT(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
+  return forwardRequest(req, ctx);
+}
+export async function PATCH(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
+  return forwardRequest(req, ctx);
+}
+export async function DELETE(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
+  return forwardRequest(req, ctx);
 }
