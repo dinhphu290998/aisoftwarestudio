@@ -51,7 +51,7 @@ export const MONITORED_APP_IDS = [
   'com.aisoftwarestudio.emojibattery',
   'com.aisoftwarestudio.brightestflashlightlauncher',
   'com.aisoftwarestudio.chargingpower',
-  'com.novapulse.emojistatusbar'
+  'com.aisoftwarestudio.mochibar'
 ];
 
 // Complete real snapshot of all 24 apps from Google Play in Global English
@@ -444,7 +444,7 @@ export const FALLBACK_REAL_APPS: AppData[] = [
   },
   {
     "title": "MochiBar: Emoji Battery",
-    "link": "https://play.google.com/store/apps/details?id=com.novapulse.emojistatusbar",
+    "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.mochibar",
     "icon": "",
     "developerId": "AI Software Studio",
     "installs": 0,

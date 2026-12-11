@@ -7,7 +7,6 @@ import {
   Smile,
   BatteryCharging,
   Accessibility,
-  Layers,
   Bell,
   HardDrive,
   Smartphone,
@@ -18,9 +17,9 @@ import {
 export const metadata = {
   title: "Privacy Policy - MochiBar: Emoji Battery | AI Software Studio",
   description:
-    "Official Privacy Policy and Android AccessibilityService API / iOS App Store disclosure for MochiBar: Emoji Battery (com.novapulse.emojistatusbar). 100% on-device emoji battery and status bar customization for Android & iOS.",
+    "Official Privacy Policy and Android AccessibilityService API / iOS App Store disclosure for MochiBar: Emoji Battery (com.aisoftwarestudio.mochibar). 100% on-device emoji battery and status bar customization for Android & iOS.",
   alternates: {
-    canonical: "https://aisoftwarestudio.co/com.novapulse.emojistatusbar/privacy-policy",
+    canonical: "https://aisoftwarestudio.co/com.aisoftwarestudio.mochibar/privacy-policy",
   },
 };
 
@@ -50,7 +49,7 @@ export default function MochiBarPrivacyPolicy() {
         <div className="w-full bg-[#0a0a0a]/85 p-5 sm:p-10 md:p-14 rounded-[1.5rem] sm:rounded-[2rem] border border-white/10 backdrop-blur-2xl shadow-2xl">
           <div className="border-b border-white/10 pb-6 sm:pb-8 mb-8">
             <div className="text-xs font-mono text-amber-400 uppercase tracking-wider mb-2 break-all">
-              Bundle ID / Application ID: com.novapulse.emojistatusbar
+              Bundle ID / Application ID: com.aisoftwarestudio.mochibar
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
               Privacy Policy
@@ -59,7 +58,7 @@ export default function MochiBarPrivacyPolicy() {
               Application: <strong className="text-white">MochiBar: Emoji Battery</strong>
             </p>
             <p className="text-slate-400 text-sm mt-1">
-              Platforms: <strong className="text-slate-200">Android (Google Play) &amp; iOS (Apple App Store)</strong>
+              Published and Operated by <strong className="text-slate-200">AI Software Studio</strong> · <strong className="text-slate-200">Android &amp; iOS</strong>
             </p>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-4 text-xs text-slate-500 font-mono">
               <span>Last Updated: {lastUpdated}</span>
@@ -82,7 +81,7 @@ export default function MochiBarPrivacyPolicy() {
             </div>
 
             <p>
-              This Privacy Policy explains how <strong className="text-white">MochiBar: Emoji Battery</strong> (&quot;MochiBar&quot;, &quot;the application&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) handles device permissions, system APIs, and user privacy on Android and iOS devices under bundle/application identifier <code className="text-xs bg-white/10 px-1.5 py-0.5 rounded text-amber-300 font-mono">com.novapulse.emojistatusbar</code>.
+              This Privacy Policy explains how <strong className="text-white">MochiBar: Emoji Battery</strong> (&quot;MochiBar&quot;, &quot;the application&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) handles device permissions, system APIs, and user privacy on Android and iOS devices under bundle/application identifier <code className="text-xs bg-white/10 px-1.5 py-0.5 rounded text-amber-300 font-mono">com.aisoftwarestudio.mochibar</code>.
             </p>
 
             {/* Prominent AccessibilityService API Disclosure (Android / Google Play Mandatory) */}
@@ -267,7 +266,8 @@ export default function MochiBarPrivacyPolicy() {
               </p>
               <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-xs sm:text-sm text-slate-300 space-y-1 break-all">
                 <div>Application: MochiBar: Emoji Battery</div>
-                <div>Bundle ID / Application ID: com.novapulse.emojistatusbar</div>
+                <div>Bundle ID / Application ID: com.aisoftwarestudio.mochibar</div>
+                <div>Developer: AI Software Studio</div>
                 <div>Platforms: Android &amp; iOS</div>
                 <div>Support Email: <a href="mailto:support@aisoftwarestudio.co" className="text-amber-400 hover:underline">support@aisoftwarestudio.co</a></div>
                 <div>Alternative Email: <a href="mailto:aisoftwaresupport@gmail.com" className="text-amber-400 hover:underline">aisoftwaresupport@gmail.com</a></div>
@@ -281,7 +281,7 @@ export default function MochiBarPrivacyPolicy() {
             <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
               ← Return to AI Software Studio Home
             </Link>
-            <Link href="/com.novapulse.emojistatusbar/terms-of-service" className="hover:text-white transition-colors">
+            <Link href="/com.aisoftwarestudio.mochibar/terms-of-service" className="hover:text-white transition-colors">
               View Terms of Service →
             </Link>
           </div>
