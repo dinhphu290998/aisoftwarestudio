@@ -22,10 +22,13 @@ export async function generateMetadata({ params }: Props) {
   const { package: pkgId } = await params;
   const app = FALLBACK_REAL_APPS.find((a) => a.link.includes(pkgId));
   const appName = app ? app.title : pkgId;
+  const storesLabel = app?.supportsIos
+    ? "Google Play Store and Apple App Store"
+    : "Google Play Store";
 
   return {
     title: `Terms of Service - ${appName} | AI Software Studio`,
-    description: `Official Terms of Service for ${appName} (${pkgId}) on Google Play Store. Compliant with Google Play Developer Policies and EU Digital Services Act.`,
+    description: `Official Terms of Service for ${appName} (${pkgId}) on ${storesLabel}. Compliant with Google Play, Apple App Store, and EU Digital Services Act.`,
     alternates: {
       canonical: `https://aisoftwarestudio.co/${pkgId}/terms-of-service`,
     },
@@ -37,7 +40,8 @@ export default async function AppTermsOfServicePage({ params }: Props) {
   const app = FALLBACK_REAL_APPS.find((a) => a.link.includes(pkgId));
   const appName = app ? app.title : pkgId;
   const developerName = app ? app.developer || app.developerId : "AI Software Studio";
-  const lastUpdated = "November 2026";
+  const supportsIos = Boolean(app?.supportsIos);
+  const lastUpdated = supportsIos ? "December 2026" : "November 2026";
 
   return (
     <main className="min-h-screen bg-[#050505] text-slate-200 flex flex-col font-sans relative overflow-hidden">
@@ -76,7 +80,7 @@ export default async function AppTermsOfServicePage({ params }: Props) {
               <span>Last Updated: {lastUpdated}</span>
               <span>•</span>
               <span className="text-emerald-400 flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Google Play Policy Compliant
+                <CheckCircle2 className="w-3.5 h-3.5" /> {supportsIos ? "Google Play & Apple App Store Compliant" : "Google Play Policy Compliant"}
               </span>
             </div>
           </div>
@@ -84,10 +88,10 @@ export default async function AppTermsOfServicePage({ params }: Props) {
           {/* Quick Summary Callout */}
           <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 mb-10 text-sm leading-relaxed text-slate-300 space-y-2">
             <div className="text-white font-semibold flex items-center gap-2">
-              <FileText className="w-4 h-4 text-blue-400" /> Summary for Users &amp; Google Play Reviewers:
+              <FileText className="w-4 h-4 text-blue-400" /> Summary for Users &amp; {supportsIos ? "Store Reviewers" : "Google Play Reviewers"}:
             </div>
             <p>
-              These Terms of Service apply specifically to the mobile application <strong>{appName}</strong> ({pkgId}). All payments, in-app digital items, and subscriptions are managed exclusively through <strong>Google Play In-App Billing</strong>. The app is provided under a personal, revocable license strictly for end-user enjoyment in compliance with Google Play Developer Policies.
+              These Terms of Service apply specifically to the mobile application <strong>{appName}</strong> ({pkgId}). All payments, in-app digital items, and subscriptions are managed exclusively through <strong>{supportsIos ? "Google Play In-App Billing (Android) and Apple App Store In-App Purchase (iOS)" : "Google Play In-App Billing"}</strong>. The app is provided under a personal, revocable license strictly for end-user enjoyment in compliance with {supportsIos ? "Google Play Developer Policies and Apple App Store Review Guidelines" : "Google Play Developer Policies"}.
             </p>
           </div>
 
@@ -104,7 +108,7 @@ export default async function AppTermsOfServicePage({ params }: Props) {
               </p>
               <ul className="list-disc pl-6 space-y-1.5 text-slate-300">
                 <li><strong>Application Name:</strong> {appName}</li>
-                <li><strong>Android Package Name:</strong> <code className="text-xs bg-white/10 px-1.5 py-0.5 rounded text-blue-300 font-mono">{pkgId}</code></li>
+                <li><strong>{supportsIos ? "Bundle ID / Application ID (Android & iOS)" : "Android Package Name"}:</strong> <code className="text-xs bg-white/10 px-1.5 py-0.5 rounded text-blue-300 font-mono">{pkgId}</code></li>
                 <li><strong>Developer / Publisher:</strong> {developerName}</li>
                 <li><strong>Studio Network:</strong> AI Software Studio</li>
                 <li><strong>Support Contact:</strong> <a href="mailto:support@aisoftwarestudio.co" className="text-blue-400 underline hover:text-blue-300">support@aisoftwarestudio.co</a></li>
@@ -128,11 +132,11 @@ export default async function AppTermsOfServicePage({ params }: Props) {
                 <span className="text-blue-400">3.</span> Limited End-User License Grant
               </h2>
               <p>
-                {developerName} grants you a personal, revocable, non-exclusive, non-transferable, non-sublicensable license to install and run {appName} on Android devices you own or control, solely for personal, non-commercial use.
+                {developerName} grants you a personal, revocable, non-exclusive, non-transferable, non-sublicensable license to install and run {appName} on {supportsIos ? "Android or Apple-branded iOS/iPadOS devices" : "Android devices"} you own or control, solely for personal, non-commercial use{supportsIos ? " in accordance with the Google Play Terms of Service and Apple Media Services Terms and Conditions" : ""}.
               </p>
               <p>You agree not to:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-slate-300">
-                <li>Decompile, disassemble, reverse engineer, or attempt to extract source code from the APK.</li>
+                <li>Decompile, disassemble, reverse engineer, or attempt to extract source code from the {supportsIos ? "application binary (APK/AAB/IPA)" : "APK"}.</li>
                 <li>Bypass security controls, technical protections, or digital rights management mechanisms.</li>
                 <li>Use the app for any illegal purposes or to distribute unsolicited communications.</li>
                 <li>Rent, lease, sublicense, distribute, or commercially exploit any part of {appName}.</li>
@@ -148,10 +152,10 @@ export default async function AppTermsOfServicePage({ params }: Props) {
                 If {appName} offers paid features, premium content, virtual currency, or recurring subscriptions:
               </p>
               <ul className="list-disc pl-6 space-y-1.5 text-slate-300">
-                <li><strong>Google Play Billing:</strong> All financial transactions are processed securely through <strong>Google Play In-App Billing</strong>. The developer does not receive or store your financial payment details.</li>
-                <li><strong>Auto-Renewal:</strong> Subscriptions renew automatically unless canceled at least 24 hours prior to the conclusion of the current billing cycle.</li>
-                <li><strong>Cancellation:</strong> You may manage or cancel subscriptions at any time via <strong>Google Play Store &gt; Profile &gt; Payments &amp; Subscriptions &gt; Subscriptions</strong>.</li>
-                <li><strong>Refunds:</strong> All refund requests must be submitted through the standard <strong>Google Play Refund Policy</strong> workflow.</li>
+                <li><strong>Official Store Billing:</strong> All financial transactions are processed securely through <strong>{supportsIos ? "Google Play In-App Billing (Android) or Apple App Store In-App Purchase (iOS)" : "Google Play In-App Billing"}</strong>. The developer does not receive or store your financial payment details.</li>
+                <li><strong>Auto-Renewal:</strong> Subscriptions renew automatically unless canceled at least 24 hours prior to the conclusion of the current billing cycle.{supportsIos ? " Payment is charged to your Apple ID or Google Play account at confirmation of purchase." : ""}</li>
+                <li><strong>Cancellation:</strong> You may manage or cancel subscriptions at any time via <strong>Google Play Store &gt; Profile &gt; Payments &amp; Subscriptions &gt; Subscriptions</strong>{supportsIos ? <> or on iOS via <strong>Settings &gt; [Your Name] &gt; Subscriptions</strong></> : null}.</li>
+                <li><strong>Refunds:</strong> All refund requests must be submitted through the standard <strong>{supportsIos ? "Google Play or Apple App Store Refund Policy" : "Google Play Refund Policy"}</strong> workflow.</li>
               </ul>
             </section>
 
@@ -181,7 +185,7 @@ export default async function AppTermsOfServicePage({ params }: Props) {
                 <span className="text-blue-400">7.</span> Privacy Policy
               </h2>
               <p>
-                Our collection and treatment of data for {appName} is outlined in our Privacy Policy. Please consult <Link href="/privacy-policy" className="text-blue-400 underline hover:text-blue-300">our Privacy Policy</Link> for detailed disclosures regarding permissions and user privacy.
+                Our collection and treatment of data for {appName} is outlined in our Privacy Policy. Please consult <Link href={supportsIos ? `/${pkgId}/privacy-policy` : "/privacy-policy"} className="text-blue-400 underline hover:text-blue-300">our Privacy Policy</Link> for detailed disclosures regarding permissions and user privacy.
               </p>
             </section>
 
@@ -228,7 +232,7 @@ export default async function AppTermsOfServicePage({ params }: Props) {
             <Link href="/terms-of-service" className="hover:text-white transition-colors flex items-center gap-1">
               ← View General Terms of Service
             </Link>
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+            <Link href={supportsIos ? `/${pkgId}/privacy-policy` : "/privacy-policy"} className="hover:text-white transition-colors">
               View Privacy Policy →
             </Link>
           </div>

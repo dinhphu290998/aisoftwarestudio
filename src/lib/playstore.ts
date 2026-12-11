@@ -15,6 +15,7 @@ export interface AppData {
   updated?: string;
   updatedTimestamp?: number;
   inReview?: boolean;
+  supportsIos?: boolean;
 }
 
 export const MONITORED_APP_IDS = [
@@ -49,7 +50,8 @@ export const MONITORED_APP_IDS = [
   'com.aisoftwarestudio.qurandaily',
   'com.aisoftwarestudio.emojibattery',
   'com.aisoftwarestudio.brightestflashlightlauncher',
-  'com.aisoftwarestudio.chargingpower'
+  'com.aisoftwarestudio.chargingpower',
+  'com.novapulse.emojistatusbar'
 ];
 
 // Complete real snapshot of all 24 apps from Google Play in Global English
@@ -439,6 +441,20 @@ export const FALLBACK_REAL_APPS: AppData[] = [
     "updated": "Dec 7, 2026",
     "updatedTimestamp": 1796650000000,
     "inReview": true
+  },
+  {
+    "title": "MochiBar: Emoji Battery",
+    "link": "https://play.google.com/store/apps/details?id=com.novapulse.emojistatusbar",
+    "icon": "",
+    "developerId": "AI Software Studio",
+    "installs": 0,
+    "headerImage": "",
+    "scoreText": "",
+    "developer": "AI Software Studio",
+    "updated": "Dec 11, 2026",
+    "updatedTimestamp": 1796990000000,
+    "inReview": true,
+    "supportsIos": true
   }
 ];
 
