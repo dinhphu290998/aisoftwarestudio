@@ -51,7 +51,8 @@ export const MONITORED_APP_IDS = [
   'com.aisoftwarestudio.emojibattery',
   'com.aisoftwarestudio.brightestflashlightlauncher',
   'com.aisoftwarestudio.chargingpower',
-  'com.aisoftwarestudio.mochibar'
+  'com.aisoftwarestudio.mochibar',
+  'com.aisoftwarestudio.runpet'
 ];
 
 // Complete real snapshot of all 24 apps from Google Play in Global English
@@ -453,6 +454,20 @@ export const FALLBACK_REAL_APPS: AppData[] = [
     "developer": "AI Software Studio",
     "updated": "Dec 11, 2026",
     "updatedTimestamp": 1796990000000,
+    "inReview": true,
+    "supportsIos": true
+  },
+  {
+    "title": "RunPet",
+    "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.runpet",
+    "icon": "",
+    "developerId": "AI Software Studio",
+    "installs": 0,
+    "headerImage": "",
+    "scoreText": "",
+    "developer": "AI Software Studio",
+    "updated": "Dec 15, 2026",
+    "updatedTimestamp": 1797330000000,
     "inReview": true,
     "supportsIos": true
   }
