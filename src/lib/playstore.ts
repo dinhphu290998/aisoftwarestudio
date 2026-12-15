@@ -52,7 +52,8 @@ export const MONITORED_APP_IDS = [
   'com.aisoftwarestudio.brightestflashlightlauncher',
   'com.aisoftwarestudio.chargingpower',
   'com.aisoftwarestudio.mochibar',
-  'com.aisoftwarestudio.runpet'
+  'com.aisoftwarestudio.runpet',
+  'com.aisoftwarestudio.kapcut'
 ];
 
 // Complete real snapshot of all 24 apps from Google Play in Global English
@@ -468,6 +469,20 @@ export const FALLBACK_REAL_APPS: AppData[] = [
     "developer": "AI Software Studio",
     "updated": "Dec 15, 2026",
     "updatedTimestamp": 1797330000000,
+    "inReview": true,
+    "supportsIos": true
+  },
+  {
+    "title": "KapCut",
+    "link": "https://play.google.com/store/apps/details?id=com.aisoftwarestudio.kapcut",
+    "icon": "",
+    "developerId": "AI Software Studio",
+    "installs": 0,
+    "headerImage": "",
+    "scoreText": "",
+    "developer": "AI Software Studio",
+    "updated": "Dec 15, 2026",
+    "updatedTimestamp": 1797370000000,
     "inReview": true,
     "supportsIos": true
   }
