@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { Mail, Phone, ShieldCheck, Sparkles, ShoppingBag, ArrowUpRight } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 export function Footer() {
   return (
@@ -20,15 +20,6 @@ export function Footer() {
             <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
               Pioneering the next generation of mobile applications and smart technology. We blend high-performance engineering with intuitive design to build software that matters.
             </p>
-            <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 max-w-sm text-xs text-slate-400 space-y-1">
-              <div className="flex items-center gap-1.5 text-amber-400 font-bold text-[11px] uppercase tracking-wider">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Amazon Associates Participant</span>
-              </div>
-              <p className="text-[11px] text-slate-400 leading-snug">
-                As an Amazon Associate, AI Software Studio earns from qualifying purchases made via our product recommendation links.
-              </p>
-            </div>
           </div>
 
           {/* Col 2: Navigation Links */}
@@ -38,12 +29,6 @@ export function Footer() {
               <li>
                 <Link href="/#portfolio" className="hover:text-blue-400 transition-colors">
                   Mobile Apps Portfolio
-                </Link>
-              </li>
-              <li>
-                <Link href="/reviews" className="hover:text-amber-400 transition-colors flex items-center gap-1.5 text-slate-300">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Tech Hardware Reviews</span>
                 </Link>
               </li>
               <li>
@@ -116,9 +101,6 @@ export function Footer() {
         <div className="w-full mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-500">
           <p>© {new Date().getFullYear()} AI Software Studio. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/affiliate-disclosure" className="hover:text-amber-400 transition-colors">
-              Affiliate Disclosure
-            </Link>
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>

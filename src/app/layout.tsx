@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MMTWZ4DL";
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-1H7DH5PGN0";
 const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "";
 
-const geistSans = Geist({
+// Self-hosted Geist (variable weight) so builds don't depend on fonts.googleapis.com
+const geistSans = localFont({
+  src: "./fonts/geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
@@ -91,8 +94,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <link rel="preconnect" href="https://m.media-amazon.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://m.media-amazon.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -105,7 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "name": "AI Software Studio",
                   "url": "https://aisoftwarestudio.co",
                   "logo": "https://aisoftwarestudio.co/icon.svg",
-                  "description": "Premium Mobile App Development Studio & Consumer Tech Hardware Testing Lab. Over 10M+ global app downloads and verified Amazon tech gear reviews.",
+                  "description": "Premium Mobile App Development Studio building AI-powered applications and utilities with over 10M+ global downloads.",
                   "email": "aisoftwaresupport@gmail.com",
                   "telephone": "+84397460055",
                   "sameAs": [
@@ -119,11 +120,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "name": "AI Software Studio",
                   "publisher": {
                     "@id": "https://aisoftwarestudio.co/#organization"
-                  },
-                  "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": "https://aisoftwarestudio.co/reviews?q={search_term_string}",
-                    "query-input": "required name=search_term_string"
                   }
                 }
               ]

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
-import { Menu, X, ArrowRight, Sparkles, BookOpen, GraduationCap, Terminal, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowRight, BookOpen, GraduationCap, Terminal, ChevronDown } from "lucide-react";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -67,16 +67,6 @@ export function Header() {
             }`}
           >
             Services
-          </Link>
-
-          <Link 
-            href="/reviews" 
-            className={`px-5 py-2 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-              pathname === "/reviews" || pathname === "/affiliate" ? "bg-amber-500/20 text-amber-300" : "text-slate-300 hover:text-white hover:bg-white/10"
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Tech Reviews</span>
           </Link>
 
           <div
@@ -208,14 +198,6 @@ export function Header() {
               className="px-4 py-3 rounded-xl bg-white/[0.02] text-slate-200 text-sm font-semibold hover:bg-white/[0.06] transition-colors"
             >
               Apps Portfolio
-            </Link>
-            <Link 
-              href="/reviews" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 rounded-xl bg-amber-500/10 text-amber-300 text-sm font-semibold flex items-center gap-2 hover:bg-amber-500/20 transition-colors"
-            >
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <span>Tech Hardware Reviews</span>
             </Link>
             <div className="rounded-xl bg-emerald-500/[0.07] border border-emerald-500/15 p-2 space-y-1.5">
               <a 

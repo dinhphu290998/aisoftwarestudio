@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { InteractiveBackground } from "@/components/InteractiveBackground";
-import { Users, Globe2, Target, Award, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
+import { Users, Globe2, Target, Award, Sparkles } from "lucide-react";
 
 export const metadata = {
-  title: "About Our Studio & Hardware Testing Lab | AI Software Studio",
-  description: "Learn about AI Software Studio: building high-performance mobile apps for 10M+ users and providing independent, benchmark-tested consumer tech hardware reviews.",
+  title: "About Our Studio | AI Software Studio",
+  description: "Learn about AI Software Studio: building high-performance mobile apps and AI-powered digital products for 10M+ users worldwide.",
   alternates: {
     canonical: "https://aisoftwarestudio.co/about",
   },
@@ -30,16 +30,16 @@ export default function AboutPage() {
             <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-6 leading-[1.1]">
               Pioneering Software & <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
-                Independent Hardware Insights
+                Next-Gen Mobile Experiences
               </span>
             </h1>
 
             <p className="text-lg text-slate-300 leading-relaxed font-normal mb-6">
-              Founded with a singular commitment: to elevate the modern digital ecosystem through high-performance mobile software engineering and authentic, benchmark-driven technology hardware reviews.
+              Founded with a singular commitment: to elevate the modern digital ecosystem through high-performance mobile software engineering and intuitive AI-driven product design.
             </p>
 
             <p className="text-slate-400 text-sm md:text-base leading-relaxed mb-8">
-              We operate as a tight-knit collective of software architects, mobile engineers, and media streaming specialists. From building top-rated 4K IPTV streaming players, video downloaders, and generative AI suites to rigorous lab testing of consumer electronics, our products serve more than 10 million users worldwide.
+              We operate as a tight-knit collective of software architects, mobile engineers, and media streaming specialists. From building top-rated 4K streaming players, video utilities, and generative AI suites to scalable cloud architectures, our products serve more than 10 million users worldwide.
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -65,10 +65,10 @@ export default function AboutPage() {
                 View Applications
               </Link>
               <Link
-                href="/reviews"
+                href="/services"
                 className="w-full sm:w-auto text-center px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 font-bold text-xs transition-colors"
               >
-                Explore Hardware Reviews
+                Explore Services
               </Link>
             </div>
           </div>
@@ -85,9 +85,9 @@ export default function AboutPage() {
 
               <div className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e]/90 border border-purple-500/20 backdrop-blur-xl space-y-3">
                 <Target className="w-8 h-8 text-purple-400" />
-                <h4 className="font-bold text-white text-base">Benchmark Driven</h4>
+                <h4 className="font-bold text-white text-base">Performance Driven</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Every tech recommendation in our store is backed by thermal, latency, and real-world durability testing.
+                  Every release undergoes rigorous performance profiling, memory optimization, and real-device stability testing.
                 </p>
               </div>
             </div>
@@ -103,9 +103,9 @@ export default function AboutPage() {
 
               <div className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e]/90 border border-amber-500/20 backdrop-blur-xl space-y-3">
                 <Award className="w-8 h-8 text-amber-400" />
-                <h4 className="font-bold text-white text-base">Amazon Associate</h4>
+                <h4 className="font-bold text-white text-base">Google Play Verified</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Official partner delivering verified links to genuine tech gear and guaranteed Prime shipping.
+                  Official publisher delivering verified, policy-compliant mobile applications to millions of users worldwide.
                 </p>
               </div>
             </div>

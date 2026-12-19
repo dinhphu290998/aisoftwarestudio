@@ -1,6 +1,4 @@
 import type { MetadataRoute } from "next";
-import { AMAZON_PRODUCTS } from "@/data/amazonProducts";
-import { CLUSTER_TYPES } from "@/lib/clusterArticles";
 import { UA_KB_ARTICLES } from "@/data/uaKnowledgeBase";
 import { UA_SEO_GUIDES } from "@/data/uaSeoGuides";
 
@@ -15,18 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/reviews`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/guides`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
     },
     // UA Growth Academy (EN + VI with hreflang alternates)
     {
@@ -141,12 +127,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/affiliate-disclosure`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
       url: `${baseUrl}/privacy-policy`,
       lastModified: now,
       changeFrequency: "monthly",
@@ -182,26 +162,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   });
 
-  // All 102 individual product pillar review pages
-  const productPillarPages: MetadataRoute.Sitemap = AMAZON_PRODUCTS.map((product) => ({
-    url: `${baseUrl}/reviews/${product.id}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
-
-  // All 510 Topic Cluster sub-articles (5 distinct SEO articles per product)
-  const clusterPages: MetadataRoute.Sitemap = [];
-  for (const product of AMAZON_PRODUCTS) {
-    for (const type of CLUSTER_TYPES) {
-      clusterPages.push({
-        url: `${baseUrl}/reviews/${product.id}/${type.slug}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.8,
-      });
-    }
-  }
-
-  return [...staticPages, ...uaGuidePages, ...uaKbPages, ...productPillarPages, ...clusterPages];
+  return [...staticPages, ...uaGuidePages, ...uaKbPages];
 }
